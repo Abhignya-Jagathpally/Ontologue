@@ -72,7 +72,14 @@ def select_features(features: dict, cfg: dict) -> dict:
     pca.fit(train_np)
     explained_variance_ratio = pca.explained_variance_ratio_.tolist()
 
-    result: dict = {"hidden_dim": features["hidden_dim"]}
+    # NOTE: "hidden_dim" here intentionally becomes the POST-selection width
+    # (n_components), not the encoder's raw hidden_dim -- this is the actual
+    # embedding width every downstream consumer (model.py, train.py,
+    # evaluate.py, clustering.py) will see on these tensors. A stale
+    # pre-selection value here caused a real shape-mismatch bug in
+    # pipeline/train.py's MeanPoolBaseline construction (480 vs 67) that had
+    # to be worked around locally -- fixed at the source here instead.
+    result: dict = {"hidden_dim": n_components, "pre_selection_hidden_dim": features["hidden_dim"]}
     for split_name in ("train", "val", "test"):
         split = features[split_name]
         before_dim = split["embeddings"].shape[-1]

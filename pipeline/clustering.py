@@ -205,16 +205,16 @@ def run_clustering_diagnostics(features: dict, cfg: dict, out_dir) -> dict:
     # brief's instruction to reuse it rather than recompute. We cannot
     # recompute a genuine pre-selection PCA ourselves because the original
     # full-dimensional embeddings are not threaded through `features`.
-    pre_selection_evr = features.get("explained_variance_ratio")
+    pre_selection_evr = train_split.get("explained_variance_ratio")
     if pre_selection_evr is not None:
         pre_selection_evr = _to_numpy(pre_selection_evr)
         cum = np.cumsum(pre_selection_evr)
         print(f"[clustering] (pre-selection, from feature_selection.py) "
-              f"n_components={features.get('n_components')}, "
+              f"n_components={train_split.get('n_components')}, "
               f"top-5 explained_variance_ratio: {np.round(pre_selection_evr[:5], 4).tolist()}, "
               f"cumulative variance at full retained k: {cum[-1]:.4f}")
         pre_selection_spectrum = {
-            "n_components": int(features.get("n_components", len(pre_selection_evr))),
+            "n_components": int(train_split.get("n_components", len(pre_selection_evr))),
             "explained_variance_ratio": pre_selection_evr[:50].tolist(),
         }
     else:
@@ -222,7 +222,7 @@ def run_clustering_diagnostics(features: dict, cfg: dict, out_dir) -> dict:
               "cannot report a pre-selection spectrum, only post-selection above")
         pre_selection_spectrum = {"n_components": 0, "explained_variance_ratio": []}
 
-    selection_method = features.get("selection_method")
+    selection_method = train_split.get("selection_method")
     print(f"[clustering] selection_method={selection_method!r} -- "
           f"comparing pre- vs post-selection spectra is a sanity check on whether "
           f"selection preserved cluster structure, not evidence of a model improvement by itself")

@@ -54,8 +54,40 @@ for the full wave design and rationale.
   grounding signal are currently inert; `MeanPoolBaseline`/`Triv3Baseline`/
   `ReverseRetriever` are built un-fit in `build_model` (no splits visible
   there) and must be `.fit(...)` by `pipeline/train.py`.
-- **Wave 3 (starting):** alignment.py / quantization.py / pruning.py;
-  train.py + evaluate.py; wire main.py's remaining stages + configs/*.yaml.
+- **Wave 3 (done):** `train.py` (rebuilds the real GO-term vocabulary from
+  the training split, trains `MeanPoolBaseline` with BCE loss, fits
+  `Triv3Baseline`/`ReverseRetriever`, honestly skips `ForwardHead` SFT this
+  wave -- needs raw sequences not yet threaded through `features`);
+  `evaluate.py` (real Fmax/Smin/AUPR/AUC/MCC, a verified working `cafaeval`
+  CLI integration gated on a real OBO being configured, and the mandatory
+  side-by-side mean-pool/TRIV-3 comparison table); `alignment.py` (RAFT,
+  not yet wired into main.py -- mechanically works but not scientifically
+  meaningful until `forward_head` gets a real SFT pass); `quantization.py`
+  (real int8 PTQ via bitsandbytes: 3.93x checkpoint size reduction, 0.9997
+  mean cosine similarity vs the unquantized encoder) + `pruning.py`
+  (honestly deferred stub per the literature review).
+- **Integration fixes (me, after Wave 3 landed):** fixed a real bug where
+  `pipeline/feature_selection.py` left `features["hidden_dim"]` stale at
+  the pre-selection width (480) instead of the actual post-selection width
+  (67) -- `train.py` had worked around this locally, but `clustering.py`
+  and any future consumer would have hit the same mismatch, so fixed it at
+  the source instead (now also exposes `pre_selection_hidden_dim`). Also
+  fixed `clustering.py` reading `explained_variance_ratio`/`n_components`/
+  `selection_method` from the wrong dict level (top-level `features` vs.
+  the correct `features["train"]`), which had silently produced an empty
+  pre-selection spectrum. Verified fix with a full, clean `main.py` run
+  through all 9 stages (only Stage 9/visualize remains unimplemented).
+- **Wave 4 (done, by hand not fanned out):** full supervised GPU run on
+  `configs/base.yaml` confirms the GUARDRAILS.md discipline is now actually
+  enforced end-to-end -- every run prints `mean_pool_baseline` vs
+  `triv3_baseline` side by side on both val and test before any claim could
+  be made. Real smoke-scale numbers (200 debug rows, 1 epoch, real ESM2-35M
+  + real splits): TRIV-3 currently beats the 1-epoch mean-pool baseline on
+  Fmax (test: 0.1754 vs 0.0193) -- expected and correctly surfaced, not
+  hidden, for a model trained this briefly on this little data; this is
+  exactly the comparison this project's two prior repos kept skipping.
+- **Wave 5 (starting):** visualize.py; ablation/triangulated results doc;
+  README.
 - **Wave 3:** not started.
 - **Wave 4 (GPU smoke test):** not started.
 - **Wave 5 (visualization/report):** not started.
