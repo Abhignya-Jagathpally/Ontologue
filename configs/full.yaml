@@ -1,0 +1,43 @@
+# REAL-RUN config for the Ontologue Phase I pipeline -- uses the full
+# wanglab/gogpt-training-data (~120k rows) and wanglab/bioreason-pro-test-data
+# (~8.6k rows) datasets, no debug_max_rows cap. This is the config whose
+# numbers are allowed to be reported as results; configs/base.yaml is a
+# plumbing check only.
+
+seed: 42
+experiment_name: phase1_full
+device: auto
+
+data:
+  train_source: wanglab/gogpt-training-data      # HuggingFace dataset
+  test_source: wanglab/bioreason-pro-test-data    # HuggingFace dataset
+  cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/hf_cache
+  data_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/data
+  embedding_cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/cache
+  debug_max_rows: null   # no cap -- use every real row
+  split:
+    method: mmseqs2_identity_stratified   # reuse Ontologue-PK's proven method
+    identity_bins: [lt30, "30_50", "50_80", ge80, no_hit]
+
+encoder:
+  backbone: esm2
+  checkpoint: facebook/esm2_t12_35M_UR50D   # smallest rung of the capacity ladder first
+  frozen: true
+  peft: null   # set to lora/adapter/prefix/prompt via an overlay config
+
+model:
+  head: instruction_text2text
+  decoder_checkpoint: google/flan-t5-small
+  bidirectional: true   # must support seq->GO and GO->seq
+
+train:
+  batch_size: 256   # scaled up from base.yaml's 8 -- real row counts need real GPU utilization
+  epochs: 3
+  lr: 1.0e-4
+  optimizer: adamw
+  output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full
+
+eval:
+  metrics: [fmax, smin, aupr, auc, mcc]
+  baselines: [mean_pool, triv3]   # mandatory -- see GUARDRAILS.md
+  cafaeval: true

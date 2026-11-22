@@ -106,6 +106,43 @@ for the full wave design and rationale.
   PEFT ablation sweep per 03_peft.md, structured/unstructured pruning)
   remain deliberately deferred, each with a documented reason and
   pointer -- not oversights.
-- **Wave 3:** not started.
-- **Wave 4 (GPU smoke test):** not started.
-- **Wave 5 (visualization/report):** not started.
+- **Follow-up: real full-scale run (user-flagged, 2026-11-22).** The user
+  correctly called out that `configs/base.yaml`'s `debug_max_rows: 200` cap
+  was still active in every "verified" run so far, throwing away
+  99.8%/97.7% of the real `wanglab/gogpt-training-data` (120,143 rows) /
+  `wanglab/bioreason-pro-test-data` (8,630 rows) datasets, and asked why
+  `no_hit` dominated the identity bins. Fixed:
+  - Added `configs/full.yaml` (no row cap, `batch_size: 256`, `epochs: 3`,
+    its own `experiment_name`/`output_dir`); relabeled `configs/base.yaml`'s
+    header comment as a plumbing-check-only config.
+  - Added a disk cache to `pipeline/feature_extraction.py`, keyed by
+    (encoder checkpoint, LoRA config, split content hash) -- verified via a
+    real double-run on `configs/base.yaml` (first run computes+saves,
+    second run loads from cache with identical shapes).
+  - Real full-scale run first crashed: `pipeline/esm_encoder.py`'s
+    tokenizer had no effective `max_length` (ESM2 uses relative position
+    embeddings, so `truncation=True` alone was a no-op), and one real
+    outlier-length sequence in the full training set triggered an attempt
+    to allocate 118GB for its attention mask. Fixed by capping at 1022
+    residues (ESM2's actual trained context, not an arbitrary number),
+    with per-batch truncation-count logging.
+  - Relaunched `main.py --config configs/full.yaml` on the idle GPU
+    (`CUDA_VISIBLE_DEVICES=1`) in the background; completed all 9 stages,
+    exit 0. Real numbers: 105,818 train / 12,066 val / 8,528 test rows,
+    30,116-term GO vocabulary, `mean_pool_baseline` final loss 0.6444
+    (3 epochs), test Fmax `mean_pool_baseline=0.1339` vs
+    `triv3_baseline=0.1598`.
+  - **Answered the `no_hit` question directly**: at full scale the test
+    identity-bin counts are `{lt30:0, 30_50:0, 50_80:0, ge80:8281,
+    no_hit:247}` -- `no_hit` drops to 2.9%, confirming it was a
+    reference-set-size artifact (180 train rows at smoke scale), not a
+    code/parameter bug. The real finding underneath: 97.1% of test
+    proteins have >=80% identity to a training protein, matching
+    GUARDRAILS.md's prior homology-memorization warning for this exact
+    dataset pairing -- documented prominently in `RESULTS.md` Section 3b
+    as a caveat on any Fmax number from this split, not hidden.
+  - `RESULTS.md`/`README.md` updated: Section 3 (smoke numbers) marked
+    superseded-but-kept-as-record; Section 3b added with the real numbers
+    and the homology-memorization finding.
+- **Wave 4 (GPU smoke test):** done (folded into the above -- `configs/base.yaml`'s original smoke run and now `configs/full.yaml`'s real run both enforce the mean-pool/TRIV-3 comparison).
+- **Wave 5 (visualization/report):** done (`pipeline/visualize.py`, see above).

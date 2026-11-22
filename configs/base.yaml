@@ -1,4 +1,6 @@
-# Base config for the Ontologue Phase I pipeline.
+# SMOKE-TEST config for the Ontologue Phase I pipeline -- fast plumbing
+# check only (debug_max_rows caps both splits to 200 rows), NEVER a real
+# result. For a real run on the full datasets, use configs/full.yaml.
 # Heavy paths point at /mnt/storage (home disk is nearly full) -- see
 # research_workspace/design_notes/ for why.
 
@@ -11,6 +13,7 @@ data:
   test_source: wanglab/bioreason-pro-test-data    # HuggingFace dataset
   cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/hf_cache
   data_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/data
+  embedding_cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/cache
   debug_max_rows: 200   # smoke-test cap; remove for a real run
   split:
     method: mmseqs2_identity_stratified   # reuse Ontologue-PK's proven method

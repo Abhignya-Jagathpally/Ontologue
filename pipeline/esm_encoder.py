@@ -22,6 +22,16 @@ DEFAULT_LORA_TARGET_MODULES = ["query", "value"]
 DEFAULT_LORA_R = 8
 DEFAULT_LORA_ALPHA = 8
 
+# ESM2's tokenizer has no effective max_length by default (ESM uses relative
+# position embeddings, not a fixed absolute limit), so a single outlier
+# sequence can silently blow up attention-mask memory quadratically --
+# confirmed directly: one real sequence in wanglab/gogpt-training-data is
+# long enough that a batch containing it tried to allocate 118GB for its
+# attention mask alone. 1022 residues (+BOS/EOS = 1024 tokens) matches the
+# context ESM-1b/ESM2 were actually trained at, so this is a real modeling
+# limit, not an arbitrary cutoff.
+DEFAULT_MAX_SEQUENCE_LENGTH = 1022
+
 
 def _count_params(module: torch.nn.Module) -> tuple[int, int]:
     """Return (trainable_params, total_params) for a module."""
@@ -44,6 +54,7 @@ class EsmEncoder:
         self.checkpoint = encoder_cfg["checkpoint"]
         self.frozen = bool(encoder_cfg.get("frozen", True))
         self.peft_cfg = encoder_cfg.get("peft")
+        self.max_sequence_length = int(encoder_cfg.get("max_sequence_length", DEFAULT_MAX_SEQUENCE_LENGTH))
         self.device = device
 
         log("esm_encoder", f"loading tokenizer + model from checkpoint={self.checkpoint}")
@@ -61,6 +72,7 @@ class EsmEncoder:
         self.hidden_dim = int(self.model.config.hidden_size)
         print(f"[esm_encoder] model loaded: checkpoint={self.checkpoint} hidden_dim={self.hidden_dim}")
 
+        print(f"[esm_encoder] max_sequence_length={self.max_sequence_length} (truncates outlier sequences, see module docstring)")
         self.model.to(self.device)
 
         if self.peft_cfg:
@@ -109,8 +121,15 @@ class EsmEncoder:
         )
 
     def _tokenize(self, sequences: list[str]):
+        n_truncated = sum(1 for seq in sequences if len(seq) > self.max_sequence_length)
+        if n_truncated:
+            print(
+                f"[esm_encoder] truncating {n_truncated}/{len(sequences)} sequences in this "
+                f"batch to max_sequence_length={self.max_sequence_length}"
+            )
         encoded = self.tokenizer(
-            sequences, padding=True, truncation=True, return_tensors="pt"
+            sequences, padding=True, truncation=True, max_length=self.max_sequence_length,
+            return_tensors="pt",
         )
         return {k: v.to(self.device) for k, v in encoded.items()}
 

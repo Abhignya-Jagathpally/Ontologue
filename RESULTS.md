@@ -4,7 +4,9 @@ Date: 2026-11-22
 
 ## 1. Status
 
-Phase I pipeline is built and verified end-to-end through Stage 8 of 9 (Stage 9, `visualize.py`, was still landing as of this writing) on `configs/base.yaml`; every number below comes from a single smoke-scale debug run (`debug_max_rows: 200`, 180 train rows after split, 1 epoch) and is **not** a real experiment — no SOTA claim, no architecture claim, and no "X beats Y" research claim is being made anywhere in this document.
+Phase I pipeline is built and verified end-to-end through all 9 stages, on both `configs/base.yaml` (200-row smoke/plumbing check, Section 3) and `configs/full.yaml` (the real datasets — 105,818 train / 12,066 val / 8,528 test rows after cleaning/split, Section 3b). **Section 3's numbers are superseded by Section 3b** and are kept only as a record of the first plumbing-check run, not as a result in their own right. Section 3b's numbers are a first real-scale pass, not a tuned/final result — no SOTA claim is being made.
+
+An earlier version of this document (and of the project's own README/final summary) reported only the Section 3 smoke numbers as if they were the real run. They weren't: `configs/base.yaml`'s `debug_max_rows: 200` cap was silently still active, throwing away 99.8%/97.7% of the real train/test data. That was a mistake, caught by the user, not a deliberate scoping decision — see `configs/full.yaml` and Section 3b for the fix.
 
 ## 2. What was built
 
@@ -20,7 +22,7 @@ Phase I pipeline is built and verified end-to-end through Stage 8 of 9 (Stage 9,
 - **Quantization**: real int8 PTQ (bitsandbytes/LLM.int8()-style) for the frozen encoder. `pipeline/quantization.py`.
 - **Pruning**: honestly deferred stub (interface only, no experiments). `pipeline/pruning.py`.
 
-## 3. Smoke-scale results (mandatory baseline comparison)
+## 3. Smoke-scale results (superseded by Section 3b — kept as a record only)
 
 Source: `/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_smoke/eval_metrics.json`, run `phase1_smoke`, `configs/base.yaml`, `debug_max_rows: 200` (180 train rows after split), 1 epoch, GO-term vocabulary size 2261 (`train_result.json`). **All numbers in this table are smoke-scale and not representative of a real run.**
 
@@ -36,6 +38,34 @@ Source: `/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phas
 Only `mean_pool_baseline` and `triv3_baseline` were scored this run. `forward_head` and `reverse_retriever` were not scored: per `train_result.json`, `"forward_head_status": "skipped_needs_raw_sequences"` — raw amino-acid sequences are not yet threaded through `features`, so the instruction text2text path has nothing to condition on, and the reverse retriever has no held-out scoring path wired up yet either.
 
 The real, literal finding at this tiny scale: TRIV-3 beats the 1-epoch mean-pool baseline on Fmax, on both val (0.2978 vs 0.0165) and test (0.1754 vs 0.0193). This is not surprising: a linear probe trained for 1 epoch on 180 rows against a 2261-term vocabulary has had essentially no chance to learn signal yet, and TRIV-3's trivial frequency-based rule directly exploits the extreme term-frequency skew visible in `data_balance_report.json` (13 of 2261 terms are "balanced" in the 0.3–0.7 prevalence band; 2248 are imbalanced, and the five most frequent terms each appear in 93–127 of the 180 rows). This is the comparison this project's two prior repos (PFA, Ontologue-PK) kept skipping — every GUARDRAILS.md failed-architecture entry was allowed to stand on its own numbers without a mean-pool/TRIV-3 side-by-side. Here that comparison is produced automatically, every run, before any claim can be written down. It is a statement about run scale (1 epoch, 180 rows), not a negative result about the mean-pool architecture itself.
+
+## 3b. Full-scale results (`configs/full.yaml`, the real datasets)
+
+Source: `/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/eval_metrics.json`, run `phase1_full`, `configs/full.yaml`, no `debug_max_rows` cap, 3 epochs, GO-term vocabulary size **30,116** (`train_result.json`). After dedup (`train` 120,143→117,884, `test` 8,630→8,528) and the homology-aware carve-out: **105,818 train / 12,066 val / 8,528 test** rows.
+
+| Split | Model | Fmax | Smin | AUPR | AUC | MCC |
+|---|---|---|---|---|---|---|
+| test | mean_pool_baseline | 0.1339 | 26.2844 | 0.0073 | 0.5327 | 0.0055 |
+| test | triv3_baseline | 0.1598 | 25.2112 | 0.0034 | 0.5000 | 0.0000 |
+| val | mean_pool_baseline | 0.1475 | 37.9553 | 0.0051 | 0.5154 | 0.0031 |
+| val | triv3_baseline | 0.1765 | 36.7018 | 0.0025 | 0.5000 | 0.0000 |
+
+`cafaeval` status: still `"skipped_no_obo"` — no OBO file is configured yet, same gap as the smoke run. `forward_head`/`reverse_retriever` were not scored, same reason as Section 3 (`forward_head_status: skipped_needs_raw_sequences`).
+
+TRIV-3 still edges out the 3-epoch `mean_pool_baseline` on Fmax (test: 0.1598 vs 0.1339; val: 0.1765 vs 0.1475) — closer than at smoke scale, but still ahead, for the same underlying reason: TRIV-3's frequency-ranked guess directly exploits a GO-term distribution that is extremely imbalanced even at this scale (`data_balance_report.json`: 13 of 30,116 terms are "balanced," 30,103 are not; the top term `GO:0005575` alone appears in 71,562 of 105,818 training rows). A linear probe over PCA-reduced pooled embeddings is a weak baseline by design — the point of Section 3/3b is to make this comparison automatic and visible, not to claim the probe should win.
+
+### Why `no_hit` dominated at smoke scale, and what actually happens at full scale
+
+This was a direct user question. Traced in `pipeline/data_preprocessing.py`'s `_mmseqs_best_identity`/`_homology_stratified_split`: the `mmseqs easy-search` call itself uses mmseqs2's own defaults (sensitivity `-s 5.7`, e-value `1e-3`, no coverage filter) — nothing in the invocation was misconfigured. The real cause was upstream: at smoke scale, every test sequence was searched against only the **180-row** `train_final` split, so a random test protein essentially could never find a passing hit — `no_hit` was 172/199 (86%) of test.
+
+At full scale, test sequences are searched against the real **105,818-row** train reference, and the identity-bin counts change completely:
+
+| Split | lt30 | 30_50 | 50_80 | ge80 | no_hit |
+|---|---|---|---|---|---|
+| test (n=8,528) | 0 | 0 | 0 | 8,281 | 247 |
+| val (n=12,066) | 0 | 0 | 0 | 10,133 | 1,933 |
+
+`no_hit` drops to 2.9% of test — confirming it was a reference-set-size artifact, not a bug. But the real finding underneath that is more important: **97.1% of test proteins have ≥80% sequence identity to a training protein**, with **zero** test proteins landing in the 30–80% intermediate-identity range on either split. This is not a new problem this pipeline introduced — it is exactly the train/test homology memorization `research_workspace/GUARDRAILS.md` already documents from the prior repos' work on this same dataset pairing ("GO-GPT/BioReason-Pro's strong published numbers are substantially homology memorization — 96% train/test overlap — not generalization"). This run measures that directly rather than inheriting it as a secondhand warning: any Fmax number on this exact train/test split should be read as including a large easy-homolog component, not treated as evidence of generalization, until a stricter identity-capped split (e.g. excluding `ge80` test rows, or re-splitting with a tighter cluster threshold) is run as a follow-up.
 
 ## 4. Quantization measurement
 
@@ -86,4 +116,7 @@ No component built this wave reproduces an entry in `GUARDRAILS.md`'s failed-arc
 - `pipeline/pruning.py` is deferred entirely — interface stub only, no pruning experiments, per the quant/pruning literature review's recommendation.
 - `cafaeval` has not been exercised on real data — this run's `eval_metrics.json` records `"cafaeval": {"status": "skipped_no_obo"}` because no OBO file is configured yet.
 - The full PEFT isolated-variable sweep recommended by `03_peft.md` (LoRA placement, depth, QLoRA at scale, prompt/prefix variants) has not been built — only decoder-side prefix/prompt tuning exists in `pipeline/peft.py` so far.
-- Stage 9 (`pipeline/visualize.py`) was still landing as of this writing; `RUN_SUMMARY.md` and the `metrics_comparison_test.png`/`metrics_comparison_val.png` plots did not exist in the run directory at the time this document was written.
+- Stage 9 (`pipeline/visualize.py`) is now implemented and verified on both `configs/base.yaml` and `configs/full.yaml`.
+- **New, from the full-scale run (Section 3b):** 97.1% of test proteins have ≥80% identity to a training protein. Any Fmax measured on this exact split should be read with that in mind. A real follow-up would re-split (or report a stratified Fmax) at a tighter identity cap so an easy-homolog result isn't mistaken for a generalization result.
+- `configs/base.yaml` is now explicitly labeled a plumbing-check-only config in its own header comment; `configs/full.yaml` is the config whose numbers are allowed to be reported as results.
+- `pipeline/feature_extraction.py` now caches embeddings to disk (keyed by encoder checkpoint + split content hash) under `ontologue_phase1/cache/`, and `pipeline/esm_encoder.py` truncates sequences to 1022 residues (ESM2's actual trained context) — needed once real data revealed outlier-length sequences that otherwise triggered a 118GB attention-mask allocation at `batch_size=256`.

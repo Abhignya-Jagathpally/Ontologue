@@ -6,6 +6,7 @@ accelerate
 peft
 bitsandbytes
 
+
 # Protein / bio
 fair-esm
 biopython

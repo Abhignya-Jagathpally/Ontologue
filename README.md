@@ -18,8 +18,20 @@ data, before any result is treated as meaningful.
 
 ```bash
 source scripts/env.sh                        # activates the project venv + puts mmseqs2 on PATH
-python main.py --config configs/base.yaml
+python main.py --config configs/base.yaml    # fast plumbing check: 200-row cap, NOT a real run
+python main.py --config configs/full.yaml    # real run: full datasets, no row cap
 ```
+
+`configs/base.yaml` caps both splits at 200 rows (`debug_max_rows: 200`) purely
+to exercise every stage quickly; its numbers are never a result.
+`configs/full.yaml` uses the complete datasets (~120k train / ~8.6k test rows
+before cleaning) and is the config whose numbers belong in `RESULTS.md`. It
+also uses a larger `train.batch_size` (256 vs. 8) since encoding ~130k real
+sequences at batch size 8 would be needlessly slow, and
+`pipeline/feature_extraction.py` caches each split's embeddings to disk
+(keyed by encoder checkpoint + split content, under
+`ontologue_phase1/cache/`) so re-running a full-scale config doesn't
+recompute ~130k ESM2 forward passes every time.
 
 `scripts/env.sh` does not create anything -- it activates a venv that
 already lives at `/mnt/storage/home/aj0486@students.ad.unt.edu/
@@ -116,7 +128,9 @@ What's deliberately stubbed or deferred, and why:
 - **`alignment.py` (RAFT) is mechanically implemented but not wired into `main.py`.** It is also not scientifically meaningful yet, since it depends on `ForwardHead` having had a real SFT pass first.
 - **Pruning (`pruning.py`) is deferred entirely.** There is no VRAM/latency bottleneck motivating it on 2x H100 96GB, and the capacity-ladder finding in `GUARDRAILS.md` (8M->3B ESM2 barely moves which architecture wins) suggests compression is unlikely to change this project's actual scientific question either.
 - **Stage 9 (visualize/report) is not implemented yet.**
-- **Current run numbers are smoke-scale, not real results.** `configs/base.yaml` caps data at `debug_max_rows: 200` and trains for 1 epoch. A real run from the last full pass showed TRIV-3 beating the 1-epoch `MeanPoolBaseline` on test Fmax (0.1754 vs 0.0193) -- expected for a model trained this briefly on this little data, and reported here, not hidden, precisely because surfacing an unfavorable baseline comparison instead of skipping it is the discipline this project is built around. Do not cite these numbers as a finding.
+- **A real full-scale run now exists** (`configs/full.yaml`: 105,818 train / 12,066 val / 8,528 test rows, 3 epochs, 30,116-term GO vocabulary). TRIV-3 still edges out `MeanPoolBaseline` on test Fmax (0.1598 vs 0.1339) -- closer than at smoke scale, but the same underlying cause: an extremely imbalanced GO-term distribution that a frequency-ranked guess exploits directly. See `RESULTS.md` Section 3b for the full numbers.
+- **The full-scale run also surfaced a real finding about this dataset pairing**: 97.1% of test proteins have >=80% sequence identity to a training protein, with none landing in the 30-80% range -- i.e. the identity-stratified split is measuring an almost entirely homology-memorization-dominated test set, exactly the pattern `GUARDRAILS.md` already warned about from the prior repos. Any Fmax number on this exact split should be read with that in mind, not treated as a generalization result.
+- `configs/base.yaml`'s numbers (debug_max_rows: 200, 1 epoch) are a plumbing check only, superseded by the full-scale run above -- kept in `RESULTS.md` as a record, not a result.
 
 ## Guardrails
 
