@@ -86,8 +86,26 @@ for the full wave design and rationale.
   Fmax (test: 0.1754 vs 0.0193) -- expected and correctly surfaced, not
   hidden, for a model trained this briefly on this little data; this is
   exactly the comparison this project's two prior repos kept skipping.
-- **Wave 5 (starting):** visualize.py; ablation/triangulated results doc;
-  README.
+- **Wave 5 (done):** `visualize.py` (grouped bar charts per split with
+  Smin's axis explicitly inverted/annotated so "better" always reads the
+  same direction, plus `RUN_SUMMARY.md` per run); `README.md` (accurate to
+  what main.py actually does, including an honest note that main.py's own
+  Stage 5 banner text is more aspirational than the current code since
+  alignment/quantization/pruning aren't invoked from that stage yet);
+  `RESULTS.md` (Ontologue-PK-style honest results doc, every number traced
+  to a real run artifact, explicitly smoke-scale, cross-checks literature
+  recommendations against what was actually built).
+- **Final verification (me):** `python3 -m py_compile pipeline/*.py` clean
+  across all 20 modules; a final `main.py --config configs/base.yaml` run
+  completes all 9 stages with exit code 0 and real visualize.py output
+  on disk. Phase I's core pipeline, as scoped by the approved 5-wave plan,
+  is complete and verified. Further techniques from goal.md (ForwardHead
+  SFT + RAFT once raw sequences are threaded through `features`, the
+  supervised signal-peptide CRF, real cafaeval scoring once a real GO OBO
+  is configured, DPO/RLAIF per 02_alignment.md's stated bars, the 4-mode
+  PEFT ablation sweep per 03_peft.md, structured/unstructured pruning)
+  remain deliberately deferred, each with a documented reason and
+  pointer -- not oversights.
 - **Wave 3:** not started.
 - **Wave 4 (GPU smoke test):** not started.
 - **Wave 5 (visualization/report):** not started.
