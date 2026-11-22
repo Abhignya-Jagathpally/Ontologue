@@ -1,0 +1,39 @@
+# Core
+torch>=2.3
+transformers>=4.44
+tokenizers
+accelerate
+peft
+bitsandbytes
+
+# Protein / bio
+fair-esm
+biopython
+
+# Data engineering (user's comfort stack)
+pyspark
+pyarrow
+pandas
+numpy
+
+# GO / evaluation
+goatools
+scikit-learn
+scipy
+
+# Clustering / dimensionality reduction (UMAP / t-SNE, scGPT-style metrics)
+umap-learn
+
+# Config / orchestration
+pyyaml
+
+# Viz
+matplotlib
+seaborn
+
+# HF datasets + hub
+datasets
+huggingface_hub
+
+# Testing
+pytest

@@ -1,0 +1,40 @@
+# Base config for the Ontologue Phase I pipeline.
+# Heavy paths point at /mnt/storage (home disk is nearly full) -- see
+# research_workspace/design_notes/ for why.
+
+seed: 42
+experiment_name: phase1_smoke
+device: auto
+
+data:
+  train_source: wanglab/gogpt-training-data      # HuggingFace dataset
+  test_source: wanglab/bioreason-pro-test-data    # HuggingFace dataset
+  cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/hf_cache
+  data_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/data
+  debug_max_rows: 200   # smoke-test cap; remove for a real run
+  split:
+    method: mmseqs2_identity_stratified   # reuse Ontologue-PK's proven method
+    identity_bins: [lt30, 30_50, 50_80, ge80, no_hit]
+
+encoder:
+  backbone: esm2
+  checkpoint: facebook/esm2_t12_35M_UR50D   # smallest rung of the capacity ladder first
+  frozen: true
+  peft: null   # set to lora/adapter/prefix/prompt via an overlay config
+
+model:
+  head: instruction_text2text
+  decoder_checkpoint: google/flan-t5-small
+  bidirectional: true   # must support seq->GO and GO->seq
+
+train:
+  batch_size: 8
+  epochs: 1
+  lr: 1.0e-4
+  optimizer: adamw
+  output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_smoke
+
+eval:
+  metrics: [fmax, smin, aupr, auc, mcc]
+  baselines: [mean_pool, triv3]   # mandatory -- see GUARDRAILS.md
+  cafaeval: true

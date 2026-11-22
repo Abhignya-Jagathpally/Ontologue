@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+# Heavy artifacts live on /mnt/storage, never here -- see research_workspace/design_notes/
