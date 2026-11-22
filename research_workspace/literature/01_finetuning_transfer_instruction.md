@@ -1,0 +1,47 @@
+# Fine-tuning, Transfer Learning, and Instruction Tuning for ESM2-based GO Prediction
+
+## 1. Full fine-tuning vs. transfer learning on ESM2
+
+Schmirler et al. (2024) fine-tuned ESM2, ProtT5, and Ankh across eight tasks and found task-specific supervised fine-tuning "almost always improves downstream predictions" over frozen-embedding transfer learning, and that PEFT reaches comparable gains at up to 4.5x less training cost than full fine-tuning. This is the load-bearing citation for choosing PEFT over full fine-tuning on ESM2: a controlled, multi-model, multi-task comparison, not a single-model anecdote.
+
+Two results refine this. Tan et al.'s SES-Adapter shows structure-aware adapters on frozen PLM embeddings improve Fmax-style metrics up to 11% (avg 3%) with 2x faster convergence, no backbone update needed (Tan et al., 2024) — adapter-style PEFT, not full fine-tuning, is where the accuracy/compute frontier sits. Duan et al. show fine-tuning on text annotations (not GO labels alone) transfers into better function-prediction representations, beating BLAST on several tasks (Duan et al., 2025) — relevant to framing GO prediction as sequence-to-text.
+
+Net reading: frozen ESM2 + trained head is the correct *baseline*, but light-touch supervised adaptation (LoRA/adapters) beats both frozen transfer learning and full fine-tuning on cost-normalized terms. This matches GUARDRAILS' own finding that "DoRA / high-capacity LoRA (r=16, all layers)" gave no improvement over "plain LoRA(q,v, r=8)": this project's prior experiment already found the point on that frontier the literature predicts, and it should not be re-explored at higher capacity.
+
+## 2. Instruction tuning: manual templates vs. automated generation, and the reverse direction
+
+**Sequence -> text/GO.** Prot2Text-V2 encodes sequence with ESM-3B, aligns it to a decoder-only LLM (LLaMA-3.1-8B) via a lightweight nonlinear projector and a contrastive alignment loss (H-SCALE), then applies LoRA-based *instruction fine-tuning* on the decoder so it generates free-text function descriptions conditioned on sequence (Fei et al., 2025). This is a manual-template pipeline (fixed instruction: "describe the function of this protein") on top of a representation-alignment stage, not automated instruction generation. ProtGO instead keeps a discriminative multi-label head but fuses four modalities (PLM embedding, GO-graph embedding, taxonomy, text-alignment) in a three-step framework, +8-27% Fmax over base PLMs (Wang et al., 2025) — a modality-fusion blueprint rather than a text-generation one.
+
+**Reverse direction (GO -> sequence/retrieval).** ProTranslator reframes annotation as translation from a GO term's text description to candidate sequences, enabling zero-shot retrieval for GO terms with no annotated proteins (Xu & Wang, 2022). BioTranslator generalizes this to any biological modality translated to/from free text, demonstrated for protein function prediction (Xu et al., 2023, Nat Commun). ProtST pretrains with three objectives — unimodal masked prediction, multimodal alignment, multimodal masked prediction — and shows the aligned PLM supports *zero-shot functional protein retrieval given only a text query* (Xu et al., 2023, ICML). GoORetriever/GORetriever instead uses a two-stage retrieval-then-rerank pipeline over GO descriptions and SwissProt literature text, which won CAFA5 as part of GOCurator (Yan et al., 2024) — evidence that retrieval-based reverse mapping outperforms generative GO->sequence decoding in practice.
+
+**Manual vs. automated instructions.** "The Ultimate Guide to Fine-Tuning LLMs" (arXiv:2408.13296) treats instruction tuning as its own stage, distinguishing manually-authored templates (cheap, auditable, limited diversity) from automated instruction generation (self-instruct-style paraphrasing/expansion, scales coverage but risks label noise), recommending automated generation only after a manual baseline is validated. Applied here: GO definitions plus InterPro/EC/taxonomy metadata are structured seed material suited to manual templates ("Given sequence X [+ domain evidence], list its GO terms" / "Given GO term definition Y, retrieve candidate sequences"); automated expansion is an optional later ablation, not a v1 requirement.
+
+## 3. Recommendation for this project
+
+Build `pipeline/model.py` around three objects, staying within what GUARDRAILS already shows works: (1) `ESM2Encoder` — frozen mean-pooled embeddings as the mandatory baseline, plus a LoRA(q,v, r=8) variant matching the capacity point GUARDRAILS found optimal (do not re-test r=16/all-layers/DoRA — "What actually worked" plus the DoRA failure row both settle this); (2) `ForwardHead` — sequence->GO as text generation via a small nonlinear projector into a frozen/LoRA-tuned decoder (Prot2Text-V2-style, manual templates seeded with InterPro domain evidence and species/taxon embedding as context tokens — both already validated grounding features), with hierarchy-constrained decoding (max-constraint/HC-ELO, already validated) instead of free decoding; (3) `ReverseRetriever` — GO->sequence as nearest-neighbor retrieval over an aligned embedding space (ProtST/BioTranslator-style alignment, GORetriever-style rerank by text similarity), not a learned reranker or MoE gate, since GUARDRAILS shows learned rerankers/novelty gates (stacker/TV-twin, two-expert MoE) lose on test despite winning on val.
+
+`pipeline/train.py` must run the capacity ladder (8M->3B), multi-seed with Holm-Bonferroni correction, on MMseqs2/DIAMOND identity-bin-stratified splits, scored with `cafaeval`, and benchmark every variant against frozen mean-pool + TRIV-3 before any claim — per GUARDRAILS' "one discipline missing from every failed track." The final blend of learned model + DIAMOND should be the simple per-identity-bin hard-selection rule already bootstrap-confirmed (Delta=+0.073), not a new learned gate.
+
+This avoids every GUARDRAILS failed-architecture entry: no GAT query-refinement, slot pooling, ortholog channel, sparse autoencoder, ProstT5/contact-map/MD features, stacker/TV-twin reranker, high-capacity LoRA/DoRA, anchor-free decoder, dense local-evidence router, PK-conditioned router, residual/additive/graph-pooling/contrastive/hard-negative/masking-curriculum/MCM variants, within-family claim, NOT-regularizer, MoE gate, STLE ensemble, raw-attention "N-terminal signal" claim, or InterPro2GO standalone baseline.
+
+## 4. Open questions / risks
+
+- Whether sequence->text generation (Prot2Text-V2 style) beats a classification head with hierarchy-constrained decoding on Fmax/AUPR here is untested; generation adds eval complexity (mapping text back to GO IDs) for an unproven benefit.
+- GoORetriever's literature grounding depends on ~82% of SwissProt proteins having curated text; low-annotation held-out bins may not benefit, echoing why InterPro2GO alone lost to the frequency baseline.
+- GO-GPT/BioReason-Pro data (wanglab/gogpt-training-data) carries the ~96% homology-memorization risk flagged in GUARDRAILS; any instruction data from it must go through the repaired, deduplicated identity-bin split, not its original split.
+- Automated instruction generation is deferred; if attempted it needs the same multi-seed/Holm-Bonferroni gate as any other component, since template-generation noise could masquerade as a modeling win.
+
+## References
+
+- Schmirler, Heinzinger, Rost (2024). "Fine-tuning protein language models boosts predictions across diverse tasks." Nature Communications 15:7407. https://www.nature.com/articles/s41467-024-51844-2
+- Tan et al. (2024). "Simple, Efficient, and Scalable Structure-Aware Adapter Boosts Protein Language Models." Journal of Chemical Information and Modeling. https://github.com/tyang816/SES-Adapter
+- Duan, Vucetic, et al. (2025). "Boosting the predictive power of protein representations with a corpus of text annotations." Nature Machine Intelligence.
+- Fei et al. (2025). "Prot2Text-V2: Protein Function Prediction with Multimodal Contrastive Alignment." NeurIPS 2025. https://www.proceedings.com/content/085/085713-0883open.pdf
+- Abdine et al. (2024). "Prot2Text: Multimodal Protein's Function Generation with GNNs and Transformers." AAAI 2024.
+- Wang et al. (2025). "ProtGO: universal protein function prediction utilizing multi-modal gene ontology knowledge." Bioinformatics. https://github.com/sunyatawang/ProtGO
+- Xu, Wang (2022). "ProTranslator: Zero-Shot Protein Function Prediction Using Textual Description." RECOMB 2022 / arXiv:2204.10286.
+- Xu et al. (2023). "Multilingual translation for zero-shot biomedical classification using BioTranslator." Nature Communications 14:4075.
+- Xu et al. (2023). "ProtST: Multi-Modality Learning of Protein Sequences and Biomedical Texts." ICML 2023 / arXiv:2301.12040.
+- Yan et al. (2024). "GORetriever: reranking protein-description-based GO candidates by literature-driven deep information retrieval for protein function annotation." Bioinformatics 40(Suppl 2):ii53. https://github.com/ZhuLab-Fudan/GORetriever
+- Yan et al. (2025). "GOAnnotator: accurate protein function annotation using automatically retrieved literature." Bioinformatics. https://github.com/ZhuLab-Fudan/GOAnnotator
+- "The Ultimate Guide to Fine-Tuning LLMs from Basics to Breakthroughs: An Exhaustive Review of Technologies, Research, Best Practices, Applied Research Challenges and Opportunities." arXiv:2408.13296. https://arxiv.org/abs/2408.13296

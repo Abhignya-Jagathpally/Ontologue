@@ -14,7 +14,7 @@ data:
   debug_max_rows: 200   # smoke-test cap; remove for a real run
   split:
     method: mmseqs2_identity_stratified   # reuse Ontologue-PK's proven method
-    identity_bins: [lt30, 30_50, 50_80, ge80, no_hit]
+    identity_bins: [lt30, "30_50", "50_80", ge80, no_hit]
 
 encoder:
   backbone: esm2

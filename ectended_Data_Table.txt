@@ -1,0 +1,67 @@
+PRIORITY DATA FOR FINE-TUNING ESM-2 FOR GENE ONTOLOGY PREDICTION
+Base dataset: https://huggingface.co/datasets/wanglab/gogpt-training-data
+
+The following table lists three high-priority data groups to add beyond the existing GO-GPT columns.
+MF = Molecular Function; CC = Cellular Component.
+
+1. PROTEIN STRUCTURAL CONTACTS
+   New columns: residue_contact_map; residue_distance_matrix
+   Data source: AlphaFold Protein Structure Database (https://alphafold.ebi.ac.uk/)
+                Protein Data Bank (https://www.rcsb.org/)
+   Importance: Identifies spatially neighboring residues that may be distant in the sequence,
+               supporting structure-aware function representations.
+   ESM-2 integration: Add a residue-pair contact prediction auxiliary objective alongside
+                      GO multi-label classification; compare against GO-only ESM-2.
+   Main GO aspects: MF, CC
+   Peer-reviewed support:
+     - Gligorijević et al. (2021). Structure-based protein function prediction using
+       graph convolutional networks (DeepFRI). Nature Communications, 12, 3168.
+       https://doi.org/10.1038/s41467-021-23303-9
+     - DPFunc (2025). Accurately predicting protein function via deep learning with
+       domain-guided structure information. Nature Communications, 16, 70.
+       https://doi.org/10.1038/s41467-024-54816-8
+
+2. EVOLUTIONARY CONSERVATION
+   New columns: residue_conservation_scores
+   Data source: ConSurf (https://consurf.tau.ac.il/) or multiple sequence alignments
+                generated using homologs identified with MMseqs2.
+   Importance: Highlights evolutionarily constrained amino acids and potentially
+               function-specific positions among related proteins.
+   ESM-2 integration: Use conservation as a residue-level auxiliary target or a
+                      learned attention-weighting signal; evaluate against a
+                      matched ESM-2 baseline.
+   Main GO aspects: MF
+   Peer-reviewed support:
+     - FunFam protein families improve residue level molecular function prediction
+       (2019). BMC Bioinformatics.
+       https://doi.org/10.1186/s12859-019-2988-x
+
+3. FUNCTIONAL BINDING AND CATALYTIC SITES
+   New columns: active_site_positions; ligand_binding_residues
+   Data source: Mechanism and Catalytic Site Atlas (M-CSA)
+                https://www.ebi.ac.uk/thornton-srv/m-csa/
+                BioLiP2 https://zhanggroup.org/BioLiP/
+   Importance: Provides residue-level labels for amino acids participating in
+               catalysis or ligand binding; especially relevant for specific MF terms.
+   ESM-2 integration: Add a masked residue-level site-prediction loss alongside
+                      GO classification; do not treat unannotated sites as negatives.
+   Main GO aspects: MF
+   Peer-reviewed support:
+     - PFresGO (2023). An attention mechanism-based deep-learning approach for
+       protein annotation by integrating gene ontology inter-relationships.
+       Bioinformatics, 39(3), btad094.
+       https://doi.org/10.1093/bioinformatics/btad094
+     - BioLiP2 (2024). An updated structure database for biologically relevant
+       ligand-protein interactions. Nucleic Acids Research, 52(D1), D404-D412.
+       https://doi.org/10.1093/nar/gkad630
+
+RECOMMENDED ORDER
+First: structural contacts + evolutionary conservation.
+Then: curated functional-site labels for targeted MF experiments.
+
+NOTE
+These papers justify the biological and methodological relevance of the features;
+they do not establish that adding each feature will improve ESM-2 on GO-GPT.
+Use low-homology held-out splits, consistent GO vocabulary, and ablation studies.
+Curated functional-site annotations should be auxiliary training supervision rather
+than label-revealing evaluation inputs for sequence-only prediction.
