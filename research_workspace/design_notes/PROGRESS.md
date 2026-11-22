@@ -37,8 +37,25 @@ for the full wave design and rationale.
   static binary (no root access on this box) so the pipeline now takes the
   real homology-aware identity-stratified split path, not the fallback —
   `source scripts/env.sh` puts it on PATH.
-- **Wave 2 (starting):** esm_encoder.py+feature_extraction.py+feature_selection.py;
-  model.py+peft.py; auxiliary_heads.py+clustering.py.
+- **Wave 2 (done):** `esm_encoder.py` (frozen ESM2-35M + optional LoRA q,v/r=8),
+  `feature_extraction.py`, `feature_selection.py` (static PCA, 95% EVR rule);
+  `model.py` (MeanPoolBaseline + Triv3Baseline + ForwardHead/flan-t5-small +
+  ReverseRetriever, built together per GUARDRAILS discipline) + `peft.py`
+  (decoder-side prefix/prompt tuning); `auxiliary_heads.py` (signal-peptide
+  head, honestly stubbed -- needs per-residue embeddings + localization
+  labels threaded through in a later pass, not faked) + `clustering.py`
+  (UMAP + NMI/ARI/ASW diagnostics, framed strictly as sanity checks).
+  Full `main.py` run on `configs/base.yaml` verified end-to-end through
+  Stage 8 on first try -- real ESM2-35M + real flan-t5-small + real PCA +
+  real clustering, zero interface mismatches between the three agents'
+  modules. Known gaps to close in a later wave (not blocking): per-residue
+  embeddings and `subcellular_location`/raw-row fields aren't threaded
+  through `features`, so the signal-peptide head and a possible InterPro
+  grounding signal are currently inert; `MeanPoolBaseline`/`Triv3Baseline`/
+  `ReverseRetriever` are built un-fit in `build_model` (no splits visible
+  there) and must be `.fit(...)` by `pipeline/train.py`.
+- **Wave 3 (starting):** alignment.py / quantization.py / pruning.py;
+  train.py + evaluate.py; wire main.py's remaining stages + configs/*.yaml.
 - **Wave 3:** not started.
 - **Wave 4 (GPU smoke test):** not started.
 - **Wave 5 (visualization/report):** not started.
