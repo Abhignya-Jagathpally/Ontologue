@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 from pathlib import Path
 from typing import Optional
 
@@ -23,11 +24,18 @@ import torch
 from sklearn.metrics import average_precision_score, matthews_corrcoef, roc_auc_score
 
 from pipeline.config import log
+from pipeline.cafaeval_io import (
+    run_cafaeval as run_cafaeval_cli,
+    write_cafa_prediction_dir,
+    write_ground_truth_tsv,
+)
 
 # Threshold sweep for Fmax/Smin, per the brief: 0.00 .. 1.00 step 0.01.
 THRESHOLD_SWEEP = np.round(np.arange(0.0, 1.01, 0.01), 2)
 MCC_THRESHOLD = 0.5  # fixed operating point for the binary-prediction metrics (AUC/AUPR use raw scores)
 ALL_METRIC_NAMES = ["fmax", "smin", "aupr", "auc", "mcc"]
+AUC_CHANCE_FLOOR = 0.55  # fixed chance-floor constant: AUC=0.5 is pure chance, require a small margin above it
+LABEL_SHUFFLE_SEED = 0  # fixed seed for the row-level permutation control (reproducible, not re-drawn per run)
 
 
 # ---------------------------------------------------------------------------
@@ -177,6 +185,258 @@ def compute_smin(y_true: np.ndarray, y_score: np.ndarray) -> float:
     return best_s
 
 
+def _score_permutation_control(y_true: np.ndarray, seed: int) -> np.ndarray:
+    """Row-level permutation (label-shuffle) control.
+
+    Shuffles the ROWS of `y_true` with a fixed `seed`, breaking the
+    sequence<->label correspondence (row i's shuffled label vector almost
+    certainly belongs to a different protein now) while leaving every
+    COLUMN's marginal positive rate exactly unchanged -- a permutation of
+    rows cannot change a column's sum, so each GO term's prevalence in the
+    shuffled matrix is identical to the real one.
+
+    No retraining is needed: the caller re-scores the EXISTING
+    mean_pool_baseline score matrix (already computed against the real
+    y_true) against this shuffled ground truth instead, using the same
+    metric functions, to get a chance-level ("the model's embeddings carry
+    no real signal about this specific protein's labels") baseline for
+    Fmax/AUC/etc.
+    """
+    rng = np.random.default_rng(seed)
+    n = y_true.shape[0]
+    perm = rng.permutation(n)
+    shuffled = np.asarray(y_true)[perm]
+    print(f"[evaluate]   label_shuffle_control: permuted {n} rows with seed={seed} (marginal positive rate per column unchanged)")
+    return shuffled
+
+
+def _check_signal_floor(results: dict) -> dict:
+    """For every scored model (every key in `results` except
+    'label_shuffle_control' itself), check two signal floors:
+
+    - clears_auc_floor: auc > AUC_CHANCE_FLOOR (fixed constant -- AUC has
+      a well-defined 0.5-chance baseline, so requiring > 0.55 asks for a
+      small margin above pure chance).
+    - beats_shuffle_control_fmax: fmax > results['label_shuffle_control']['fmax']
+      (a RELATIVE floor, since Fmax has no fixed chance constant -- the
+      label-shuffle run above is the actual chance baseline to beat).
+
+    NO_SIGNAL_FLAG is True if EITHER check fails (or can't be computed,
+    e.g. a missing auc/fmax value, or no label_shuffle_control at all --
+    "we couldn't verify this clears the floor" is treated the same as
+    "it doesn't").
+
+    Returns {model_name: {"clears_auc_floor": bool, "beats_shuffle_control_fmax": bool, "NO_SIGNAL_FLAG": bool}}.
+    """
+    out = {}
+    shuffle_row = results.get("label_shuffle_control", {})
+    shuffle_fmax = shuffle_row.get("fmax")
+    for name, row in results.items():
+        if name == "label_shuffle_control":
+            continue
+        auc = row.get("auc")
+        fmax = row.get("fmax")
+        clears_auc = bool(auc is not None and auc == auc and auc > AUC_CHANCE_FLOOR)
+        beats_shuffle = bool(
+            fmax is not None and fmax == fmax and shuffle_fmax is not None and shuffle_fmax == shuffle_fmax
+            and fmax > shuffle_fmax
+        )
+        no_signal = (not clears_auc) or (not beats_shuffle)
+        out[name] = {
+            "clears_auc_floor": clears_auc,
+            "beats_shuffle_control_fmax": beats_shuffle,
+            "NO_SIGNAL_FLAG": no_signal,
+        }
+        print(
+            f"[evaluate]   signal floor {name}: clears_auc_floor={clears_auc} "
+            f"beats_shuffle_control_fmax={beats_shuffle} NO_SIGNAL_FLAG={no_signal}"
+        )
+    return out
+
+
+def score_by_identity_bin(y_true: np.ndarray, y_score: np.ndarray, identity_bins, metric_fns: dict) -> dict:
+    """Score y_true/y_score separately within each identity bin.
+
+    `identity_bins` must be an array-like of length n (one bin-label
+    STRING per row, in the same row order as `y_true`/`y_score`). The real
+    label set this repo's pipeline/data_preprocessing.py actually emits
+    (see configs/base.yaml's `data.split.identity_bins`) is exactly:
+
+        {"lt30", "30_50", "50_80", "ge80", "no_hit"}
+
+    -- not the "<30"/"30-50"/"50-80"/"80-95"/"95-99.9"/"100"/"no_hit"
+    naming used by some other, unrelated bin scheme; this function loops
+    over whichever distinct labels are actually present in the
+    `identity_bins` array passed in, so it works unchanged if a caller
+    passes a subset or renames bins later.
+
+    `metric_fns` is a dict[str, callable] mapping a metric name to a
+    function with signature (y_true_slice, y_score_slice) -> float, e.g.
+    {"fmax": compute_fmax, "smin": compute_smin, "auc": macro_auc,
+    "aupr": macro_aupr, "mcc": macro_mcc}.
+
+    Returns {bin_label: {metric_name: float, ..., "n": int}} for every
+    distinct bin label found. A bin with n=0 rows (shouldn't happen since
+    bins are derived from the same rows, but guarded anyway) gets NaNs
+    instead of a crash; a metric function that raises for a given bin is
+    caught, printed, and recorded as NaN for that (bin, metric) only.
+
+    WIRING NOTE (deferred to a later wave): this function is fully
+    implemented and ready to use, but pipeline/evaluate.py does not call
+    it yet. pipeline/data_preprocessing.py currently only returns
+    per-SPLIT identity-bin *counts* (`features["identity_bins"] =
+    {"test": {...}, "val": {...}}`), not a per-ROW label aligned to each
+    test-split protein's position in `features["test"]["go_ids"]` /
+    score-matrix rows. Once a later wave threads such a per-row array
+    through (e.g. `features["test"]["identity_bins"]`), the caller just
+    needs to pass it straight into this function alongside each model's
+    existing score matrix -- nothing in this function's implementation
+    needs to change for that wiring to land.
+    """
+    identity_bins = np.asarray(identity_bins)
+    y_true = np.asarray(y_true)
+    y_score = np.asarray(y_score)
+    if identity_bins.shape[0] != y_true.shape[0]:
+        raise ValueError(
+            f"score_by_identity_bin: identity_bins length {identity_bins.shape[0]} != "
+            f"y_true rows {y_true.shape[0]}"
+        )
+    out = {}
+    distinct = sorted(set(identity_bins.tolist()))
+    print(f"[evaluate] score_by_identity_bin: {len(distinct)} distinct bin labels found: {distinct}")
+    for label in distinct:
+        mask = identity_bins == label
+        n = int(mask.sum())
+        row: dict = {"n": n}
+        if n == 0:
+            for metric_name in metric_fns:
+                row[metric_name] = float("nan")
+            out[label] = row
+            continue
+        y_true_bin = y_true[mask]
+        y_score_bin = y_score[mask]
+        for metric_name, fn in metric_fns.items():
+            try:
+                row[metric_name] = fn(y_true_bin, y_score_bin)
+            except Exception as exc:  # a metric can be undefined on a small/degenerate bin
+                print(f"[evaluate] score_by_identity_bin: bin={label} metric={metric_name} FAILED: {exc}")
+                row[metric_name] = float("nan")
+        print(f"[evaluate] score_by_identity_bin: bin={label} n={n} -> {row}")
+        out[label] = row
+    return out
+
+
+def compute_term_frequency_buckets(term_vocab: list, splits: Optional[dict]) -> dict:
+    """Bucket `term_vocab` into common/mid/rare terciles by TRAIN-SET
+    frequency, so evaluate.py can check that imbalance-aware training
+    (pipeline/data_balance.py's inverse-frequency / class-balanced loss
+    weights) actually helps both common AND rare GO terms, not just the
+    macro average -- per goal.md.
+
+    pipeline/data_balance.py writes `class_weights.npz` with a `term_vocab`
+    array, but only the DERIVED weight arrays (inverse_freq/effective_num),
+    not the raw per-term counts themselves -- re-deriving counts from
+    `splits["train"]` (iterate rows, count `go_ids`) is cheaper than
+    reverse-engineering counts out of those weight arrays, and is the exact
+    same counting loop pipeline/data_balance.py's `report_balance` already
+    does.
+
+    Returns {bucket_name: {"indices": np.ndarray[int], "n_terms": int,
+    "count_min": int, "count_max": int}} for bucket_name in
+    ("common", "mid", "rare"), or {} if `splits["train"]` isn't available
+    (an honest skip, never a crash -- callers must handle an empty dict).
+    "common" = top third of term_vocab by train-set count, "rare" = bottom
+    third (including zero/near-zero count terms -- and, since vocab_size
+    may not divide evenly by 3, "rare" also absorbs the remainder), "mid"
+    = the middle third.
+    """
+    vocab_size = len(term_vocab)
+    if not splits or not splits.get("train"):
+        print(
+            "[evaluate] compute_term_frequency_buckets: SKIPPED (no splits['train'] provided -- "
+            "caller did not pass splits= to run_evaluation, or splits['train'] is empty -- cannot "
+            "derive train-set term frequency, so by_frequency_bucket stratification will be empty)"
+        )
+        return {}
+
+    term_counts: dict = {}
+    for row in splits["train"]:
+        for term in row.get("go_ids") or []:
+            term_counts[term] = term_counts.get(term, 0) + 1
+
+    counts = np.array([term_counts.get(term, 0) for term in term_vocab], dtype=np.int64)
+    order = np.argsort(-counts)  # descending by train-set count
+    n_common = vocab_size // 3
+    n_mid = vocab_size // 3
+    # "rare" absorbs the remainder when vocab_size isn't divisible by 3 --
+    # consistent with "rare" already being the catch-all for zero/near-zero
+    # count terms.
+    bucket_indices = {
+        "common": order[:n_common],
+        "mid": order[n_common:n_common + n_mid],
+        "rare": order[n_common + n_mid:],
+    }
+    buckets = {}
+    for name, idx in bucket_indices.items():
+        bucket_counts = counts[idx]
+        buckets[name] = {
+            "indices": idx,
+            "n_terms": int(len(idx)),
+            "count_min": int(bucket_counts.min()) if len(idx) else None,
+            "count_max": int(bucket_counts.max()) if len(idx) else None,
+        }
+        print(
+            f"[evaluate] compute_term_frequency_buckets: bucket={name} n_terms={buckets[name]['n_terms']} "
+            f"train_count_range=[{buckets[name]['count_min']}, {buckets[name]['count_max']}]"
+        )
+    return buckets
+
+
+def score_by_frequency_bucket(y_true: np.ndarray, y_score: np.ndarray, buckets: dict, metric_fns: dict) -> dict:
+    """Score y_true/y_score restricted to the TERM COLUMNS in each
+    common/mid/rare frequency bucket (from `compute_term_frequency_buckets`),
+    using the same (y_true_slice, y_score_slice) -> float `metric_fns`
+    convention `score_by_identity_bin` above uses -- except here the slice
+    is over columns (GO terms), not rows (proteins), since this
+    stratification asks "does this model do better/worse on common vs.
+    rare GO terms", not "...on high vs. low sequence-identity proteins".
+
+    Returns {} if `buckets` is empty (propagates compute_term_frequency_buckets's
+    honest skip rather than crashing). Otherwise returns
+    {bucket_name: {metric_name: float, ..., "n_terms": int, "count_min": int,
+    "count_max": int}} for every bucket in `buckets`.
+    """
+    if not buckets:
+        return {}
+    y_true = np.asarray(y_true)
+    y_score = np.asarray(y_score)
+    out = {}
+    for bucket_name, bucket_info in buckets.items():
+        idx = bucket_info["indices"]
+        n_terms = int(len(idx))
+        row: dict = {
+            "n_terms": n_terms,
+            "count_min": bucket_info.get("count_min"),
+            "count_max": bucket_info.get("count_max"),
+        }
+        if n_terms == 0:
+            for metric_name in metric_fns:
+                row[metric_name] = float("nan")
+            out[bucket_name] = row
+            continue
+        y_true_bucket = y_true[:, idx]
+        y_score_bucket = y_score[:, idx]
+        for metric_name, fn in metric_fns.items():
+            try:
+                row[metric_name] = fn(y_true_bucket, y_score_bucket)
+            except Exception as exc:  # a metric can be undefined on a small/degenerate bucket
+                print(f"[evaluate] score_by_frequency_bucket: bucket={bucket_name} metric={metric_name} FAILED: {exc}")
+                row[metric_name] = float("nan")
+        print(f"[evaluate] score_by_frequency_bucket: bucket={bucket_name} n_terms={n_terms} -> {row}")
+        out[bucket_name] = row
+    return out
+
+
 def score_all_metrics(y_true: np.ndarray, y_score: np.ndarray, metric_names: list) -> dict:
     """Compute whichever of fmax/smin/aupr/auc/mcc are requested for one
     (y_true, y_score) pair and return a flat {metric_name: float} dict."""
@@ -199,16 +459,22 @@ def score_all_metrics(y_true: np.ndarray, y_score: np.ndarray, metric_names: lis
 # a printed reason if that model/baseline is not usable right now)
 # ---------------------------------------------------------------------------
 
-def _score_mean_pool(model: dict, split: dict, term_vocab: list) -> Optional[np.ndarray]:
-    """Run MeanPoolBaseline over split embeddings -> sigmoid probabilities."""
+def _score_mean_pool(model: dict, split: dict, term_vocab: list) -> tuple[Optional[np.ndarray], str]:
+    """Run MeanPoolBaseline over split embeddings -> sigmoid probabilities.
+
+    Returns (scores_or_None, reason) -- `reason` explains the skip when
+    scores is None (unused otherwise), so callers can record an honest
+    `{"status": "skipped", "reason": ...}` row instead of a silent absence."""
     baseline = model.get("mean_pool_baseline")
     if baseline is None:
-        print("[evaluate] mean_pool_baseline: SKIPPED (not present in model dict)")
-        return None
+        reason = "not present in model dict"
+        print(f"[evaluate] mean_pool_baseline: SKIPPED ({reason})")
+        return None, reason
     embeddings = split["embeddings"]  # (n, hidden_dim)
     if embeddings.shape[0] == 0:
-        print("[evaluate] mean_pool_baseline: SKIPPED (empty split)")
-        return None
+        reason = "empty split"
+        print(f"[evaluate] mean_pool_baseline: SKIPPED ({reason})")
+        return None, reason
     try:
         device = next(baseline.parameters()).device  # respect wherever this model already lives
     except StopIteration:
@@ -218,27 +484,31 @@ def _score_mean_pool(model: dict, split: dict, term_vocab: list) -> Optional[np.
         logits = baseline(embeddings.to(device))  # (n, vocab_size)
         scores = torch.sigmoid(logits).detach().cpu().numpy()
     if scores.shape[1] != len(term_vocab):
-        print(
-            f"[evaluate] mean_pool_baseline: SKIPPED (output dim {scores.shape[1]} != "
-            f"term_vocab size {len(term_vocab)} -- still the build_model placeholder, not "
-            f"rebuilt/retrained against the real vocabulary yet)"
+        reason = (
+            f"output dim {scores.shape[1]} != term_vocab size {len(term_vocab)} -- still the "
+            "build_model placeholder, not rebuilt/retrained against the real vocabulary yet"
         )
-        return None
+        print(f"[evaluate] mean_pool_baseline: SKIPPED ({reason})")
+        return None, reason
     print(f"[evaluate] mean_pool_baseline: scored -> matrix shape {scores.shape}")
-    return scores
+    return scores, "scored"
 
 
-def _score_triv3(model: dict, split: dict, term_vocab: list) -> Optional[np.ndarray]:
+def _score_triv3(model: dict, split: dict, term_vocab: list) -> tuple[Optional[np.ndarray], str]:
     """Every protein gets the identical score row: 1.0 for the fitted top-k
-    terms, 0.0 elsewhere (TRIV-3 has no per-protein signal by design)."""
+    terms, 0.0 elsewhere (TRIV-3 has no per-protein signal by design).
+
+    Returns (scores_or_None, reason) -- see _score_mean_pool's docstring."""
     baseline = model.get("triv3_baseline")
     if baseline is None or not getattr(baseline, "top_terms", None):
-        print("[evaluate] triv3_baseline: SKIPPED (not present, or .fit(training_ranking) was never called -- top_terms is empty)")
-        return None
+        reason = "not present, or .fit(training_ranking) was never called -- top_terms is empty"
+        print(f"[evaluate] triv3_baseline: SKIPPED ({reason})")
+        return None, reason
     n = split["embeddings"].shape[0]
     if n == 0:
-        print("[evaluate] triv3_baseline: SKIPPED (empty split)")
-        return None
+        reason = "empty split"
+        print(f"[evaluate] triv3_baseline: SKIPPED ({reason})")
+        return None, reason
     term_index = {term: i for i, term in enumerate(term_vocab)}
     row = np.zeros(len(term_vocab), dtype=np.float32)
     n_missing = 0
@@ -252,29 +522,43 @@ def _score_triv3(model: dict, split: dict, term_vocab: list) -> Optional[np.ndar
         print(f"[evaluate] triv3_baseline: {n_missing}/{len(baseline.top_terms)} top-terms not found in term_vocab (ignored)")
     scores = np.tile(row, (n, 1))  # (n, vocab_size), identical row repeated
     print(f"[evaluate] triv3_baseline: scored -> matrix shape {scores.shape} (top_terms={baseline.top_terms})")
-    return scores
+    return scores, "scored"
 
 
-def _score_forward_head(model: dict, split: dict, term_vocab: list, split_name: str = "test") -> Optional[np.ndarray]:
+def _score_forward_head(model: dict, split: dict, term_vocab: list, split_name: str = "test") -> tuple[Optional[np.ndarray], str]:
     """Seq->GO generation head. Needs raw sequence text (not just pooled
-    embeddings) to build prompts -- skips cleanly if that isn't available."""
+    embeddings) to build prompts -- skips cleanly if that isn't available.
+
+    Returns (scores_or_None, reason) -- see _score_mean_pool's docstring."""
     head = model.get("forward_head")
     if head is None:
-        print("[evaluate] forward_head: SKIPPED (not present in model dict)")
-        return None
+        reason = "not present in model dict"
+        print(f"[evaluate] forward_head: SKIPPED ({reason})")
+        return None, reason
     sequences = split.get("sequences")
     if not sequences:
-        print(
-            f"[evaluate] forward_head: SKIPPED (features['{split_name}'] has no raw 'sequences' field -- "
-            "ForwardHead.generate_go_terms needs sequence text to build seq->GO prompts, and "
-            "feature_extraction.py only carries forward embeddings/go_ids/protein_ids)"
+        reason = (
+            f"features['{split_name}'] has no raw 'sequences' field -- ForwardHead.generate_go_terms "
+            "needs sequence text to build seq->GO prompts, and feature_extraction.py only carries "
+            "forward embeddings/go_ids/protein_ids"
         )
-        return None
+        print(f"[evaluate] forward_head: SKIPPED ({reason})")
+        return None, reason
+    # Batched, not one `generate()` call over the whole split: generate_go_terms's
+    # tokenizer call is now max_length-bounded (pipeline/model.py), but a single
+    # `.generate()` over thousands of rows at once is still wasteful/risky memory-
+    # wise -- batch at a small, fixed size (independent of cfg['train']['batch_size'],
+    # which is tuned for the much cheaper mean-pool linear head).
+    gen_batch_size = 16
     try:
-        predicted_lists = head.generate_go_terms(sequences)  # list[list[str]], one per protein
+        predicted_lists = []
+        for start in range(0, len(sequences), gen_batch_size):
+            batch_seqs = sequences[start:start + gen_batch_size]
+            predicted_lists.extend(head.generate_go_terms(batch_seqs))
     except Exception as exc:  # generation can fail for many reasons (OOM, bad checkpoint, etc.)
-        print(f"[evaluate] forward_head: SKIPPED (generate_go_terms failed: {exc})")
-        return None
+        reason = f"generate_go_terms failed: {exc}"
+        print(f"[evaluate] forward_head: SKIPPED ({reason})")
+        return None, reason
     term_index = {term: i for i, term in enumerate(term_vocab)}
     scores = np.zeros((len(sequences), len(term_vocab)), dtype=np.float32)
     for i, terms in enumerate(predicted_lists):
@@ -283,24 +567,66 @@ def _score_forward_head(model: dict, split: dict, term_vocab: list, split_name: 
             if j is not None:
                 scores[i, j] = 1.0
     print(f"[evaluate] forward_head: scored -> matrix shape {scores.shape} (binary presence/absence, not calibrated probabilities)")
-    return scores
+    return scores, "scored"
 
 
-def _check_reverse_retriever(model: dict) -> None:
+def _check_reverse_retriever(model: dict, results: dict) -> None:
     """ReverseRetriever does GO->sequence retrieval, the opposite task from
     everything else scored here (seq->GO term prediction). It has no
     per-term score vector to compare against Fmax/Smin/AUC/AUPR/MCC, so it
     is always reported as skipped rather than forced into a shape it
-    doesn't produce."""
+    doesn't produce -- but still recorded into `results["reverse_retriever"]`
+    as an honest {"status": "skipped", "reason": ...} row, same as every
+    other skipped arm, rather than a silent absence from eval_metrics.json."""
     retriever = model.get("reverse_retriever")
     if retriever is None:
-        print("[evaluate] reverse_retriever: SKIPPED (not present in model dict)")
+        reason = "not present in model dict"
     else:
-        print(
-            "[evaluate] reverse_retriever: SKIPPED (performs GO->sequence retrieval, not "
-            "sequence->GO scoring -- not comparable via these term-prediction metrics; "
-            "evaluate it separately, e.g. retrieval@k against held-out query GO sets)"
+        reason = (
+            "performs GO->sequence retrieval, not sequence->GO scoring -- not comparable via "
+            "these term-prediction metrics; evaluate it separately, e.g. retrieval@k against "
+            "held-out query GO sets"
         )
+    print(f"[evaluate] reverse_retriever: SKIPPED ({reason})")
+    results["reverse_retriever"] = {"status": "skipped", "reason": reason}
+
+
+# ---------------------------------------------------------------------------
+# Real (IA-weighted) Smin/Fmax via the cafaeval CLI, per model
+# ---------------------------------------------------------------------------
+
+def _cafaeval_score_model(
+    model_name: str,
+    protein_ids,
+    term_vocab: list,
+    y_true: np.ndarray,
+    scores: np.ndarray,
+    cfg: dict,
+    out_dir: Path,
+    split_name: str,
+) -> Optional[dict]:
+    """Run the real cafaeval CLI for ONE model's score matrix on ONE split
+    and return `parse_fmax_ia`'s parsed dict (fmax/ia_fmax/smin/...), or
+    None if cafaeval couldn't produce a result (CLI not installed, OBO
+    missing, non-zero exit, etc.) -- callers fall back to the hand-rolled
+    compute_fmax/compute_smin in that case, never crash.
+    """
+    obo_path = cfg.get("go", {}).get("obo_path")
+    cafa_dir = Path(out_dir) / "cafaeval_real" / split_name / model_name
+    try:
+        pred_dir = write_cafa_prediction_dir(protein_ids, term_vocab, scores, cafa_dir / "preds")
+        gt_path = write_ground_truth_tsv(protein_ids, term_vocab, y_true, cafa_dir / "ground_truth.tsv")
+    except Exception as exc:
+        print(f"[evaluate] real cafaeval ({model_name}/{split_name}): SKIPPED -- failed writing CAFA-format files: {exc}")
+        return None
+    result = run_cafaeval_cli(cfg, pred_dir, gt_path, obo_path, cafa_dir / "results")
+    if result.get("status") != "ran" or not result.get("parsed"):
+        print(
+            f"[evaluate] real cafaeval ({model_name}/{split_name}): unavailable "
+            f"(status={result.get('status')}) -- keeping hand-rolled Fmax/Smin"
+        )
+        return None
+    return result["parsed"]
 
 
 # ---------------------------------------------------------------------------
@@ -320,8 +646,13 @@ def _print_comparison_table(split_results: dict, metric_names: list, split_name:
     for name, row in split_results.items():
         print(f"{name:<22}" + "".join(f"{row.get(m, float('nan')):>10.4f}" for m in metric_names))
     print("-" * len(header))
-    has_mean_pool = "mean_pool_baseline" in split_results
-    has_triv3 = "triv3_baseline" in split_results
+    # Checked against "really scored", not merely "has a dict entry" --
+    # since every skipped arm now also gets a {"status": "skipped", ...}
+    # placeholder row in split_results (so it's visible in eval_metrics.json),
+    # a bare `name in split_results` check would no longer tell skipped
+    # baselines apart from scored ones.
+    has_mean_pool = "mean_pool_baseline" in split_results and split_results["mean_pool_baseline"].get("status") != "skipped"
+    has_triv3 = "triv3_baseline" in split_results and split_results["triv3_baseline"].get("status") != "skipped"
     if not (has_mean_pool and has_triv3):
         print(
             "[evaluate] WARNING: mean_pool_baseline and/or triv3_baseline were NOT scored in "
@@ -330,10 +661,52 @@ def _print_comparison_table(split_results: dict, metric_names: list, split_name:
         )
 
 
-def _evaluate_split(model: dict, features: dict, split_name: str, term_vocab: list, metric_names: list) -> tuple:
+def _evaluate_split(
+    model: dict,
+    features: dict,
+    split_name: str,
+    term_vocab: list,
+    metric_names: list,
+    cfg: Optional[dict] = None,
+    out_dir: Optional[Path] = None,
+    identity_bin_per_row: Optional[list] = None,
+    best_hit_train_id: Optional[dict] = None,
+    train_rows_by_id: Optional[dict] = None,
+    term_freq_buckets: Optional[dict] = None,
+    device=None,
+) -> tuple:
     """Score every usable model/baseline on one split. Returns
     (metrics_dict, score_matrices_dict) -- the latter kept around only for
-    the optional cafaeval export (test split only)."""
+    the optional cafaeval export (test split only).
+
+    `cfg`/`out_dir` are optional: when both are given AND this file's
+    existing cafaeval gate (`cfg['eval']['cafaeval']` truthy and
+    `cfg['go']['obo_path']` set to a file that exists -- same gate
+    `_run_cafaeval` below already used) is open, each model's Smin (and,
+    opportunistically, Fmax) is recomputed via the real `cafaeval` CLI and
+    overrides the hand-rolled approximation; otherwise the hand-rolled
+    numbers stand unchanged. Either way every model's row carries a
+    `smin_source`/`fmax_source` label so it's always clear which one
+    produced the number.
+
+    `identity_bin_per_row`/`best_hit_train_id`/`train_rows_by_id` are
+    optional, caller-supplied (from pipeline/data_preprocessing.py's
+    clean_and_split output, threaded through run_evaluation's `splits`
+    param) extras needed by the diamond_transfer/stle/blend/gogpt scorers
+    below; when any is None those scorers degrade to an honest skip rather
+    than crash. `device` likewise optional, needed only by the STLE/GO-GPT
+    scorers.
+
+    `term_freq_buckets` (from `compute_term_frequency_buckets`, computed
+    once in `run_evaluation` and passed to every split) drives the
+    common/mid/rare GO-term-frequency stratification: every model scored
+    here with a usable (y_true, scores) pair gets a `"by_frequency_bucket"`
+    key in its results row alongside its macro metrics, so a later read of
+    eval_metrics.json can check goal.md's imbalance-aware-training claim
+    directly (does the inverse-frequency/class-balanced loss actually help
+    BOTH common and rare terms, not just the macro average). None/empty
+    degrades to an honest `{}` per model, never a crash.
+    """
     split = features.get(split_name)
     if split is None:
         print(f"[evaluate] split '{split_name}' not present in features -- skipping")
@@ -343,6 +716,30 @@ def _evaluate_split(model: dict, features: dict, split_name: str, term_vocab: li
     n_rows = y_true.shape[0]
     print(f"\n[evaluate] -- scoring split='{split_name}': n={n_rows}, vocab_size={len(term_vocab)} --")
 
+    # Built once, shared by every model's by_frequency_bucket stratification
+    # below AND by the gogpt_baseline call further down (which previously
+    # built its own identical copy of this same dict inline).
+    metric_fns_all = {
+        name: fn for name, fn in (
+            ("fmax", compute_fmax), ("smin", compute_smin), ("aupr", macro_aupr),
+            ("auc", macro_auc), ("mcc", macro_mcc),
+        ) if name in metric_names
+    }
+
+    cfg = cfg or {}
+    obo_path = cfg.get("go", {}).get("obo_path")
+    real_cafaeval_ready = bool(cfg.get("eval", {}).get("cafaeval")) and bool(obo_path) and Path(obo_path).exists()
+    protein_ids = split.get("protein_ids")
+    if real_cafaeval_ready and protein_ids is None:
+        print(
+            f"[evaluate] real cafaeval requested for split='{split_name}' but features['{split_name}'] has no "
+            f"'protein_ids' field -- falling back to hand-rolled Fmax/Smin for every model on this split"
+        )
+        real_cafaeval_ready = False
+    if real_cafaeval_ready and out_dir is None:
+        print("[evaluate] real cafaeval requested but no out_dir given to _evaluate_split -- falling back to hand-rolled Fmax/Smin")
+        real_cafaeval_ready = False
+
     scorers = {
         "mean_pool_baseline": lambda m, s, v: _score_mean_pool(m, s, v),
         "triv3_baseline": lambda m, s, v: _score_triv3(m, s, v),
@@ -351,13 +748,236 @@ def _evaluate_split(model: dict, features: dict, split_name: str, term_vocab: li
     results = {}
     score_matrices = {}
     for name, scorer_fn in scorers.items():
-        scores = scorer_fn(model, split, term_vocab)
+        scores, reason = scorer_fn(model, split, term_vocab)
         if scores is None:
+            results[name] = {"status": "skipped", "reason": reason}
             continue
         print(f"[evaluate] {name}: computing metrics {metric_names}")
-        results[name] = score_all_metrics(y_true, scores, metric_names)
+        row = score_all_metrics(y_true, scores, metric_names)
+        if "fmax" in metric_names:
+            row["fmax_source"] = "hand_rolled"
+        if "smin" in metric_names:
+            row["smin_source"] = "hand_rolled"
+
+        if real_cafaeval_ready and ("fmax" in metric_names or "smin" in metric_names):
+            parsed = _cafaeval_score_model(name, protein_ids, term_vocab, y_true, scores, cfg, out_dir, split_name)
+            if parsed:
+                if "smin" in metric_names and parsed.get("smin") is not None:
+                    row["smin"] = parsed["smin"]
+                    row["smin_source"] = "cafaeval"
+                    row["smin_unweighted"] = parsed.get("smin_unweighted")
+                    row["ia_fmax"] = parsed.get("ia_fmax")
+                if "fmax" in metric_names and parsed.get("fmax") is not None:
+                    row["fmax"] = parsed["fmax"]
+                    row["fmax_source"] = "cafaeval"
+
+        row["by_frequency_bucket"] = score_by_frequency_bucket(y_true, scores, term_freq_buckets or {}, metric_fns_all)
+        results[name] = row
         score_matrices[name] = scores
-    _check_reverse_retriever(model)
+
+    # -----------------------------------------------------------------
+    # Additional scorers: diamond_transfer, stle, the non-learned blend,
+    # and (opt-in) GO-GPT/BioReason-Pro. Each individually try/except
+    # guarded so one scorer's failure never kills the others or the run.
+    # -----------------------------------------------------------------
+    diamond_scores = None
+    stle_scores = None
+
+    if identity_bin_per_row is not None and best_hit_train_id is not None and train_rows_by_id is not None:
+        try:
+            from pipeline.retrieval_baselines import diamond_transfer_baseline
+            # split["protein_ids"] (pipeline/feature_extraction.py) and
+            # best_hit_train_id's keys (pipeline/data_preprocessing.py's
+            # clean_and_split) both default to row.get("id") when present,
+            # so they line up for every real row that carries an "id" field
+            # (true for every row this pipeline's HF datasets emit); only a
+            # row with a missing "id" could use a differing fallback format
+            # between the two modules.
+            eval_rows = [{"id": pid} for pid in split["protein_ids"]]
+            diamond_scores = diamond_transfer_baseline(eval_rows, train_rows_by_id, best_hit_train_id, term_vocab)
+            print(f"[evaluate] diamond_transfer: computing metrics {metric_names}")
+            row = score_all_metrics(y_true, diamond_scores, metric_names)
+            if "fmax" in metric_names:
+                row["fmax_source"] = "hand_rolled"
+            if "smin" in metric_names:
+                row["smin_source"] = "hand_rolled"
+            row["by_frequency_bucket"] = score_by_frequency_bucket(y_true, diamond_scores, term_freq_buckets or {}, metric_fns_all)
+            results["diamond_transfer"] = row
+            score_matrices["diamond_transfer"] = diamond_scores
+        except Exception as exc:
+            reason = f"failed: {exc}"
+            print(f"[evaluate] diamond_transfer: SKIPPED ({reason})")
+            diamond_scores = None
+            results["diamond_transfer"] = {"status": "skipped", "reason": reason}
+    else:
+        reason = (
+            "identity_bin_per_row/best_hit_train_id/train_rows_by_id not provided -- caller did "
+            "not pass splits= to run_evaluation"
+        )
+        print(f"[evaluate] diamond_transfer: SKIPPED ({reason})")
+        results["diamond_transfer"] = {"status": "skipped", "reason": reason}
+
+    stle_head = model.get("sparse_term_local_head")
+    encoder = model.get("encoder")
+    if stle_head is not None and split.get("sequences") and encoder is not None:
+        try:
+            stle_head.eval()
+            sequences = split["sequences"]
+            n_seq = len(sequences)
+            batch_size = int((cfg.get("train", {}) or {}).get("batch_size", 32)) if cfg else 32
+            logits_chunks = []
+            with torch.no_grad():
+                for start in range(0, n_seq, batch_size):
+                    batch_seqs = sequences[start:start + batch_size]
+                    hidden, mask = encoder.encode_residues(batch_seqs)
+                    logits_chunks.append(stle_head(hidden, mask).detach().cpu())
+            logits_full = torch.cat(logits_chunks, dim=0) if logits_chunks else torch.zeros((0, len(term_vocab)))
+            candidate_scores = torch.sigmoid(logits_full).numpy()
+            if candidate_scores.shape[1] != len(term_vocab):
+                reason = (
+                    f"output dim {candidate_scores.shape[1]} != term_vocab size {len(term_vocab)} -- "
+                    "still build_model's placeholder, not rebuilt/retrained against the real "
+                    "vocabulary yet"
+                )
+                print(f"[evaluate] stle: SKIPPED ({reason})")
+                results["stle"] = {"status": "skipped", "reason": reason}
+            else:
+                stle_scores = candidate_scores
+                print(f"[evaluate] stle: computing metrics {metric_names}")
+                row = score_all_metrics(y_true, stle_scores, metric_names)
+                if "fmax" in metric_names:
+                    row["fmax_source"] = "hand_rolled"
+                if "smin" in metric_names:
+                    row["smin_source"] = "hand_rolled"
+                row["by_frequency_bucket"] = score_by_frequency_bucket(y_true, stle_scores, term_freq_buckets or {}, metric_fns_all)
+                results["stle"] = row
+                score_matrices["stle"] = stle_scores
+        except Exception as exc:
+            reason = f"failed: {exc}"
+            print(f"[evaluate] stle: SKIPPED ({reason})")
+            stle_scores = None
+            results["stle"] = {"status": "skipped", "reason": reason}
+    else:
+        reason = "sparse_term_local_head/sequences/encoder not available"
+        print(f"[evaluate] stle: SKIPPED ({reason})")
+        results["stle"] = {"status": "skipped", "reason": reason}
+
+    if diamond_scores is not None and stle_scores is not None and identity_bin_per_row is not None:
+        try:
+            from pipeline.blend import hard_identity_bin_blend
+            blend_scores = hard_identity_bin_blend(diamond_scores, stle_scores, identity_bin_per_row)
+            print(f"[evaluate] novel_stack_blend: computing metrics {metric_names}")
+            row = score_all_metrics(y_true, blend_scores, metric_names)
+            if "fmax" in metric_names:
+                row["fmax_source"] = "hand_rolled"
+            if "smin" in metric_names:
+                row["smin_source"] = "hand_rolled"
+            row["by_frequency_bucket"] = score_by_frequency_bucket(y_true, blend_scores, term_freq_buckets or {}, metric_fns_all)
+            results["novel_stack_blend"] = row
+            score_matrices["novel_stack_blend"] = blend_scores
+
+            # "full novel stack" row: blend + forward_head's own predictions,
+            # folded in via a non-learned element-wise-max (set-union) rule --
+            # explicitly NOT a learned combiner (GUARDRAILS.md forbids
+            # learned blend gates).
+            if "forward_head" in score_matrices:
+                full_stack_scores = np.maximum(blend_scores, score_matrices["forward_head"])
+                print(
+                    f"[evaluate] full_novel_stack: computing metrics {metric_names} "
+                    "(element-wise max/union of novel_stack_blend + forward_head, non-learned rule)"
+                )
+                row2 = score_all_metrics(y_true, full_stack_scores, metric_names)
+                if "fmax" in metric_names:
+                    row2["fmax_source"] = "hand_rolled"
+                if "smin" in metric_names:
+                    row2["smin_source"] = "hand_rolled"
+                row2["by_frequency_bucket"] = score_by_frequency_bucket(y_true, full_stack_scores, term_freq_buckets or {}, metric_fns_all)
+                results["full_novel_stack"] = row2
+                score_matrices["full_novel_stack"] = full_stack_scores
+            else:
+                reason = "forward_head score matrix not available this split"
+                print(f"[evaluate] full_novel_stack: SKIPPED ({reason})")
+                results["full_novel_stack"] = {"status": "skipped", "reason": reason}
+        except Exception as exc:
+            reason = f"failed: {exc}"
+            print(f"[evaluate] novel_stack_blend: SKIPPED ({reason})")
+            # novel_stack_blend's own row may already have been written above
+            # before the failure (e.g. if only the full_novel_stack step
+            # raised) -- only backfill an honest skip entry for whichever of
+            # the two is still missing, never overwrite a real result.
+            if "novel_stack_blend" not in results:
+                results["novel_stack_blend"] = {"status": "skipped", "reason": reason}
+            if "full_novel_stack" not in results:
+                results["full_novel_stack"] = {"status": "skipped", "reason": reason}
+    else:
+        reason = (
+            "need both diamond_transfer AND stle score matrices plus identity_bin_per_row -- "
+            "never fabricating one side of the blend"
+        )
+        print(f"[evaluate] novel_stack_blend: SKIPPED ({reason})")
+        results["novel_stack_blend"] = {"status": "skipped", "reason": reason}
+        results["full_novel_stack"] = {"status": "skipped", "reason": reason}
+
+    gogpt_requested = "gogpt" in ((cfg.get("eval", {}) or {}).get("baselines") or []) if cfg else False
+    if gogpt_requested and split.get("sequences"):
+        try:
+            from pipeline.baselines_gogpt import score_gogpt_baseline, GoGptUnavailableError
+        except ImportError as exc:
+            reason = f"pipeline.baselines_gogpt not importable: {exc}"
+            print(f"[evaluate] gogpt_baseline: SKIPPED ({reason})")
+            results["gogpt_baseline"] = {"status": "skipped", "reason": reason}
+        else:
+            bins_for_gogpt = identity_bin_per_row if identity_bin_per_row is not None else ["no_hit"] * len(split["sequences"])
+            try:
+                gogpt_result = score_gogpt_baseline(
+                    sequences=split["sequences"], go_ids_true=split["go_ids"],
+                    identity_bins=bins_for_gogpt, cfg=cfg, device=device,
+                    metric_fns=metric_fns_all,
+                )
+                results["gogpt_baseline"] = dict(gogpt_result["overall"])
+                results["gogpt_baseline"]["_by_identity_bin"] = gogpt_result.get("by_identity_bin")
+                # NOT score_by_frequency_bucket(term_vocab's bucket column indices):
+                # score_gogpt_baseline builds its OWN combined true+predicted term
+                # vocabulary internally (pipeline/baselines_gogpt.py's
+                # score_gogpt_baseline, `term_vocab = sorted({... go_ids_true +
+                # predicted_go_ids ...})`), not this split's shared `term_vocab` --
+                # so `term_freq_buckets`' column indices (computed against the
+                # shared vocab) would silently misalign with gogpt's own y_true/
+                # y_score columns. score_gogpt_baseline also never returns its
+                # y_true/y_score matrices, so there is nothing to re-slice here
+                # even if the vocabularies did match. Recording an honest None
+                # rather than a silently-misaligned stratification.
+                results["gogpt_baseline"]["by_frequency_bucket"] = None
+                print(
+                    "[evaluate] gogpt_baseline: by_frequency_bucket SKIPPED (gogpt scores against its "
+                    "own combined true+predicted term vocabulary, not this split's shared term_vocab -- "
+                    "would misalign with term_freq_buckets' column indices)"
+                )
+            except GoGptUnavailableError as e:
+                reason = str(e)
+                print(f"[evaluate] gogpt baseline SKIPPED: {reason}")
+                results["gogpt_baseline"] = {"status": "skipped", "reason": reason}
+            except Exception as exc:
+                reason = f"unexpected failure: {exc}"
+                print(f"[evaluate] gogpt_baseline: SKIPPED ({reason})")
+                results["gogpt_baseline"] = {"status": "skipped", "reason": reason}
+    else:
+        reason = "cfg['eval']['baselines'] does not list 'gogpt', or this split has no raw sequences"
+        print(f"[evaluate] gogpt_baseline: SKIPPED ({reason})")
+        results["gogpt_baseline"] = {"status": "skipped", "reason": reason}
+
+    if "mean_pool_baseline" in score_matrices:
+        shuffled_y_true = _score_permutation_control(y_true, seed=LABEL_SHUFFLE_SEED)
+        print(f"[evaluate] label_shuffle_control: re-scoring mean_pool_baseline's existing score matrix against shuffled labels")
+        results["label_shuffle_control"] = score_all_metrics(shuffled_y_true, score_matrices["mean_pool_baseline"], metric_names)
+    else:
+        print("[evaluate] label_shuffle_control: SKIPPED (mean_pool_baseline score matrix not available on this split)")
+
+    floors = _check_signal_floor(results)
+    for name, floor in floors.items():
+        results[name]["signal_floor"] = floor
+
+    _check_reverse_retriever(model, results)
 
     _print_comparison_table(results, metric_names, split_name)
     return results, score_matrices
@@ -422,7 +1042,7 @@ def _run_cafaeval(model: dict, features: dict, term_vocab: list, score_matrices:
         print(f"[evaluate] cafaeval: wrote predictions for {model_name} -> {pred_path} ({n_lines} rows)")
 
     results_dir = cafa_dir / "results"
-    cmd = ["cafaeval", str(obo_path), str(pred_dir), str(gt_path), "-out_dir", str(results_dir)]
+    cmd = [sys.executable, "-m", "cafaeval", str(obo_path), str(pred_dir), str(gt_path), "-out_dir", str(results_dir)]
     ia_path = cfg.get("go", {}).get("ia_path")
     if ia_path and Path(ia_path).exists():
         cmd += ["-ia", str(ia_path)]
@@ -457,12 +1077,20 @@ def _run_cafaeval(model: dict, features: dict, term_vocab: list, score_matrices:
 # Entry point
 # ---------------------------------------------------------------------------
 
-def run_evaluation(model: dict, features: dict, cfg: dict, out_dir) -> dict:
+def run_evaluation(model: dict, features: dict, cfg: dict, out_dir, splits: Optional[dict] = None, device=None) -> dict:
     """Stage 7. Score every available model/baseline on features['test']
     (and features['val'] if present) with the same 5 metrics, print one
     side-by-side table per split, write out_dir/eval_metrics.json, and
     return the metrics dict (plain nested dicts/floats so an outer
     multi-seed/Holm-Bonferroni script can aggregate across runs later).
+
+    `splits` is the raw dict pipeline/data_preprocessing.py's clean_and_split
+    returns (NOT `features`, which is post feature-extraction) -- optional;
+    when given, it supplies identity_bin_per_row/best_hit_train_id/train
+    rows so _evaluate_split can additionally score diamond_transfer, stle,
+    the non-learned identity-bin blend, and (opt-in) the GO-GPT baseline.
+    When `splits` is None, every one of those degrades to an honest skip,
+    never a crash. `device` is optional, needed only by the stle/gogpt scorers.
     """
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -491,10 +1119,25 @@ def run_evaluation(model: dict, features: dict, cfg: dict, out_dir) -> dict:
     metric_names = eval_cfg.get("metrics") or ALL_METRIC_NAMES
     print(f"[evaluate] term_vocab size={len(term_vocab)}, metrics={metric_names}, baselines={eval_cfg.get('baselines')}")
 
+    train_rows_by_id = None
+    if splits is not None:
+        train_rows_by_id = {row.get("id", f"train{i}"): row for i, row in enumerate(splits.get("train", []))}
+
+    # Computed ONCE (train-set GO-term frequency is a property of the
+    # vocabulary, not of which split -- test or val -- is being scored) and
+    # passed to every split below.
+    term_freq_buckets = compute_term_frequency_buckets(term_vocab, splits)
+
     metrics: dict = {}
     score_matrices_by_split: dict = {}
     for split_name in ("test", "val"):
-        split_results, score_matrices = _evaluate_split(model, features, split_name, term_vocab, metric_names)
+        identity_bin_per_row = splits.get("identity_bin_per_row", {}).get(split_name) if splits is not None else None
+        best_hit_train_id = splits.get("best_hit_train_id", {}).get(split_name) if splits is not None else None
+        split_results, score_matrices = _evaluate_split(
+            model, features, split_name, term_vocab, metric_names, cfg=cfg, out_dir=out_dir,
+            identity_bin_per_row=identity_bin_per_row, best_hit_train_id=best_hit_train_id,
+            train_rows_by_id=train_rows_by_id, term_freq_buckets=term_freq_buckets, device=device,
+        )
         metrics[split_name] = split_results
         score_matrices_by_split[split_name] = score_matrices
 

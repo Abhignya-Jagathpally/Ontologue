@@ -21,7 +21,15 @@ found that already fails (gains on val, loses on test).
 
 Nothing here resembles the failed "dense local-evidence router" or
 "two-expert MoE gate" (GUARDRAILS.md, Ontologue-PK): no routing network,
-no learned gate blending components, no per-residue evidence network.
+no learned gate blending components. This file does add one per-residue
+evidence network, `SparseTermLocalHead` ("STLE"), but it is deliberately
+NOT the failed dense router -- it forces hard top-k sparsity over residues
+per term (the failed router was dense/soft over all residues) and its term
+queries are a plain learned embedding table, never conditioned on known/true
+annotations (GUARDRAILS.md: PK conditioning into a router actively hurts).
+Also adds `TaxonEmbedding`, a plain per-taxon embedding table (GUARDRAILS.md's
+"what actually worked": species/taxon embedding as an input feature) -- not a
+routing/gating component either.
 """
 from __future__ import annotations
 
@@ -29,6 +37,7 @@ from typing import Optional, Tuple
 
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 from pipeline.config import log
 from pipeline.go_vocabulary import is_valid_term, load_go_graph, propagate_labels
@@ -60,20 +69,191 @@ class MeanPoolBaseline(nn.Module):
     very comparison it exists to provide.
     """
 
-    def __init__(self, hidden_dim: int, vocab_size: int):
+    def __init__(self, hidden_dim: int, vocab_size: int, taxon_embedding: Optional["TaxonEmbedding"] = None):
         super().__init__()
         self.hidden_dim = hidden_dim
         self.vocab_size = vocab_size
-        self.linear = nn.Linear(hidden_dim, vocab_size)
+        # Optional TaxonEmbedding, registered as a real submodule (not just a
+        # reference) so its parameters show up in count_trainable_params/
+        # self.parameters() below and get optimized jointly wherever
+        # pipeline/train.py builds an optimizer over mean_pool_baseline.parameters()
+        # -- no separate optimizer/param-group wiring needed for it.
+        self.taxon_embedding = taxon_embedding
+        taxon_dim = int(taxon_embedding.embed_dim) if taxon_embedding is not None else 0
+        self.linear = nn.Linear(hidden_dim + taxon_dim, vocab_size)
+        trainable, total = count_trainable_params(self)
+        taxon_note = f", taxon_embed_dim={taxon_dim} (wired)" if taxon_embedding is not None else ""
+        print(
+            f"[model] MeanPoolBaseline built: hidden_dim={hidden_dim}, vocab_size={vocab_size}"
+            f"{taxon_note}, params={total:,}"
+        )
+
+    def forward(self, pooled_embeddings: torch.Tensor,
+                taxon_ids: Optional[torch.LongTensor] = None) -> torch.Tensor:
+        # pooled_embeddings: (batch, hidden_dim) -> logits: (batch, vocab_size)
+        if self.taxon_embedding is not None:
+            if taxon_ids is None:
+                # No taxon ids supplied by this caller (e.g. pipeline/evaluate.py's
+                # _score_mean_pool, which only ever passes pooled_embeddings) --
+                # default every row to TaxonEmbedding.UNKNOWN_TAXON_ID rather than
+                # crashing on a missing argument.
+                taxon_ids = torch.zeros(
+                    pooled_embeddings.shape[0], dtype=torch.long, device=pooled_embeddings.device
+                )
+            taxon_features = self.taxon_embedding(taxon_ids)  # (batch, taxon_embed_dim)
+            pooled_embeddings = torch.cat([pooled_embeddings, taxon_features], dim=-1)
+        return self.linear(pooled_embeddings)
+
+
+class TaxonEmbedding(nn.Module):
+    """A learned per-taxon embedding, for feeding species/taxon identity into
+    downstream heads as an input feature -- GUARDRAILS.md's "what actually
+    worked" list names "species/taxon embedding as an input feature"
+    explicitly. A small, direct port of the embedding-table pattern already
+    confirmed working in /home/aj0486@students.ad.unt.edu/PFA/cafa6/src/
+    cafa6/model.py (`self.taxon_emb = nn.Embedding(n_taxa, d)`, used in
+    `protein_context`/`forward` as `self.taxon_emb(taxon)`), reimplemented
+    cleanly here rather than imported.
+    """
+
+    # Reserve index 0 for "unknown taxon": callers are responsible for
+    # mapping any taxon id not present in a known vocabulary to this bucket
+    # before calling forward (e.g. an id->index lookup that defaults to
+    # UNKNOWN_TAXON_ID for unseen ids), so forward never sees an out-of-range
+    # index.
+    UNKNOWN_TAXON_ID = 0
+
+    def __init__(self, n_taxa: int, embed_dim: int):
+        super().__init__()
+        self.n_taxa = n_taxa
+        self.embed_dim = embed_dim
+        self.embedding = nn.Embedding(n_taxa, embed_dim)
         trainable, total = count_trainable_params(self)
         print(
-            f"[model] MeanPoolBaseline built: hidden_dim={hidden_dim}, vocab_size={vocab_size}, "
+            f"[model] TaxonEmbedding built: n_taxa={n_taxa}, embed_dim={embed_dim}, "
+            f"params={total:,} (UNKNOWN_TAXON_ID={self.UNKNOWN_TAXON_ID})"
+        )
+
+    def forward(self, taxon_ids: torch.LongTensor) -> torch.Tensor:
+        # taxon_ids: (batch,) -> (batch, embed_dim)
+        return self.embedding(taxon_ids)
+
+
+class SparseTermLocalHead(nn.Module):
+    """STLE ("Sparse Term-Local Evidence"), per research_workspace/
+    Ontologue-STLE's IMPLEMENTATION_PLAN.md section 3 method sketch:
+    frozen-or-LoRA encoder residue states -> multi-scale local residue "key"
+    vectors (a small Conv1d stack over motif-scale windows) -> a learned
+    per-GO-term query embedding (NOT conditioned on any known/true
+    annotation -- GUARDRAILS.md found PK conditioning into a router actively
+    hurts, IA 0.320 -> 0.348 when removed) -> hard top-k residue attention
+    per term (keep only the top_k highest-scoring residues per term, softmax
+    over just those) -> a cosine-similarity scoring layer producing one
+    logit per (protein, term): `s_t = tau * cos(r_t, q_t) + b_t`.
+
+    Deliberately NOT the failed "dense local-evidence router over ESM2
+    residues" (GUARDRAILS.md: loses to frozen mean-pool at every scale,
+    8M->3B) -- the whole point of the hard top-k step is sparsity the dense
+    router never had. Also not a GO-graph GAT refining term queries
+    (GUARDRAILS.md: -0.018 Fmax) and not a learned router/gate blending this
+    head with anything else -- this module only produces per-term logits;
+    any blending with mean-pool/TRIV-3 happens elsewhere, if at all.
+
+    Parameter budget is kept modest on purpose: a single shared hidden_dim
+    -> key_dim projection (reused directly as the per-residue "value" basis)
+    feeds the multi-scale Conv1d stack, rather than running each of the
+    {3,7,15} convs directly from hidden_dim -- doing that naively would
+    multiply hidden_dim x key_dim x kernel_size for every scale and balloon
+    the parameter count far past this head's intended few-hundred-thousand-
+    parameter range (e.g. hidden_dim=480, key_dim=128 alone would cost
+    ~1.5M params across the three kernel sizes done that way).
+    """
+
+    def __init__(self, hidden_dim: int, n_terms: int, key_dim: int = 128,
+                 conv_kernel_sizes: tuple = (3, 7, 15), top_k: int = 16):
+        super().__init__()
+        self.hidden_dim = hidden_dim
+        self.n_terms = n_terms
+        self.key_dim = key_dim
+        self.conv_kernel_sizes = tuple(conv_kernel_sizes)
+        self.top_k = top_k
+
+        # Single shared bottleneck projection: hidden_dim -> key_dim. Doubles
+        # as the per-residue "value" basis fed into the final weighted sum,
+        # so this head does not need a second, separate value projection.
+        self.proj = nn.Linear(hidden_dim, key_dim)
+
+        # Multi-scale local residue keys: one Conv1d per kernel size, each
+        # key_dim -> key_dim (operating on the already-projected sequence,
+        # not raw hidden_dim -- see class docstring on parameter budget),
+        # summed (not concatenated) across scales.
+        self.key_convs = nn.ModuleList([
+            nn.Conv1d(key_dim, key_dim, kernel_size=k, padding=k // 2)
+            for k in self.conv_kernel_sizes
+        ])
+
+        # Learned GO-term query embeddings -- one query vector per term, NOT
+        # conditioned on any known/true annotation (see class docstring).
+        self.term_query = nn.Embedding(n_terms, key_dim)
+
+        # Final scoring layer: s_t = tau * cos(r_t, q_t) + b_t (IMPLEMENTATION_PLAN.md
+        # section 3 step 5), tau a single learned temperature shared across terms,
+        # b_t a per-term bias.
+        self.tau = nn.Parameter(torch.tensor(1.0))
+        self.term_bias = nn.Parameter(torch.zeros(n_terms))
+
+        trainable, total = count_trainable_params(self)
+        print(
+            f"[model] SparseTermLocalHead built: hidden_dim={hidden_dim}, n_terms={n_terms}, "
+            f"key_dim={key_dim}, conv_kernel_sizes={self.conv_kernel_sizes}, top_k={top_k}, "
             f"params={total:,}"
         )
 
-    def forward(self, pooled_embeddings: torch.Tensor) -> torch.Tensor:
-        # pooled_embeddings: (batch, hidden_dim) -> logits: (batch, vocab_size)
-        return self.linear(pooled_embeddings)
+    def forward(self, residue_hidden: torch.Tensor, residue_mask: torch.Tensor) -> torch.Tensor:
+        # residue_hidden: (batch, seq_len, hidden_dim)
+        # residue_mask:   (batch, seq_len)
+        batch, seq_len, _ = residue_hidden.shape
+
+        proj = self.proj(residue_hidden)  # (batch, seq_len, key_dim)
+        proj_t = proj.transpose(1, 2)  # (batch, key_dim, seq_len) -- Conv1d wants channels-first
+
+        keys_t = 0.0
+        for conv in self.key_convs:
+            keys_t = keys_t + conv(proj_t)  # (batch, key_dim, seq_len); padding=k//2 keeps seq_len fixed
+        keys = keys_t.transpose(1, 2)  # (batch, seq_len, key_dim)
+
+        values = proj  # (batch, seq_len, key_dim) -- shared bottleneck doubles as the value basis
+
+        mask = residue_mask.bool()  # (batch, seq_len)
+        queries = self.term_query.weight  # (n_terms, key_dim)
+
+        # scores[b, t, l] = key_l . query_t (scaled), for every term t against every residue l.
+        scale = self.key_dim ** -0.5
+        scores = torch.einsum("blk,tk->btl", keys, queries) * scale  # (batch, n_terms, seq_len)
+        # Padding residues must never win a term's top-k slot.
+        scores = scores.masked_fill(~mask[:, None, :], -1e4)  # (batch, n_terms, seq_len)
+
+        # Hard top-k residue routing per (protein, term): keep only the k
+        # highest-scoring residues, softmax over just those (not all residues) --
+        # this hard restriction is the sparsity this head is built to force.
+        k = min(self.top_k, seq_len)
+        topk_scores, topk_idx = scores.topk(k, dim=-1)  # (batch, n_terms, k) each
+        topk_weights = torch.softmax(topk_scores, dim=-1)  # (batch, n_terms, k)
+
+        # Gather the top-k residue value vectors per (protein, term) via
+        # broadcasted advanced indexing (NOT expand+gather over the full
+        # (batch, n_terms, seq_len, key_dim) tensor, which would be far too
+        # much memory for realistic n_terms/seq_len).
+        batch_idx = torch.arange(batch, device=residue_hidden.device).view(batch, 1, 1)  # (batch, 1, 1)
+        topk_values = values[batch_idx, topk_idx]  # (batch, n_terms, k, key_dim)
+
+        # Weighted sum over the selected top-k residues -> one evidence vector per (protein, term).
+        evidence = (topk_weights.unsqueeze(-1) * topk_values).sum(dim=2)  # (batch, n_terms, key_dim)
+
+        # s_t = tau * cos(r_t, q_t) + b_t.
+        cos_sim = F.cosine_similarity(evidence, queries[None, :, :], dim=-1, eps=1e-8)  # (batch, n_terms)
+        logits = self.tau * cos_sim + self.term_bias[None, :]  # (batch, n_terms)
+        return logits
 
 
 class Triv3Baseline:
@@ -170,7 +350,12 @@ class ForwardHead(nn.Module):
         """Generate GO-term predictions for a batch of sequences: prompt -> generate -> parse
         -> (optional) hierarchy filter/propagate. Returns one list[str] of GO ids per sequence."""
         prompts = self.build_prompts(sequences, known_go_terms_list)
-        encoded = self.tokenizer(prompts, return_tensors="pt", padding=True, truncation=True)
+        # max_length is explicit: T5's tokenizer has no useful default
+        # model_max_length, so bare truncation=True is a no-op against
+        # full-length amino-acid sequence text embedded in the prompt --
+        # confirmed live to cause a 90GB CUDA OOM elsewhere (pipeline/train.py's
+        # _sft_forward_head) before this was bounded.
+        encoded = self.tokenizer(prompts, return_tensors="pt", padding=True, truncation=True, max_length=512)
         encoded = {k: v.to(self.device) for k, v in encoded.items()}
         output_ids = self.model.generate(**encoded, max_new_tokens=max_new_tokens)
         texts = self.tokenizer.batch_decode(output_ids, skip_special_tokens=True)
@@ -299,17 +484,39 @@ def build_model(cfg: dict, encoder, device) -> dict:
     mean_pool_baseline = MeanPoolBaseline(hidden_dim=hidden_dim, vocab_size=vocab_size)
     triv3_baseline = Triv3Baseline()
 
+    # Placeholder-vocab build, exactly mirroring mean_pool_baseline above --
+    # pipeline/train.py::run_training rebuilds this with the real
+    # training-split vocab size once it is known (see that file's step 2).
+    sparse_term_local_head = SparseTermLocalHead(hidden_dim=hidden_dim, n_terms=vocab_size).to(device)
+
+    # TaxonEmbedding: build_model only sees cfg/encoder/device (never the real
+    # splits -- see module docstring), so it still builds this as a
+    # placeholder-sized table, exactly mirroring sparse_term_local_head's
+    # placeholder-vocab build above. A 100%-populated `organism` string
+    # column (e.g. "Homo sapiens (Human)") is now available as
+    # features[<split>]["organisms"], parallel to features[<split>]["sequences"]
+    # -- pipeline/train.py's run_training rebuilds this TaxonEmbedding with the
+    # real training-split organism vocabulary (via _build_organism_vocab) and
+    # wires its output into MeanPoolBaseline's forward pass (concatenated into
+    # the pooled representation before the final classification layer), the
+    # same rebuild-with-real-sizes pattern used for mean_pool_baseline/
+    # sparse_term_local_head's vocab_size.
+    taxon_embed_dim = int(model_cfg.get("taxon_embed_dim", 32))
+    taxon_embedding = TaxonEmbedding(n_taxa=1, embed_dim=taxon_embed_dim).to(device)
+
     forward_head = ForwardHead(decoder_checkpoint, cfg, device, go_graph=go_graph)
     reverse_retriever = ReverseRetriever(cfg=cfg)
 
     print(
         "[model] build_model complete: mean_pool_baseline + triv3_baseline (mandatory per "
-        "GUARDRAILS.md) + forward_head + reverse_retriever (novel bidirectional head), all "
-        "returned together."
+        "GUARDRAILS.md) + sparse_term_local_head + taxon_embedding (honest placeholder) + "
+        "forward_head + reverse_retriever (novel bidirectional head), all returned together."
     )
     return {
         "mean_pool_baseline": mean_pool_baseline,
         "triv3_baseline": triv3_baseline,
+        "sparse_term_local_head": sparse_term_local_head,
+        "taxon_embedding": taxon_embedding,
         "forward_head": forward_head,
         "reverse_retriever": reverse_retriever,
         "encoder": encoder,
