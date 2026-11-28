@@ -1,0 +1,11 @@
+# Parity-only case: score knn_sharp against PFA HiGO-R2 OBO/IA artifacts.
+# Does NOT change the scientific claim protocol (train-estimated IA on our OBO).
+# Use to isolate the −0.023 gap; see KNN_IA_OBO_PROBE.md / KNN_GAP_DIAGNOSIS.md.
+go:
+  obo_path: /home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/go-basic_gogpt.obo
+  ia_path: /home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/IA.txt
+  ia_source: file   # if supported by loader; else document manual score path
+experiment_name: case_knn_parity_pfa_obo
+ablations:
+  instruction: false
+  lora: false

@@ -104,7 +104,19 @@ class EsmEncoder:
         encoder_cfg = cfg["encoder"]
         self.checkpoint = encoder_cfg["checkpoint"]
         self.frozen = bool(encoder_cfg.get("frozen", True))
-        self.peft_cfg = encoder_cfg.get("peft")
+        raw_peft = encoder_cfg.get("peft")
+        # Normalize goal.md / cases shorthand: peft: lora → Schmirler q,v r=8 dict
+        if raw_peft is True or raw_peft == "lora":
+            self.peft_cfg = {
+                "r": DEFAULT_LORA_R,
+                "lora_alpha": DEFAULT_LORA_ALPHA,
+                "target_modules": list(DEFAULT_LORA_TARGET_MODULES),
+                "lora_dropout": 0.0,
+            }
+        elif isinstance(raw_peft, dict):
+            self.peft_cfg = dict(raw_peft)
+        else:
+            self.peft_cfg = None
         self.max_sequence_length = int(encoder_cfg.get("max_sequence_length", DEFAULT_MAX_SEQUENCE_LENGTH))
         self.device = device
 

@@ -1,141 +1,151 @@
-# CONSOLIDATED config for the Ontologue Phase I pipeline.
-#
-# Replaces the old configs/base.yaml (smoke) / configs/full.yaml (real run)
-# pair with ONE file: shared defaults at the top level, plus a `scenarios`
-# block holding only the deltas each named scenario needs. Per explicit user
-# direction, a smoke test is a nested scenario value in this same YAML, not a
-# second whole file.
-#
-# Usage: pipeline.config.load_config("configs/phase1.yaml", scenario="smoke"|"full"|"full_lora")
-# deep-merges scenarios[<name>] over the top-level defaults below and returns
-# a flat dict shaped exactly like the old base.yaml/full.yaml.
-#
-# Heavy paths point at /mnt/storage (home disk is nearly full) -- see
-# research_workspace/design_notes/ for why.
+# Ontologue Phase I — HiGO-R3 (single config).
+# Usage: python main.py --scenario small|full
+# Replaces Wave-5 instruction_text2text/STLE headline with HPSA on goal.md HF data.
 
 seed: 42
+seeds: [42]
 device: auto
+experiment_name: phase1_full
 
 data:
-  train_source: wanglab/gogpt-training-data      # HuggingFace dataset
-  test_source: wanglab/bioreason-pro-test-data    # HuggingFace dataset
-  extra_train_sources: [wanglab/bioreason-pro-sft-reasoning-data]
+  # goal.md: GO-GPT primary train + bioreason-pro-test; ectended via feature join
+  train_source: wanglab/gogpt-training-data
+  test_source: wanglab/bioreason-pro-test-data
+  bioreason_v2_source: wanglab/bioreason-pro-v2   # feature-join only (ectended columns)
+  feature_join_bioreason_v2: true
+  loader_contract: gogpt_primary_v1
+  # SFT/RL reasoning corpora are NOT on the metric path (not a reasoner)
+  bioreason_sft_source: null
+  bioreason_rl_source: null
+  structures_source: wanglab/bioreason-pro-structures
+  structures_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/structures
   cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/hf_cache
-  data_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/data
-  embedding_cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/cache
-  split:
-    method: mmseqs2_identity_stratified   # reuse Ontologue-PK's proven method
-    identity_bins: [lt30, "30_50", "50_80", ge80, no_hit]   # matches pipeline/data_preprocessing.py's _bin_for_identity
-    allow_random_fallback: false   # smoke overrides this to true -- see scenarios.smoke below
+  cache_root: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/v2_cache
+  remove_test_overlap: true
+  val_fraction: 0.05
+  min_term_count: 1
+  min_interpro_count: 3
+  debug_max_rows: null
+  rebuild: false
 
 go:
   obo_path: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/go/go-basic.obo
 
+homology:
+  # HiGO-R2 knn_sharp T5_k50_g0_na — DIAMOND preferred; mmseqs only if diamond missing
+  diamond_bin: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/bin/diamond/diamond
+  mmseqs_bin: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/bin/mmseqs/bin/mmseqs
+  sensitivity: 7.5
+  max_hits: 50
+  evalue: 0.001
+  threads: 32
+  sharp_T: 5.0
+  sharp_gamma: 0.0
+  sharp_norm: aspect
+  cons_min_pident: 30.0
+  rebuild: false
+  use_knn_sharp: true   # restore R2 prior; plain bitscore path is the failure mode
+
 encoder:
   backbone: esm2
-  checkpoint: facebook/esm2_t12_35M_UR50D   # smallest rung of the capacity ladder first
+  # Phase B: frozen 35M matches HiGO-R2 headline; 3B is capacity-ladder only
+  checkpoint: facebook/esm2_t12_35M_UR50D
   frozen: true
-  peft: null   # set via scenarios.full_lora below, or any overlay that fills encoder.peft
+  peft: null
+  window: 1022
+  dtype: bfloat16
+  embed_batch_seqs: 8
+  max_encode_len: 4096
+  per_residue_dim: 256
+  rebuild: false
 
 model:
-  head: instruction_text2text
-  decoder_checkpoint: google/flan-t5-small
-  bidirectional: true   # must support seq->GO and GO->seq
+  name: hpsa
+  hidden: 256
+  dropout: 0.3
+  use_mcm: true
+  use_taxon: true
+  use_interpro: true
+  # In-network softplus λ DISABLED when InterLabelGO+ is primary (avoid double-count)
+  knn_fusion: false
+  # MATH_PROBLEM_FRAMING: InterLabelGO+ replaces hard-bin as primary C; hard-bin = ablation
+  fusion: interlabelgo_dynamic
+  # Val-tuned on phase1_full_tri scores (cafaeval); iter1 → test IA-Fw 0.7006
+  interlabel_alpha: 0.25
+  interlabel_k: 4.0
+  # Paper-faithful ID̄ + triangulation hi-ID clamp (val-tuned by sota_loop)
+  interlabel_id_mode: mean_top5
+  interlabel_id_topk: 5
+  interlabel_hi_id_thr: 0.95
+  interlabel_hi_id_floor: 0.15
+  # ProtNote / TransFew / BioTranslator component: GO name+definition as term queries
+  # (STAR-GO bake-off still pending for encoder choice)
+  label_text: true
+  label_text_encoder: auto   # e5 if Hub reachable, else TF-IDF+SVD on defs
+  label_text_mode: name_def
+  label_text_hierarchical: true   # STAR-GO-lite DAG mix on text emb (novelty arm)
+  label_text_hier_steps: 1
+  label_text_freeze: false   # trainable after text init (TransFew-style)
+  label_text_scale: 0.5
+
+ablations:
+  contacts: false          # ectended §1 aux only after kill test
+  conservation_aux: false  # ectended §2
+  sites_aux: false         # ectended §3
+  instruction: false       # off-metric case
+  lora: false
+  learned_stacker: false   # banned (val↑ test↓)
+
+# Off-metric case configs live under configs/cases/ (goal.md matrix).
+# They must not replace the metric path until claim_gate allows.
 
 train:
-  batch_size: 256   # real-run default; smoke overrides down to 8
-  epochs: 3
-  lr: 1.0e-4
-  encoder_lr: 1.0e-4
-  forward_head_lr: 5.0e-5
-  # Mini-batch size for the two training loops that run the ESM2 encoder
-  # itself with gradients enabled (pipeline/train.py's
-  # _train_joint_lora_mean_pool / _train_sparse_term_local_head, active
-  # whenever encoder.peft is set and raw sequences are available) --
-  # deliberately NOT train.batch_size (256, tuned for the cheap
-  # frozen-embedding linear-probe path). See
-  # research_workspace/design_notes/LORA_OOM_FIX.md: reusing
-  # train.batch_size=256 here held a real gradient-attached ESM2 forward
-  # pass's activations for 256 sequences at once (and, before that fix,
-  # accumulated across the ENTIRE training split with no backward ever
-  # freeing them) and OOM'd a 93GB H100. 16 is a conservative choice -- see
-  # pipeline/train.py's DEFAULT_LORA_MICRO_BATCH_SIZE comment for the
-  # back-of-envelope memory estimate at max_sequence_length=1022.
-  lora_micro_batch_size: 16
+  epochs: 30
+  batch_size: 16
+  residue_batch_size: 8
+  lr: 1.0e-3
+  weight_decay: 1.0e-2
+  warmup_frac: 0.05
+  patience: 4
+  num_workers: 2
   optimizer: adamw
   imbalance:
-    method: class_balanced
-    cb_beta: 0.999
+    method: rare_upweight   # NEVER inverted effective_num-as-pos_weight (Wave-5 bug)
+    max_pos_weight: 50.0
+  output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full
 
 eval:
-  metrics: [fmax, smin, aupr, auc, mcc]
-  baselines: [mean_pool, triv3, gogpt]   # mandatory -- see GUARDRAILS.md
+  namespaces: [MFO, BPO, CCO]
+  metrics: [fmax, smin, aupr, auc, mcc, ia_fmax]
+  baselines: [mean_pool, knn_transfer]
+  bootstrap: 1000
   cafaeval: true
+  cafaeval_th_step: 0.01
 
 scenarios:
-  smoke:
-    # Fast plumbing check only (debug_max_rows caps both splits to 200 rows),
-    # NEVER a real result. For a real run, use the `full` scenario.
-    experiment_name: phase1_smoke
+  small:
+    experiment_name: phase1_small
+    seeds: [42]
     data:
-      debug_max_rows: 200   # smoke-test cap; removed for a real run
-      split:
-        allow_random_fallback: true
+      debug_max_rows: 12000
+    encoder:
+      checkpoint: facebook/esm2_t12_35M_UR50D
     train:
+      epochs: 6
       batch_size: 8
-      epochs: 1
-      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_smoke
+      residue_batch_size: 4
+      patience: 3
+      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_small
+    eval:
+      bootstrap: 200
 
   full:
-    # REAL-RUN scenario -- uses the full wanglab/gogpt-training-data
-    # (~120k rows) and wanglab/bioreason-pro-test-data (~8.6k rows) datasets,
-    # no debug_max_rows cap. This is the scenario whose numbers are allowed
-    # to be reported as results; `smoke` is a plumbing check only.
     experiment_name: phase1_full
-    data:
-      debug_max_rows: null   # no cap -- use every real row
-    train:
-      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full
-
-  full_lora:
-    # Same real-run data as `full`, but with LoRA applied to the ESM2
-    # encoder (pipeline/esm_encoder.py's _apply_lora) instead of a fully
-    # frozen backbone.
-    experiment_name: phase1_full_lora
+    seeds: [42, 43, 44]
     data:
       debug_max_rows: null
     encoder:
-      peft:
-        target_modules: [query, value]
-        r: 8
-        lora_alpha: 8
+      checkpoint: facebook/esm2_t12_35M_UR50D
     train:
-      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full_lora
-
-  lora_debug:
-    # Stress-test for the LoRA memory path at PRODUCTION-REALISTIC batch
-    # memory footprint, but capped to a small row count so it runs in
-    # minutes -- see research_workspace/design_notes/LORA_OOM_FIX.md.
-    # Unlike `smoke` (which also overrides train.batch_size down to 8 and
-    # therefore never exercised the real memory blowup that caused the
-    # Stage 4 CUDA OOM on `full_lora`), this scenario deliberately does NOT
-    # touch train.lora_micro_batch_size or encoder.max_sequence_length --
-    # it inherits the real top-level defaults (lora_micro_batch_size=16,
-    # max_sequence_length=1022) so the joint-LoRA/STLE training loops run
-    # at the exact per-batch memory footprint a real `full_lora` run will
-    # use. Only debug_max_rows is small (500 -- bigger than smoke's 200, so
-    # several full lora_micro_batch_size mini-batches actually run per
-    # epoch, a meaningful stress test, not just one).
-    experiment_name: phase1_lora_debug
-    data:
-      debug_max_rows: 500
-      split:
-        allow_random_fallback: true   # tiny row count -- same safety margin as smoke
-    encoder:
-      peft:
-        target_modules: [query, value]
-        r: 8
-        lora_alpha: 8
-    train:
-      epochs: 1
-      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_lora_debug
+      epochs: 30
+      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full

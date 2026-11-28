@@ -1,10 +1,81 @@
 # RESULTS
 
-Date: 2026-11-22
+Date: 2026-11-28 (SOTA claim finish path) / 2026-11-26 (phase1_full_tri E2E) / 2026-11-26 (SOTA plan / knn_sharp) / 2026-11-25 (HiGO-R3) / 2026-11-22 (Wave-5)
 
-## 1. Status
+## 0. SOTA claim finish (2026-11-28) — **no SOTA claim**
 
-Phase I pipeline is built and verified end-to-end through all 9 stages, on both `configs/base.yaml` (200-row smoke/plumbing check, Section 3) and `configs/full.yaml` (the real datasets — 105,818 train / 12,066 val / 8,528 test rows after cleaning/split, Section 3b). **Section 3's numbers are superseded by Section 3b** and are kept only as a record of the first plumbing-check run, not as a result in their own right. Section 3b's numbers are a first real-scale pass, not a tuned/final result — no SOTA claim is being made.
+| Item | Status |
+|---|---|
+| knn parity vs PFA 0.7206 | **Bounded residual** (−0.023); internal bar **0.6974** — `KNN_PARITY_BOUND.md` |
+| Iter5 rare∩blind prefer | Val selects pure IL; test IA-Fw **0.7006** (Δ vs IL = 0) — `RARE_BLIND_ITER5.md` |
+| Best primary (iter3) | **0.7021** vs HiGO-R2 **0.7178** (gap −0.0157) |
+| `claim_gate` | `sota_claim_allowed=false` — bundle at `.../phase1_sota_claim_bundle/` |
+| LoRA persistence | Verified reload via `pipeline/predict_v2.py` (iter2 adapters) |
+| Release scaffold | `release/README.md` + `MODEL_CARD.md` — forbids SOTA sentence until gate passes |
+
+## 0a. phase1_full_tri — full E2E triangulated (2026-11-26, seed=42)
+
+**Stack:** knn_sharp T5_k50_g0_na → frozen ESM2-35M HPSA + STAR-GO-lite E5 label_text → InterLabelGO+ primary (hard-bin ablation). Train 122917 / val 6469 / test 8630. **No SOTA claim** (`claim_gate` passed=false).
+
+| Split | Fw_mean (HPSA) | IA-Fw primary | vs HiGO-R2 0.7178 | vs knn_R2 0.7206 | vs GO-GPT beam 0.6866 |
+|---|---|---|---|---|---|
+| val | 0.5092 | **0.6140** | — | — | — |
+| test | 0.4669 | **0.6889** | **−0.0289** | −0.0317 | +0.0023 |
+
+Test per-NS primary IA-Fmax (IL>hard):
+
+| NS | primary | knn | HPSA | hard-bin | IL>hard |
+|---|---|---|---|---|---|
+| MFO | **0.7202** | 0.7137 | 0.4917 | 0.7114 | True |
+| BPO | **0.6302** | 0.6128 | 0.3233 | 0.6350 | False |
+| CCO | **0.7164** | 0.7154 | 0.4439 | 0.7096 | True |
+
+Val gate PASS (Fw≥0.35). Triangulation: H2/H5 supported; H3 ok on MFO/BPO, CCO hi-ID regresses vs knn. Details: `research_workspace/design_notes/RESEARCHER_NOVELTY_TRIANGULATION.md` §4. Artifacts under `.../runs/phase1_full_tri/`.
+
+## 0. HiGO-R3 / SOTA-plan status (current)
+
+**Replace-not-add complete:** single `main.py` + `configs/phase1.yaml`; Wave-5 STLE/ForwardHead metric path retired; inverted `pos_weight` deleted; per-namespace Fmax only.
+
+**Data contract (`loader_contract=gogpt_primary_v1`):**
+- Train labels/sequences = `wanglab/gogpt-training-data`
+- Test = `wanglab/bioreason-pro-test-data`
+- BioReason-Pro-v2 = **feature-join only** for `ectended_Data_Table.txt` columns
+- SFT/RL reasoning corpora = **out of metric path**
+
+**Metric spine:** DIAMOND `knn_sharp` T5_k50_g0_na → frozen ESM2-35M HPSA (InterPro/taxon/MCM) → **hard identity-bin blend** (no learned stacker). Baselines: mean-pool + TRIV-3 every eval.
+
+**2026-11-26:** metric-path prior switched to HiGO-R2 `knn_sharp` (DIAMOND, train∪val, T5_k50_g0_na). Plain bitscore MMseqs prior retired from the live path.
+
+### Sharpened kNN alone (full test) — gogpt_primary_v1, cafaeval-style
+
+Artifact: `runs/phase1_full/knn_sharp_cafaeval.json`. See `KNN_GAP_DIAGNOSIS.md`.
+
+| Model / bar | Metric | Score |
+|---|---|---|
+| HiGO-R2 knn alone (PFA ref) | IA-w Fmax mean (test) | **0.7206** |
+| **HiGO-R2 (SOTA)** | IA-w Fmax mean (test) | **0.7178** |
+| **knn_sharp alone (this repo)** | IA-Fw mean (test) | **0.6974** |
+| Gap vs R2 knn | | **−0.023** |
+
+Test per-namespace (`knn_sharp` T5_k50_g0_na, hit_rate 97.1%):
+
+| NS | IA-Fmax |
+|---|---|
+| MFO | 0.734 |
+| BPO | 0.625 |
+| CCO | 0.733 |
+
+**Notes:** Val self-exclusion fixed (fair val IA-Fw 0.603). Scorer bugs fixed (no-GT precision leak; no per-NS top-1500). Remaining −0.023 vs PFA likely IA/OBO/vocab/TV2 label rules — documented. **No SOTA claim** (`claim_gate.json` passed=false).
+
+### Small go/no-go — PASS (earlier HPSA run)
+
+See `research_workspace/design_notes/SMALL_GONOGO.md`. Val Fw_mean **0.4334** (≥ 0.35).
+
+---
+
+## 1. Status (legacy Wave-5 narrative)
+
+Phase I pipeline is built and verified end-to-end through all 9 stages, on both `configs/base.yaml` (200-row smoke/plumbing check, Section 3) and `configs/full.yaml` (the real datasets — 105,818 train / 12,066 val / 8,528 test rows after cleaning/split, Section 3b). **Section 3's numbers are superseded by Section 3b** and are kept only as a record of the first plumbing-check run, not as a result in their own right. Section 3b's numbers are a first real-scale pass, not a tuned/final result — no SOTA claim is being made. **Wave-5 `phase1_full_lora` is unscorable — see V2_DIAGNOSIS.md; replaced by HiGO-R3 above.**
 
 An earlier version of this document (and of the project's own README/final summary) reported only the Section 3 smoke numbers as if they were the real run. They weren't: `configs/base.yaml`'s `debug_max_rows: 200` cap was silently still active, throwing away 99.8%/97.7% of the real train/test data. That was a mistake, caught by the user, not a deliberate scoping decision — see `configs/full.yaml` and Section 3b for the fix.
 

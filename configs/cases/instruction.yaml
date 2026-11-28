@@ -1,0 +1,6 @@
+# Off-metric case: instruction text↔text (goal.md). NOT headline.
+# Activate: python main.py --scenario full --override ablations.instruction=true
+# Does not replace knn_sharp + HPSA + hard blend metric path.
+ablations:
+  instruction: true
+experiment_name: case_instruction

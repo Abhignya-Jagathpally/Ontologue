@@ -1,11 +1,10 @@
 """Report per-GO-term frequency on the training split, and compute class
 weights for use in the training loss.
 
-Flat function module (no classes), print-instrumented per this project's
-style. Per goal.md, imbalance is addressed through the training objective
-(loss function), not by switching which metric gets reported -- see
-pipeline/losses.py for the loss side. This module only measures imbalance
-and writes out the weight arrays a loss can use.
+IMPORTANT (Wave-5 root cause): never pass `effective_num` (Cui et al. weight
+<= 1) as BCEWithLogitsLoss `pos_weight` — that *down*-weights rares and
+collapses logits to -inf. HiGO-R3 uses `rare_upweight` = n_neg/n_pos in
+pipeline/train.py. This module still writes both arrays for diagnostics.
 """
 from __future__ import annotations
 

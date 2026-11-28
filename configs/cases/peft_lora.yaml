@@ -1,0 +1,7 @@
+# Off-metric case: PEFT LoRA on ESM2 q,v r=8 (goal.md). NOT headline.
+# GUARDRAILS: DoRA/high-r no better; Wave-5 LoRA run chance-level when loss inverted.
+ablations:
+  lora: true
+encoder:
+  peft: lora
+experiment_name: case_peft_lora

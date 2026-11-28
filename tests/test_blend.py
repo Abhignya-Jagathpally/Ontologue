@@ -9,6 +9,7 @@ from pipeline.blend import (
     DIAMOND_PREFERRED_BINS,
     NEURAL_PREFERRED_BINS,
     hard_identity_bin_blend,
+    interlabelgo_dynamic_blend,
 )
 
 
@@ -53,3 +54,11 @@ def test_hard_identity_bin_blend_shape_mismatch_raises():
         assert False, "expected a ValueError for mismatched shapes"
     except ValueError:
         pass
+
+
+def test_interlabelgo_dynamic_high_id_favors_homology():
+    S_h = np.ones((2, 3))
+    S_n = np.full((2, 3), 2.0)
+    out = interlabelgo_dynamic_blend(S_h, S_n, [100.0, 0.0])
+    assert out[0, 0] < out[1, 0]
+    assert abs(float(out[1, 0]) - 2.0) < 1e-5

@@ -1,0 +1,3 @@
+# Off-metric case: post-training int8 quantization (goal.md).
+# Must still beat mean-pool + TRIV-3 after PTQ or discard.
+experiment_name: case_quant_ptq

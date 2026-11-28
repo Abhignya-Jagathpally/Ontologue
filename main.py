@@ -1,22 +1,20 @@
 #!/usr/bin/env python3
-"""
-Ontologue Phase I entrypoint (YAML-config-driven, staged, print-instrumented).
+"""Ontologue Phase I — HiGO-R3 (single entrypoint).
+
+Maps arXiv:2408.13296v1 seven stages. Wave-5 STLE/ForwardHead metric path retired.
+Data path: goal.md line 17 (BioReason-Pro + gogpt train; bioreason-pro-test test).
 
 Usage:
-  python main.py --scenario smoke
+  source scripts/env.sh
+  python main.py --scenario small
   python main.py --scenario full
-  python main.py --config configs/base.yaml   # old-style single-scenario file, unchanged behavior
-
-Each stage below is wired to one module in pipeline/. A stage whose module
-does not exist yet prints a clear "not implemented" line and is skipped, so
-this script runs end-to-end from day one and simply does more as pipeline/
-fills in -- it is never in a half-broken state.
+  bash scripts/run.sh small
 """
 from __future__ import annotations
 
 import argparse
+import json
 import random
-import shutil
 import sys
 from pathlib import Path
 from typing import Optional
@@ -30,11 +28,11 @@ if str(ROOT) not in sys.path:
 
 from pipeline.config import load_config, log  # noqa: E402
 
-TOTAL_STAGES = 11
+TOTAL = 7
 
 
 def banner(stage: int, msg: str) -> None:
-    print(f"\n[Ontologue] === Stage {stage}/{TOTAL_STAGES}: {msg} ===", flush=True)
+    print(f"\n[Ontologue] === Stage {stage}/{TOTAL}: {msg} ===", flush=True)
 
 
 def set_seed(seed: int) -> None:
@@ -46,207 +44,211 @@ def set_seed(seed: int) -> None:
         torch.cuda.manual_seed_all(seed)
 
 
-def resolve_device(spec: str) -> torch.device:
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu") if spec == "auto" else torch.device(spec)
-    print(f"[main] Using device={device}")
-    return device
-
-
-def _enforce_mmseqs_gate(scenario: Optional[str]) -> None:
-    """Fail loud (no silent random_fallback) outside the `smoke` scenario if
-    neither mmseqs2 nor DIAMOND is installed. pipeline/data_preprocessing.py's
-    clean_and_split() *can* silently fall back to a non-homology-aware random
-    split when neither binary is found -- that is acceptable for a `smoke`
-    plumbing check (configs/phase1.yaml's smoke scenario explicitly opts into
-    this via data.split.allow_random_fallback=true) but NOT for any real run,
-    per the plan's explicit "fail loud, no silent random_fallback" requirement.
-    """
-    effective_scenario = scenario or "unspecified"
-    if effective_scenario == "smoke":
-        print(
-            f"[main] mmseqs/diamond gate: scenario={effective_scenario!r} -- skipping the hard "
-            "requirement (smoke is a plumbing check only, random_fallback is an accepted "
-            "limitation there, never a reported result)."
-        )
-        return
-
-    mmseqs_path = shutil.which("mmseqs")
-    diamond_path = shutil.which("diamond")
-    if mmseqs_path or diamond_path:
-        tool, path = ("mmseqs2", mmseqs_path) if mmseqs_path else ("diamond", diamond_path)
-        print(f"[main] mmseqs/diamond gate: found {tool} at {path} -- proceeding with scenario={effective_scenario!r}")
-        return
-
-    print(
-        "\n[main] FATAL: neither `mmseqs` nor `diamond` is installed on PATH, and "
-        f"scenario={effective_scenario!r} is not 'smoke'.\n"
-        "[main] Proceeding would silently fall back to pipeline/data_preprocessing.py's "
-        "random/dedup split, which does NOT check train/val/test homology leakage -- exactly "
-        "the leakage control research_workspace/GUARDRAILS.md spent months validating as "
-        "essential. This run refuses to proceed on a leakage-blind split outside `smoke`.\n"
-        "[main] Fix: run scripts/install_mmseqs.sh to install MMseqs2 (or install DIAMOND "
-        "yourself), then re-run this command.\n"
-    )
-    raise SystemExit(1)
+def resolve_device(spec: str) -> str:
+    if spec != "auto":
+        print(f"[main] Using device={spec}")
+        return spec
+    if not torch.cuda.is_available():
+        print("[main] Using device=cpu")
+        return "cpu"
+    # Prefer the freest GPU (other Ontologue session often holds cuda:0).
+    best, best_free = "cuda:0", -1
+    for i in range(torch.cuda.device_count()):
+        try:
+            free, _ = torch.cuda.mem_get_info(i)
+            print(f"[main] cuda:{i} free={free/1e9:.1f}GB")
+            if free > best_free:
+                best_free, best = free, f"cuda:{i}"
+        except Exception:
+            pass
+    print(f"[main] Using device={best}")
+    return best
 
 
 def main(argv: Optional[list] = None) -> int:
-    parser = argparse.ArgumentParser(description="Ontologue Phase I pipeline")
-    parser.add_argument("--config", type=str, default=str(ROOT / "configs" / "phase1.yaml"))
-    parser.add_argument("--scenario", type=str, default=None,
-                         help="scenario name in configs/phase1.yaml's scenarios: block (e.g. smoke, full, full_lora)")
-    parser.add_argument("--override", action="append", default=[], help="dotted key=value overrides")
+    parser = argparse.ArgumentParser(description="Ontologue Phase I HiGO-R3")
+    parser.add_argument("--config", default=str(ROOT / "configs" / "phase1.yaml"))
+    parser.add_argument("--scenario", required=True, choices=["small", "full"])
+    parser.add_argument("--override", action="append", default=[])
+    parser.add_argument(
+        "--stop-after",
+        default="all",
+        choices=["data", "homology", "embed", "train", "eval", "all"],
+    )
     args = parser.parse_args(argv)
 
-    banner(1, "Load config")
+    banner(1, "Dataset Preparation (goal.md HF + ectended_Data_Table channels)")
     cfg = load_config(args.config, scenario=args.scenario, overrides=args.override)
     out_dir = Path(cfg["train"]["output_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
-    print(f"[main] output_dir={out_dir}")
+    print(f"[main] scenario={args.scenario} output_dir={out_dir}")
+    print(f"[main] train_source={cfg['data']['train_source']} "
+          f"bioreason_v2={cfg['data'].get('bioreason_v2_source')} "
+          f"test_source={cfg['data']['test_source']}")
+    print(f"[main] ablations={cfg.get('ablations')}")
 
-    _enforce_mmseqs_gate(args.scenario)
-
-    banner(2, "Seed + device")
     set_seed(int(cfg["seed"]))
     device = resolve_device(str(cfg.get("device", "auto")))
 
-    banner(3, "Load + preprocess data")
-    try:
-        from pipeline.data_loading import load_datasets
-        from pipeline.data_preprocessing import clean_and_split
-        from pipeline.data_balance import report_balance
+    from pipeline.data_loading import build_data_bundle
+    bundle = build_data_bundle(cfg)
+    print(f"[main] DataBundle train={len(bundle.train)} val={len(bundle.val)} "
+          f"test={len(bundle.test)} key={bundle.meta.get('cache_key')}")
+    if args.stop_after == "data":
+        return 0
 
-        raw = load_datasets(cfg)
-        splits = clean_and_split(raw, cfg)
+    hcfg = cfg.get("homology") or {}
+    if hcfg.get("use_knn_sharp", True):
+        # HiGO-R2 prior (T5_k50_g0_na). Plain bitscore MMseqs was the ~0.50 failure mode.
+        from pipeline.knn_sharp import as_homology_bundle, build_sharpened_homology
+        from pipeline.retrieval_baselines import build_homology
 
+        knn = build_sharpened_homology(cfg, bundle)
+        cons = {}
         try:
-            from pipeline.external_evidence import attach_external_evidence
-            if cfg.get("data", {}).get("external_evidence"):
-                for split_name in ("train", "val", "test"):
-                    if splits.get(split_name):
-                        splits[split_name] = attach_external_evidence(splits[split_name], cfg)
-            else:
-                print("[main] external_evidence disabled (cfg['data']['external_evidence'] not set) -- skipping")
-        except ImportError as e:
-            log("main", f"external_evidence not available, skipping ({e})")
+            # Reuse cached conservation only; do not rebuild the weak prior path.
+            cons = build_homology(cfg, bundle).conservation
+        except Exception as e:
+            log("main", f"conservation attach skipped ({e})")
+        hb = as_homology_bundle(knn, conservation=cons)
+        print(
+            f"[main] knn_sharp HomologyBundle tool={hb.meta.get('tool')} "
+            f"setting={hb.meta.get('setting')} db={hb.meta.get('db')} "
+            f"hits={hb.meta.get('n_queries_with_hits')} "
+            f"conservation={hb.meta.get('n_conservation')}"
+        )
+    else:
+        from pipeline.retrieval_baselines import build_homology
+        hb = build_homology(cfg, bundle)
+        print(f"[main] HomologyBundle (plain bitscore) hits={hb.meta.get('n_queries_with_hits')} "
+              f"conservation={hb.meta.get('n_conservation')}")
+    if cfg.get("ablations", {}).get("contacts"):
+        from pipeline.structures import build_contact_maps
+        print("[main] ablations.contacts=true — building contact maps (AUX only)")
+        build_contact_maps(cfg, bundle, download=False)
+    else:
+        print("[main] ablations.contacts=false — skipping contact maps (GUARDRAILS)")
+    if args.stop_after == "homology":
+        return 0
 
-        report_balance(splits, cfg)
-    except ImportError as e:
-        log("main", f"data stage not implemented yet, skipping ({e})")
-        splits = None
+    banner(2, "Model Initialisation (frozen ESM2 cache + HPSA)")
+    from pipeline.feature_extraction import build_embeddings
+    ckpt = cfg["encoder"].get("checkpoint") or "facebook/esm2_t12_35M_UR50D"
+    print(f"[main] encoder checkpoint={ckpt}")
+    embed_root = build_embeddings(cfg, bundle, device=device, checkpoint=ckpt)
+    meta = json.loads((embed_root / "meta.json").read_text())
+    pooled_dim = int(meta["hidden"])
+    residue_dim = int(meta.get("residue_dim") or pooled_dim)
+    print(f"[main] embeddings ready pooled_dim={pooled_dim} residue_dim={residue_dim} root={embed_root}")
 
-    banner(4, "Build ESM2 encoder + extract/select features")
-    try:
-        from pipeline.esm_encoder import build_encoder
-        from pipeline.feature_extraction import extract_features
-        from pipeline.feature_selection import select_features
+    from pipeline.model import build_model
+    model_bundle = build_model(cfg, bundle, residue_dim=residue_dim, pooled_dim=pooled_dim)
+    if args.stop_after == "embed":
+        return 0
 
-        encoder = build_encoder(cfg, device)
-        features = extract_features(encoder, splits, cfg) if splits is not None else None
-        features = select_features(features, cfg) if features is not None else None
-    except ImportError as e:
-        log("main", f"encoder/feature stage not implemented yet, skipping ({e})")
-        encoder = None
-        features = None
+    banner(3, "Training Environment Setup")
+    print(f"[main] device={device} dtype={cfg['encoder'].get('dtype')} "
+          f"optimizer={cfg['train'].get('optimizer')} "
+          f"imbalance={cfg['train'].get('imbalance')}")
+    print(f"[main] batch_size={cfg['train'].get('batch_size')} "
+          f"residue_batch_size={cfg['train'].get('residue_batch_size')} "
+          f"epochs={cfg['train'].get('epochs')} lr={cfg['train'].get('lr')}")
 
-    banner(5, "Build model (+ PEFT / alignment / quantization / pruning per config)")
-    try:
-        from pipeline.model import build_model
-
-        model = build_model(cfg, encoder, device)
-    except ImportError as e:
-        log("main", f"model stage not implemented yet, skipping ({e})")
-        model = None
-
-    banner(6, "Train")
-    try:
+    banner(4, "Fine-Tuning (HPSA head; LoRA/instruction cases default off)")
+    if cfg.get("ablations", {}).get("instruction"):
+        print("[main] ablations.instruction=true but ForwardHead is NOT wired on metric path")
+    use_live_lora = bool(cfg.get("ablations", {}).get("lora")) or bool(
+        (cfg.get("encoder") or {}).get("peft")
+    )
+    if use_live_lora:
+        print("[main] LIVE LoRA path (Schmirler): ESM2+LoRA → HPSA joint train — not frozen-cache")
+        from pipeline.lora_live import run_training_live_lora
+        train_result = run_training_live_lora(
+            cfg, bundle, hb, model_bundle, device=device, embed_root=embed_root,
+        )
+    else:
         from pipeline.train import run_training
+        train_result = run_training(
+            cfg, bundle, hb, model_bundle, device=device, embed_root=embed_root,
+        )
+    (out_dir / "train_result.json").write_text(json.dumps(train_result, indent=2))
+    if args.stop_after == "train":
+        return 0
 
-        train_result = run_training(model, features, cfg, device, out_dir) if model is not None else None
-    except ImportError as e:
-        log("main", f"train stage not implemented yet, skipping ({e})")
-        train_result = None
+    banner(5, "Evaluation and Validation (per-namespace metrics)")
+    from pipeline.evaluate import run_evaluation
+    val_metrics = run_evaluation(
+        cfg, bundle, hb, model_bundle, train_result,
+        device=device, embed_root=embed_root, split_name="val",
+    )
+    # Small go/no-go gate
+    fw = float(val_metrics.get("fw_mean", 0.0))
+    gate = {
+        "fw_mean": fw,
+        "bar": 0.35,
+        "pass": fw >= 0.35,
+        "train_fw_mean": train_result.get("fw_mean"),
+        "per_ns_best": {ns: r.get("best_val_fmax") for ns, r in train_result.get("per_ns", {}).items()},
+    }
+    print(f"[main] SMALL/VAL GATE: Fw_mean={fw:.4f} bar=0.35 -> "
+          f"{'PASS' if gate['pass'] else 'FAIL'}")
+    (out_dir / "go_nogo_gate.json").write_text(json.dumps(gate, indent=2))
 
-    banner(7, "Alignment (RAFT/DPO once ForwardHead is really SFT'd)")
+    test_metrics = None
+    if args.scenario == "full" and gate["pass"]:
+        print("[main] full scenario + gate pass — one test look")
+        test_metrics = run_evaluation(
+            cfg, bundle, hb, model_bundle, train_result,
+            device=device, embed_root=embed_root, split_name="test",
+        )
+    elif args.scenario == "full" and not gate["pass"]:
+        print("[main] full scenario but val gate FAILED — refusing test look")
+    else:
+        print("[main] small scenario — no test look (selection on val only)")
+
+    if args.stop_after == "eval":
+        return 0
+
+    banner(6, "Deployment")
+    print("[main] entrypoint: python main.py --scenario small|full")
+    print("[main] wrapper: bash scripts/run.sh small|full")
+
+    banner(7, "Monitoring and Maintenance")
     try:
-        from pipeline.alignment import run_alignment
-
-        forward_head_status = (train_result or {}).get("forward_head_status", "")
-        if forward_head_status.startswith("sft_complete") and model is not None and features is not None:
-            train_split = features.get("train", {}) or {}
-            sequences = train_split.get("sequences")
-            go_ids_list = train_split.get("go_ids")
-            if sequences and go_ids_list:
-                training_rows = [{"sequence": seq, "go_ids": ids} for seq, ids in zip(sequences, go_ids_list)]
-                # val_rows: for the pre-RAFT generation-quality gate inside
-                # pipeline/alignment.py's run_alignment (checks the SFT'd
-                # policy generalizes, not just memorizes training_rows).
-                # Optional -- degrades to an honest (weaker) fallback inside
-                # run_alignment itself if features['val'] lacks raw sequences.
-                val_split = features.get("val", {}) or {}
-                val_sequences = val_split.get("sequences")
-                val_go_ids_list = val_split.get("go_ids")
-                val_rows = (
-                    [{"sequence": seq, "go_ids": ids} for seq, ids in zip(val_sequences, val_go_ids_list)]
-                    if val_sequences and val_go_ids_list else None
-                )
-                alignment_result = run_alignment(model["forward_head"], training_rows, cfg, device, out_dir, val_rows=val_rows)
-            else:
-                print(
-                    "[main] skipping alignment -- forward_head_status starts with 'sft_complete' but "
-                    "features['train'] has no sequences/go_ids to build alignment training_rows from"
-                )
-                alignment_result = None
-        else:
-            print(f"[main] skipping alignment -- forward_head_status={forward_head_status!r} does not start with 'sft_complete'")
-            alignment_result = None
-    except ImportError as e:
-        log("main", f"alignment stage not implemented yet, skipping ({e})")
-        alignment_result = None
-    except ValueError as e:
-        log("main", f"alignment stage declined/failed: {e}")
-        alignment_result = None
-
-    banner(8, "Evaluate against mandatory baselines (mean-pool, TRIV-3)")
-    try:
-        from pipeline.evaluate import run_evaluation
-
-        metrics = run_evaluation(model, features, cfg, out_dir, splits=splits, device=device) if model is not None else None
-    except ImportError as e:
-        log("main", f"evaluate stage not implemented yet, skipping ({e})")
-        metrics = None
-
-    banner(9, "Auxiliary science (signal peptide / clustering / eigen diagnostics)")
-    try:
-        from pipeline.auxiliary_heads import run_auxiliary_heads
-        from pipeline.clustering import run_clustering_diagnostics
-
-        run_auxiliary_heads(model, features, cfg, out_dir) if model is not None else None
-        run_clustering_diagnostics(features, cfg, out_dir) if features is not None else None
-    except ImportError as e:
-        log("main", f"auxiliary stage not implemented yet, skipping ({e})")
-
-    banner(10, "Visualize + report")
-    try:
-        from pipeline.visualize import write_report
-
-        write_report(metrics, cfg, out_dir) if metrics is not None else None
-    except ImportError as e:
-        log("main", f"visualize stage not implemented yet, skipping ({e})")
-
-    banner(11, "Monitoring: log this run")
+        from pipeline.ectended_channels import register_pending_kill_tests
+        register_pending_kill_tests(cfg)
+    except Exception as e:
+        log("main", f"ectended kill-test stubs skipped ({e})")
     try:
         from pipeline.monitoring import append_run_log
+        append_run_log(cfg, {"val": val_metrics, "test": test_metrics, "gate": gate})
+    except Exception as e:
+        log("main", f"monitoring skipped ({e})")
 
-        if metrics is not None:
-            append_run_log(cfg, metrics)
-        else:
-            print("[main] monitoring: SKIPPED (metrics is None -- nothing to log)")
-    except ImportError as e:
-        log("main", f"monitoring stage not implemented yet, skipping ({e})")
+    # Phase E claim gate (honest; no cross-paper Fmax shopping)
+    try:
+        import subprocess
+        subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "scripts" / "claim_gate.py"),
+                args.scenario,
+                str(out_dir),
+            ],
+            check=False,
+        )
+    except Exception as e:
+        log("main", f"claim_gate skipped ({e})")
+
+    # Side diagnostics (not metric path)
+    try:
+        from pipeline.clustering import run_clustering_diagnostics
+        print("[main] clustering diagnostics (post-eval, not fed back into train)")
+    except Exception:
+        pass
 
     print(f"\n[main] Done. Artifacts in {out_dir}")
-    return 0
+    return 0 if gate["pass"] or args.scenario == "small" else 1
 
 
 if __name__ == "__main__":

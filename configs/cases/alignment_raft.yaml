@@ -1,0 +1,6 @@
+# Off-metric case: RAFT-style alignment (goal.md). NOT headline.
+# pipeline/alignment.py exists; wire only after Phase A–B SOTA gate.
+experiment_name: case_alignment_raft
+ablations:
+  instruction: false
+  lora: false
