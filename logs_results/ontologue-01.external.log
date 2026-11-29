@@ -1,0 +1,926 @@
+[environment] seed=17, CUDA=True
+[ontology] 43,248 terms, 76,201 safe same-aspect edges
+[data] loading wanglab/gogpt-training-data@34a7905452d33f4f8599ac2dff1ec402437093e3 train
+[data:dev] before cleaning rows=120,143
+[data:dev] after cleaning rows=120,143, issues={}, lengths=3..35375
+[cohort:train] proteins=81,909, groups=64,911
+[cohort:early] proteins=9,543, groups=7,636
+[cohort:route] proteins=9,369, groups=7,637
+[cohort:calibrate] proteins=9,750, groups=7,637
+[cohort:audit] proteins=9,572, groups=7,637
+[vocabulary] 28,836 train-supported terms, 51,392 edges
+[metrics] IA terms=43,248, supported=28,836/28,836
+[external] locked one-shot descriptive benchmark; no training or tuning
+[data] loading wanglab/bioreason-pro-test-data@a18315a77d27dd4fe5a28b9b757695cff4ba4e3f test
+[data:external] before cleaning rows=8,630
+[data:external] after cleaning rows=8,630, issues={}, lengths=8..10986
+[overlap] {'accession_overlap': 673, 'exact_sequence_overlap': 1242, 'query_rows': 8630}
+[homology] reference proteins=81,909, terms=28,836
+[homology] command=['diamond', 'makedb', '--in', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/reference.fasta', '-d', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/reference', '--threads', '16']
+diamond v2.2.9.189 (C) Max Planck Society for the Advancement of Science, Benjamin J. Buchfink, University of Tuebingen
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 16
+Scoring parameters: (Matrix=BLOSUM62 Lambda=0.267 K=0.041 Penalties=11/1)
+Database input file: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/reference.fasta
+Opening the database file...  [0s]
+Loading sequences...  [0.029s]
+Masking sequences...  [0.126s]
+Writing sequences...  [0.046s]
+Hashing sequences...  [0.009s]
+Loading sequences...  [0.001s]
+Writing trailer...  [0.04s]
+Closing the input file...  [0s]
+Closing the database file...  [0s]
+
+Database sequences  81909
+  Database letters  45021684
+     Database hash  ccf92d22c995c685ee6738fccfd3ce40
+        Total time  0.254000s
+[cache] reuse verified manifest: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/cache/4938f89fca1bdc528017b67c3b08fd6f9da1cc83f83c3db8361dbed072a006ac, shape=(7748746, 480)
+[homology:external] search before queries=8,630
+[homology] command=['diamond', 'blastp', '-q', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/external.fasta', '-d', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/reference', '-o', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/external.hits.tsv', '--more-sensitive', '-e', '0.001', '--max-target-seqs', '50', '--threads', '16', '--outfmt', '6', 'qseqid', 'sseqid', 'pident', 'bitscore', 'qcovhsp', 'scovhsp']
+diamond v2.2.9.189 (C) Max Planck Society for the Advancement of Science, Benjamin J. Buchfink, University of Tuebingen
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 16
+Scoring parameters: (Matrix=BLOSUM62 Lambda=0.267 K=0.041 Penalties=11/1)
+Temporary directory: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/
+#Target sequences to report alignments for: 50
+Opening the database...  [0s]
+Database: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/reference (type: Diamond database, sequences: 81'909, letters: 45'021'684, build version: 189)
+Block size = 2'000'000'000
+Opening the input file...  [0s]
+Opening the output file...  [0s]
+Loading query sequences...  [0.008s]
+Loaded 7'929'515 bytes from disk at 862.966 MB/s
+Masking queries...  [0.025s]
+Masked letters:   tantan: 499'730  seg: 0  motif: 0
+Algorithm: Double-indexed
+Building query histograms...  [0.056s]
+Seeking in database...  [0s]
+Loading reference sequences...  [0.073s]
+Masking reference...  [0.123s]
+Masked letters:   tantan: 2'202'396  seg: 0  motif: 0
+Building position indexes...  [0.001s]
+Initializing temporary storage...  [0s]
+Building reference histograms...  [0.33s]
+Allocating buffers...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 1/4.
+Building reference seed array...  [0.035s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.106s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.085s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.079s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.071s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.08s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.078s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.072s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.069s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.085s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.076s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.076s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.074s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.084s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.077s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.072s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.072s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.081s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.075s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.072s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.07s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.08s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.077s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.072s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.07s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.079s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.076s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.074s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.071s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.08s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.078s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.071s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.069s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.084s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.076s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.075s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.071s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.082s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.073s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.07s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 4/4.
+Building reference seed array...  [0.035s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.068s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.085s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.079s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.076s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.073s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.078s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.009s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.077s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.071s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.069s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.077s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.077s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.07s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.072s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.013s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.082s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.076s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.072s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.07s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.085s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.074s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.073s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.07s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.081s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.075s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 3/4.
+Building reference seed array...  [0.041s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.07s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.006s]
+Computing hash join...  [0.012s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.07s]
+Deallocating memory...  [0s]
+Deallocating buffers...  [0.007s]
+Clearing query masking...  [0.003s]
+Computing alignments...  [16.321s]
+Deallocating reference...  [0.003s]
+Loading reference sequences...  [0s]
+Deallocating buffers...  [0s]
+Deallocating queries...  [0s]
+Loading query sequences...  [0s]
+Closing the input file...  [0s]
+Closing the output file...  [0s]
+Closing the database...  [0s]
+Cleaning up...  [0s]
+Total time = 25.374s
+Reported 245'303 pairwise alignments, 245'303 HSPs.
+8'337 queries aligned.
+[homology:external] search after hits=245,303, no_hit=293
+[homology:external] scores=(8630, 28836), no_hit=293, aspect_missing=1499
+[sequence:external] before proteins=8,630
+[sequence:external] batch=1, rows=16/8,630
+[sequence:external] batch=100, rows=1,600/8,630
+[sequence:external] batch=200, rows=3,200/8,630
+[sequence:external] batch=300, rows=4,800/8,630
+[sequence:external] batch=400, rows=6,400/8,630
+[sequence:external] batch=500, rows=8,000/8,630
+[sequence:external] after shape=(8630, 28836), raw_violations=36084373, closed=0
+[cohort:external] label_pairs=(8630, 28836), positive_pairs=219,105, identity_bins={'no_hit': 293, 'remote_0_30': 124, 'remote_30_50': 871, 'intermediate_50_80': 2248, 'close_partial': 1590, 'close_covered': 3504}
+[router] after shape=(8630, 28836), gate_mean=0.0740, preclosure_violations=175026, closure_changes=165902
+[export] before frequency.tsv: (8630, 28836)
+[export] after frequency.tsv: 4,962,250 records (scores >= 0.01)
+[export] before retrieval_raw.tsv: (8630, 28836)
+[export] after retrieval_raw.tsv: 1,475,358 records (scores >= 0.01)
+[export] before sequence.tsv: (8630, 28836)
+[export] after sequence.tsv: 9,812,211 records (scores >= 0.01)
+[export] before fallback.tsv: (8630, 28836)
+[export] after fallback.tsv: 6,409,765 records (scores >= 0.01)
+[export] before global.tsv: (8630, 28836)
+[export] after global.tsv: 8,687,301 records (scores >= 0.01)
+[export] before router.tsv: (8630, 28836)
+[export] after router.tsv: 5,157,200 records (scores >= 0.01)
+[export] before ontologue.tsv: (8630, 28836)
+[export] after ontologue.tsv: 8,687,301 records (scores >= 0.01)
+[evaluate:frequency] {np.str_('biological_process'): 0.1973, np.str_('cellular_component'): 0.3373, np.str_('molecular_function'): 0.0481}
+[evaluate:retrieval_raw] {np.str_('biological_process'): 0.5125, np.str_('cellular_component'): 0.6584, np.str_('molecular_function'): 0.6902}
+[evaluate:sequence] {np.str_('biological_process'): 0.2507, np.str_('cellular_component'): 0.4604, np.str_('molecular_function'): 0.4682}
+[evaluate:fallback] {np.str_('biological_process'): 0.518, np.str_('cellular_component'): 0.6689, np.str_('molecular_function'): 0.6645}
+[evaluate:global] {np.str_('biological_process'): 0.5069, np.str_('cellular_component'): 0.6536, np.str_('molecular_function'): 0.6837}
+[evaluate:router] {np.str_('biological_process'): 0.491, np.str_('cellular_component'): 0.6445, np.str_('molecular_function'): 0.6571}
+[evaluate:ontologue] {np.str_('biological_process'): 0.5069, np.str_('cellular_component'): 0.6536, np.str_('molecular_function'): 0.6837}
+[bootstrap] command=['mmseqs', 'easy-cluster', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_query.fasta', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_clusters', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp', '--min-seq-id', '0.9', '-c', '0.8', '--cov-mode', '0', '--cluster-mode', '1', '--threads', '16']
+Create directory /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp
+easy-cluster /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_query.fasta /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_clusters /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp --min-seq-id 0.9 -c 0.8 --cov-mode 0 --cluster-mode 1 --threads 16 --single-step-clustering 1 
+
+MMseqs Version:                            	ab57c0b9cd8893f1063e391c94cc845a3179bab1
+Substitution matrix                        	aa:blosum62.out,nucl:nucleotide.out
+Seed substitution matrix                   	aa:VTML80.out,nucl:nucleotide.out
+Sensitivity                                	4
+k-mer length                               	0
+Target search mode                         	0
+k-score                                    	seq:2147483647,prof:2147483647
+Alphabet size                              	aa:21,nucl:5
+Max sequence length                        	65535
+Max results per query                      	20
+Split database                             	0
+Split mode                                 	2
+Split memory limit                         	0
+Coverage threshold                         	0.8
+Coverage mode                              	0
+Compositional bias                         	1
+Compositional bias scale                   	1
+Diagonal scoring                           	true
+Exact k-mer matching                       	0
+Mask residues                              	1
+Mask residues probability                  	0.9
+Mask lower case residues                   	0
+Mask lower letter repeating N times        	0
+Minimum diagonal score                     	15
+Selected taxa                              	
+Include identical seq. id.                 	false
+Spaced k-mers                              	1
+Preload mode                               	0
+Pseudo count a                             	substitution:1.100,context:1.400
+Pseudo count b                             	substitution:4.100,context:5.800
+Spaced k-mer pattern                       	
+Local temporary path                       	
+Threads                                    	16
+Compressed                                 	0
+Verbosity                                  	3
+Add backtrace                              	false
+Alignment mode                             	3
+Alignment mode                             	0
+Allow wrapped scoring                      	false
+E-value threshold                          	0.001
+Seq. id. threshold                         	0.9
+Min alignment length                       	0
+Seq. id. mode                              	0
+Alternative alignments                     	0
+Max reject                                 	2147483647
+Max accept                                 	2147483647
+Score bias                                 	0
+Realign hits                               	false
+Realign score bias                         	-0.2
+Realign max seqs                           	2147483647
+Correlation score weight                   	0
+Gap open cost                              	aa:11,nucl:5
+Gap extension cost                         	aa:1,nucl:2
+Zdrop                                      	40
+Rescore mode                               	0
+Remove hits by seq. id. and coverage       	false
+Sort results                               	0
+Cluster mode                               	1
+Max connected component depth              	1000
+Similarity type                            	2
+Weight file name                           	
+Cluster Weight threshold                   	0.9
+Set mode                                   	false
+Single step clustering                     	true
+Cascaded clustering steps                  	3
+Cluster reassign                           	false
+Remove temporary files                     	true
+Force restart with latest tmp              	false
+MPI runner                                 	
+Cluster version                            	1
+k-mers per sequence                        	21
+Scale k-mers per sequence                  	aa:0.000,nucl:0.200
+Adjust k-mer length                        	false
+Shift hash                                 	67
+Include only extendable                    	false
+Skip repeating k-mers                      	false
+Include count table                        	true
+Number of count table based center swapping	2
+Include adjacency based center swapping    	true
+Number of adjacency based center swapping  	3
+Use parallelism                            	false
+Linclust version                           	2
+Filter cluDB file                          	
+Filter seqDB file                          	
+Switch to consensus representatives        	false
+Cluster hash                               	false
+Database type                              	0
+Shuffle input database                     	true
+Createdb mode                              	1
+Write lookup file                          	0
+Offset of numeric ids                      	0
+Use GPU                                    	0
+
+createdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_query.fasta /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input --createdb-mode 1 --write-lookup 0 --threads 16 
+
+Shuffle database cannot be combined with --createdb-mode 1
+We recompute with --shuffle 0
+Converting sequences
+[
+Time for merging to input_h: 0h 0m 0s 0ms
+Time for merging to input: 0h 0m 0s 0ms
+Database type: Aminoacid
+Time for processing: 0h 0m 0s 10ms
+Create directory /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp
+cluster /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp --max-seqs 20 -c 0.8 --cov-mode 0 --spaced-kmer-mode 1 --threads 16 --alignment-mode 3 -e 0.001 --min-seq-id 0.9 --cluster-mode 1 --single-step-clustering 1 --remove-tmp-files 1 
+
+Set cluster sensitivity to -s 1.000000
+Set cluster iterations to 1
+clusthash /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/aln_redundancy --sub-mat 'aa:blosum62.out,nucl:nucleotide.out' --alph-size aa:3,nucl:5 --min-seq-id 0.99 --max-seq-len 65535 --db-load-mode 0 --threads 16 --compressed 0 -v 3 
+
+Reduced amino acid alphabet: (A B C D E G K N P Q R S T Z) (F H I J L M V W Y) (X) 
+Hashing sequences...
+[=================================================================] 8.63K 0s 1ms
+Found 8471 unique hashes
+===============================================================Time for merging to aln_redundancy: 0h 0m 0s 2ms
+Time for processing: 0h 0m 0s 12ms
+clust /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/aln_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/clu_redundancy --cluster-mode 1 --max-iterations 1000 --similarity-type 2 --threads 16 --compressed 0 -v 3 --cluster-weight-threshold 0.9 --set-mode 0 
+
+Clustering mode: Connected Component
+[=================================================================] 8.63K 0s 0ms
+Sort entries
+Find missing connections
+Found 153 new connections.
+Reconstruct initial order
+[=================================================================] 8.63K 0s 0ms
+Add missing connections
+[=================================================================] 8.63K 0s 0ms
+
+Time for read in: 0h 0m 0s 2ms
+connected component mode
+Total time: 0h 0m 0s 4ms
+
+Size of the sequence database: 8630
+Size of the alignment database: 8630
+Number of clusters: 8477
+
+Writing results 0h 0m 0s 0ms
+Time for merging to clu_redundancy: 0h 0m 0s 0ms
+Time for processing: 0h 0m 0s 7ms
+createsubdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/clu_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/input_step_redundancy -v 3 --subdb-mode 1 
+
+Time for merging to input_step_redundancy: 0h 0m 0s 0ms
+Time for processing: 0h 0m 0s 2ms
+prefilter /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/pref --sub-mat 'aa:blosum62.out,nucl:nucleotide.out' --seed-sub-mat 'aa:VTML80.out,nucl:nucleotide.out' -s 1 -k 0 --target-search-mode 0 --k-score seq:2147483647,prof:2147483647 --alph-size aa:21,nucl:5 --max-seq-len 65535 --max-seqs 20 --split 0 --split-mode 2 --split-memory-limit 0 -c 0.8 --cov-mode 0 --comp-bias-corr 0 --comp-bias-corr-scale 1 --diag-score 1 --exact-kmer-matching 0 --mask 1 --mask-prob 0.9 --mask-lower-case 0 --mask-n-repeat 0 --min-ungapped-score 60 --add-self-matches 0 --spaced-kmer-mode 1 --db-load-mode 0 --pca substitution:1.100,context:1.400 --pcb substitution:4.100,context:5.800 --threads 16 --compressed 0 -v 3 
+
+Query database size: 8477 type: Aminoacid
+Estimated memory consumption: 1G
+Target database size: 8477 type: Aminoacid
+Index table k-mer threshold: 154 at k-mer size 6 
+Index table: counting k-mers
+[=================================================================] 8.48K 0s 59ms
+Index table: Masked residues: 320043
+Index table: fill
+[=================================================================] 8.48K 0s 56ms
+Index statistics
+Entries:          3429549
+DB size:          507 MB
+Avg k-mer size:   0.053587
+Top 10 k-mers
+    HPIRDS	129
+    CLKNRK	124
+    VHDKNL	123
+    MLIPRI	106
+    HRLPLL	106
+    IWCVYI	104
+    QHLQKA	102
+    YILGPF	102
+    GEACYI	102
+    EGDHYF	101
+Time for index table init: 0h 0m 0s 509ms
+Process prefiltering step 1 of 1
+
+k-mer similarity threshold: 154
+Starting prefiltering scores calculation (step 1 of 1)
+Query db start 1 to 8477
+Target db start 1 to 8477
+[=================================================================] 8.48K 0s 208ms
+
+2.248097 k-mers per position
+3955 DB matches per sequence
+0 overflows
+8 sequences passed prefiltering per query sequence
+5 median result list length
+0 sequences with 0 size result lists
+Time for merging to pref: 0h 0m 0s 2ms
+Time for processing: 0h 0m 0s 914ms
+align /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/pref /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/aln --sub-mat 'aa:blosum62.out,nucl:nucleotide.out' -a 0 --alignment-mode 3 --alignment-output-mode 0 --wrapped-scoring 0 -e 0.001 --min-seq-id 0.9 --min-aln-len 0 --seq-id-mode 0 --alt-ali 0 -c 0.8 --cov-mode 0 --max-seq-len 65535 --comp-bias-corr 0 --comp-bias-corr-scale 1 --max-rejected 2147483647 --max-accept 2147483647 --add-self-matches 0 --db-load-mode 0 --pca substitution:1.100,context:1.400 --pcb substitution:4.100,context:5.800 --score-bias 0 --realign 0 --realign-score-bias -0.2 --realign-max-seqs 2147483647 --corr-score-weight 0 --gap-open aa:11,nucl:5 --gap-extend aa:1,nucl:2 --zdrop 40 --threads 16 --compressed 0 -v 3 
+
+Compute score, coverage and sequence identity
+Query database size: 8477 type: Aminoacid
+Target database size: 8477 type: Aminoacid
+Calculation of alignments
+[=================================================================] 8.48K 10s 903ms
+Time for merging to aln: 0h 0m 0s 2ms
+47556 alignments calculated
+28027 sequence pairs passed the thresholds (0.589347 of overall calculated)
+3.306240 hits per query sequence
+Time for processing: 0h 0m 11s 44ms
+clust /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/aln /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/clu_step0 --cluster-mode 1 --max-iterations 1000 --similarity-type 2 --threads 16 --compressed 0 -v 3 --cluster-weight-threshold 0.9 --set-mode 0 
+
+Clustering mode: Connected Component
+[=================================================================] 8.48K 0s 0ms
+Sort entries
+Find missing connections
+Found 874 new connections.
+Reconstruct initial order
+[=================================================================] 8.48K 0s 0ms
+Add missing connections
+[=================================================================] 8.48K 0s 0ms
+
+Time for read in: 0h 0m 0s 3ms
+connected component mode
+Total time: 0h 0m 0s 5ms
+
+Size of the sequence database: 8477
+Size of the alignment database: 8477
+Number of clusters: 5442
+
+Writing results 0h 0m 0s 0ms
+Time for merging to clu_step0: 0h 0m 0s 0ms
+Time for processing: 0h 0m 0s 8ms
+mergeclusters /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/clu_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/clu_step0 --threads 16 --compressed 0 -v 3 
+
+Clustering step 1
+[=================================================================] 8.48K 0s 0ms
+Clustering step 2
+[=================================================================] 5.44K 0s 2ms
+Write merged clustering
+[=================================================================] 8.63K 0s 3ms
+Time for merging to clu: 0h 0m 0s 1ms
+Time for processing: 0h 0m 0s 7ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/pref -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/aln -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/clu_step0 -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/clu_redundancy -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/aln_redundancy -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_tmp/7148021588962699669/input_step_redundancy -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+createtsv /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/cluster.tsv --threads 16 -v 3 
+
+Time for merging to cluster.tsv: 0h 0m 0s 2ms
+Time for processing: 0h 0m 0s 7ms
+result2repseq /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_rep --db-load-mode 0 --compressed 0 --threads 16 -v 3 
+
+[=================================================================] 5.44K 0s 1ms
+Time for merging to clu_rep: 0h 0m 0s 4ms
+Time for processing: 0h 0m 0s 10ms
+result2flat /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_rep /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/rep_seq.fasta --use-fasta-header -v 3 
+
+Time for processing: 0h 0m 0s 12ms
+createseqfiledb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_seqs --threads 16 -v 3 
+
+[=================================================================] 5.44K 0s 1ms
+Time for merging to clu_seqs: 0h 0m 0s 1ms
+Time for processing: 0h 0m 0s 10ms
+result2flat /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_seqs /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/all_seqs.fasta -v 3 
+
+Time for processing: 0h 0m 0s 25ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/input_h -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_seqs -v 3 
+
+Time for processing: 0h 0m 0s 1ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu_rep -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/bootstrap_tmp/2117613704850042860/clu -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+[bootstrap] after query groups=5,442, proteins=8,630
+[official] ['cafaeval', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/data/go-release.obo', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/truth.tsv', '-ia', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/data/ia.tsv', '-norm', 'cafa', '-prop', 'max', '-no_orphans', '-th_step', '0.01', '-threads', '16', '-out_dir', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/official']
+2026-11-29 01:42:46,994 [INFO ] Ontology: biological_process, total 27941, roots 1, leaves 13286, alternative_ids 2159
+2026-11-29 01:42:47,406 [INFO ] Ontology: molecular_function, total 11262, roots 1, leaves 9215, alternative_ids 1090
+2026-11-29 01:42:47,540 [INFO ] Ontology: cellular_component, total 4042, roots 1, leaves 2751, alternative_ids 242
+2026-11-29 01:42:51,663 [INFO ] Ground truth: biological_process, proteins 5114, annotations 148235, replaced alt. ids 0
+2026-11-29 01:42:52,138 [INFO ] Ground truth: molecular_function, proteins 1526, annotations 14943, replaced alt. ids 0
+2026-11-29 01:42:52,257 [INFO ] Ground truth: cellular_component, proteins 2932, annotations 35568, replaced alt. ids 0
+2026-11-29 01:43:09,167 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/sequence.tsv, biological_process, proteins 5114, annotations 4377819, replaced alt. ids 0
+2026-11-29 01:43:09,812 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/sequence.tsv, molecular_function, proteins 1526, annotations 211690, replaced alt. ids 0
+2026-11-29 01:43:10,170 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/sequence.tsv, cellular_component, proteins 2932, annotations 440940, replaced alt. ids 0
+2026-11-29 01:43:50,222 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/sequence.tsv, evaluated
+2026-11-29 01:44:06,107 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/ontologue.tsv, biological_process, proteins 5114, annotations 3913344, replaced alt. ids 0
+2026-11-29 01:44:06,750 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/ontologue.tsv, molecular_function, proteins 1526, annotations 160090, replaced alt. ids 0
+2026-11-29 01:44:07,104 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/ontologue.tsv, cellular_component, proteins 2932, annotations 421241, replaced alt. ids 0
+2026-11-29 01:44:33,759 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/ontologue.tsv, evaluated
+2026-11-29 01:44:42,226 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/frequency.tsv, biological_process, proteins 5114, annotations 2086512, replaced alt. ids 0
+2026-11-29 01:44:42,744 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/frequency.tsv, molecular_function, proteins 1526, annotations 115976, replaced alt. ids 0
+2026-11-29 01:44:43,042 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/frequency.tsv, cellular_component, proteins 2932, annotations 275608, replaced alt. ids 0
+2026-11-29 01:45:11,319 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/frequency.tsv, evaluated
+2026-11-29 01:45:25,077 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/fallback.tsv, biological_process, proteins 5114, annotations 2629443, replaced alt. ids 0
+2026-11-29 01:45:25,734 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/fallback.tsv, molecular_function, proteins 1526, annotations 155199, replaced alt. ids 0
+2026-11-29 01:45:26,094 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/fallback.tsv, cellular_component, proteins 2932, annotations 314835, replaced alt. ids 0
+2026-11-29 01:45:53,808 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/fallback.tsv, evaluated
+2026-11-29 01:46:06,785 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/router.tsv, biological_process, proteins 5114, annotations 2175931, replaced alt. ids 0
+2026-11-29 01:46:07,448 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/router.tsv, molecular_function, proteins 1526, annotations 117541, replaced alt. ids 0
+2026-11-29 01:46:07,819 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/router.tsv, cellular_component, proteins 2932, annotations 260954, replaced alt. ids 0
+2026-11-29 01:46:35,846 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/router.tsv, evaluated
+2026-11-29 01:46:45,659 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/retrieval_raw.tsv, biological_process, proteins 4847, annotations 678280, replaced alt. ids 0
+2026-11-29 01:46:46,314 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/retrieval_raw.tsv, molecular_function, proteins 1420, annotations 33032, replaced alt. ids 0
+2026-11-29 01:46:46,673 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/retrieval_raw.tsv, cellular_component, proteins 2736, annotations 81789, replaced alt. ids 0
+2026-11-29 01:47:14,524 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/retrieval_raw.tsv, evaluated
+2026-11-29 01:47:30,509 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/global.tsv, biological_process, proteins 5114, annotations 3913344, replaced alt. ids 0
+2026-11-29 01:47:31,152 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/global.tsv, molecular_function, proteins 1526, annotations 160090, replaced alt. ids 0
+2026-11-29 01:47:31,505 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/global.tsv, cellular_component, proteins 2932, annotations 421241, replaced alt. ids 0
+2026-11-29 01:47:59,331 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/nonoverlap/predictions/global.tsv, evaluated
+[official] ['cafaeval', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/data/go-release.obo', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/truth.tsv', '-ia', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/data/ia.tsv', '-norm', 'cafa', '-prop', 'max', '-no_orphans', '-th_step', '0.01', '-threads', '16', '-out_dir', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/official']
+2026-11-29 01:48:02,957 [INFO ] Ontology: biological_process, total 27941, roots 1, leaves 13286, alternative_ids 2159
+2026-11-29 01:48:03,342 [INFO ] Ontology: molecular_function, total 11262, roots 1, leaves 9215, alternative_ids 1090
+2026-11-29 01:48:03,482 [INFO ] Ontology: cellular_component, total 4042, roots 1, leaves 2751, alternative_ids 242
+2026-11-29 01:48:07,774 [INFO ] Ground truth: biological_process, proteins 5819, annotations 169459, replaced alt. ids 0
+2026-11-29 01:48:08,285 [INFO ] Ground truth: molecular_function, proteins 2080, annotations 19773, replaced alt. ids 0
+2026-11-29 01:48:08,418 [INFO ] Ground truth: cellular_component, proteins 3440, annotations 41592, replaced alt. ids 0
+2026-11-29 01:48:27,503 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/sequence.tsv, biological_process, proteins 5819, annotations 5052156, replaced alt. ids 0
+2026-11-29 01:48:28,363 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/sequence.tsv, molecular_function, proteins 2080, annotations 290468, replaced alt. ids 0
+2026-11-29 01:48:28,805 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/sequence.tsv, cellular_component, proteins 3440, annotations 518442, replaced alt. ids 0
+2026-11-29 01:49:03,950 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/sequence.tsv, evaluated
+2026-11-29 01:49:21,702 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/ontologue.tsv, biological_process, proteins 5819, annotations 4511840, replaced alt. ids 0
+2026-11-29 01:49:22,510 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/ontologue.tsv, molecular_function, proteins 2080, annotations 215776, replaced alt. ids 0
+2026-11-29 01:49:22,927 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/ontologue.tsv, cellular_component, proteins 3440, annotations 494788, replaced alt. ids 0
+2026-11-29 01:49:57,970 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/ontologue.tsv, evaluated
+2026-11-29 01:50:07,556 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/frequency.tsv, biological_process, proteins 5819, annotations 2374152, replaced alt. ids 0
+2026-11-29 01:50:08,252 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/frequency.tsv, molecular_function, proteins 2080, annotations 158080, replaced alt. ids 0
+2026-11-29 01:50:08,612 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/frequency.tsv, cellular_component, proteins 3440, annotations 323360, replaced alt. ids 0
+2026-11-29 01:50:43,418 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/frequency.tsv, evaluated
+2026-11-29 01:50:58,749 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/fallback.tsv, biological_process, proteins 5819, annotations 3014160, replaced alt. ids 0
+2026-11-29 01:50:59,570 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/fallback.tsv, molecular_function, proteins 2080, annotations 202523, replaced alt. ids 0
+2026-11-29 01:50:59,995 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/fallback.tsv, cellular_component, proteins 3440, annotations 368840, replaced alt. ids 0
+2026-11-29 01:51:33,329 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/fallback.tsv, evaluated
+2026-11-29 01:51:47,895 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/router.tsv, biological_process, proteins 5819, annotations 2483784, replaced alt. ids 0
+2026-11-29 01:51:48,741 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/router.tsv, molecular_function, proteins 2080, annotations 153525, replaced alt. ids 0
+2026-11-29 01:51:49,185 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/router.tsv, cellular_component, proteins 3440, annotations 306902, replaced alt. ids 0
+2026-11-29 01:52:23,372 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/router.tsv, evaluated
+2026-11-29 01:52:34,109 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/retrieval_raw.tsv, biological_process, proteins 5508, annotations 752973, replaced alt. ids 0
+2026-11-29 01:52:34,939 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/retrieval_raw.tsv, molecular_function, proteins 1926, annotations 43225, replaced alt. ids 0
+2026-11-29 01:52:35,363 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/retrieval_raw.tsv, cellular_component, proteins 3205, annotations 95254, replaced alt. ids 0
+2026-11-29 01:53:08,831 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/retrieval_raw.tsv, evaluated
+2026-11-29 01:53:26,741 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/global.tsv, biological_process, proteins 5819, annotations 4511840, replaced alt. ids 0
+2026-11-29 01:53:27,551 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/global.tsv, molecular_function, proteins 2080, annotations 215776, replaced alt. ids 0
+2026-11-29 01:53:27,972 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/global.tsv, cellular_component, proteins 3440, annotations 494788, replaced alt. ids 0
+2026-11-29 01:54:01,713 [INFO ] Prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/ontologue-01/external/predictions/global.tsv, evaluated
+[external] complete; previously inspected BioReason benchmark is descriptive

@@ -1,0 +1,109 @@
+{
+  "alpha": {
+    "biological_process": 0.5,
+    "cellular_component": 0.5,
+    "molecular_function": 0.25
+  },
+  "calibration": {
+    "frequency": {},
+    "retrieval_raw": {},
+    "sequence": {
+      "biological_process": [
+        0.9791011649575778,
+        -3.238292228273201
+      ],
+      "cellular_component": [
+        1.0254840886248362,
+        -3.192731692540838
+      ],
+      "molecular_function": [
+        0.9434460948425288,
+        -3.182757357324769
+      ]
+    },
+    "fallback": {
+      "biological_process": [
+        0.3723886200923416,
+        -2.624592279923918
+      ],
+      "cellular_component": [
+        0.3811789450798278,
+        -2.369623992080735
+      ],
+      "molecular_function": [
+        0.5052805522823609,
+        -2.2824361830365683
+      ]
+    },
+    "global": {
+      "biological_process": [
+        1.0926096120538933,
+        -2.437701425878506
+      ],
+      "cellular_component": [
+        1.0662711160902156,
+        -2.4458988538744775
+      ],
+      "molecular_function": [
+        1.0093776161369197,
+        -2.160473121823289
+      ]
+    },
+    "router": {
+      "biological_process": [
+        0.716960642428184,
+        -1.954862350546723
+      ],
+      "cellular_component": [
+        0.7480967843086401,
+        -1.8605324931446883
+      ],
+      "molecular_function": [
+        0.7830233380474576,
+        -1.8779705101934425
+      ]
+    }
+  },
+  "thresholds": {
+    "frequency": {
+      "biological_process": 0.08,
+      "cellular_component": 0.13,
+      "molecular_function": 0.19
+    },
+    "retrieval_raw": {
+      "biological_process": 0.27,
+      "cellular_component": 0.48000000000000004,
+      "molecular_function": 0.46
+    },
+    "sequence": {
+      "biological_process": 0.17,
+      "cellular_component": 0.25,
+      "molecular_function": 0.26
+    },
+    "fallback": {
+      "biological_process": 0.06999999999999999,
+      "cellular_component": 0.09999999999999999,
+      "molecular_function": 0.12
+    },
+    "global": {
+      "biological_process": 0.08,
+      "cellular_component": 0.14,
+      "molecular_function": 0.14
+    },
+    "router": {
+      "biological_process": 0.09,
+      "cellular_component": 0.15000000000000002,
+      "molecular_function": 0.16
+    },
+    "ontologue": {
+      "biological_process": 0.08,
+      "cellular_component": 0.14,
+      "molecular_function": 0.14
+    }
+  },
+  "decision": {
+    "biological_process": "global",
+    "cellular_component": "global",
+    "molecular_function": "global"
+  }
+}

@@ -1,0 +1,2584 @@
+[environment] seed=17, CUDA=True
+[ontology] 43,248 terms, 76,201 safe same-aspect edges
+[01] load development data only; external closed
+[data] loading wanglab/gogpt-training-data@34a7905452d33f4f8599ac2dff1ec402437093e3 train
+[data:dev] before cleaning rows=120,143
+[data:dev] after cleaning rows=120,143, issues={}, lengths=3..35375
+[split] before: 120,143 proteins
+[split] ['mmseqs', 'easy-cluster', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/development.fasta', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/clusters', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp', '--min-seq-id', '0.9', '-c', '0.8', '--cov-mode', '0', '--cluster-mode', '1', '--single-step-clustering', '1', '--threads', '16']
+Create directory /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp
+easy-cluster /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/development.fasta /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/clusters /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp --min-seq-id 0.9 -c 0.8 --cov-mode 0 --cluster-mode 1 --single-step-clustering 1 --threads 16 
+
+MMseqs Version:                            	ab57c0b9cd8893f1063e391c94cc845a3179bab1
+Substitution matrix                        	aa:blosum62.out,nucl:nucleotide.out
+Seed substitution matrix                   	aa:VTML80.out,nucl:nucleotide.out
+Sensitivity                                	4
+k-mer length                               	0
+Target search mode                         	0
+k-score                                    	seq:2147483647,prof:2147483647
+Alphabet size                              	aa:21,nucl:5
+Max sequence length                        	65535
+Max results per query                      	20
+Split database                             	0
+Split mode                                 	2
+Split memory limit                         	0
+Coverage threshold                         	0.8
+Coverage mode                              	0
+Compositional bias                         	1
+Compositional bias scale                   	1
+Diagonal scoring                           	true
+Exact k-mer matching                       	0
+Mask residues                              	1
+Mask residues probability                  	0.9
+Mask lower case residues                   	0
+Mask lower letter repeating N times        	0
+Minimum diagonal score                     	15
+Selected taxa                              	
+Include identical seq. id.                 	false
+Spaced k-mers                              	1
+Preload mode                               	0
+Pseudo count a                             	substitution:1.100,context:1.400
+Pseudo count b                             	substitution:4.100,context:5.800
+Spaced k-mer pattern                       	
+Local temporary path                       	
+Threads                                    	16
+Compressed                                 	0
+Verbosity                                  	3
+Add backtrace                              	false
+Alignment mode                             	3
+Alignment mode                             	0
+Allow wrapped scoring                      	false
+E-value threshold                          	0.001
+Seq. id. threshold                         	0.9
+Min alignment length                       	0
+Seq. id. mode                              	0
+Alternative alignments                     	0
+Max reject                                 	2147483647
+Max accept                                 	2147483647
+Score bias                                 	0
+Realign hits                               	false
+Realign score bias                         	-0.2
+Realign max seqs                           	2147483647
+Correlation score weight                   	0
+Gap open cost                              	aa:11,nucl:5
+Gap extension cost                         	aa:1,nucl:2
+Zdrop                                      	40
+Rescore mode                               	0
+Remove hits by seq. id. and coverage       	false
+Sort results                               	0
+Cluster mode                               	1
+Max connected component depth              	1000
+Similarity type                            	2
+Weight file name                           	
+Cluster Weight threshold                   	0.9
+Set mode                                   	false
+Single step clustering                     	true
+Cascaded clustering steps                  	3
+Cluster reassign                           	false
+Remove temporary files                     	true
+Force restart with latest tmp              	false
+MPI runner                                 	
+Cluster version                            	1
+k-mers per sequence                        	21
+Scale k-mers per sequence                  	aa:0.000,nucl:0.200
+Adjust k-mer length                        	false
+Shift hash                                 	67
+Include only extendable                    	false
+Skip repeating k-mers                      	false
+Include count table                        	true
+Number of count table based center swapping	2
+Include adjacency based center swapping    	true
+Number of adjacency based center swapping  	3
+Use parallelism                            	false
+Linclust version                           	2
+Filter cluDB file                          	
+Filter seqDB file                          	
+Switch to consensus representatives        	false
+Cluster hash                               	false
+Database type                              	0
+Shuffle input database                     	true
+Createdb mode                              	1
+Write lookup file                          	0
+Offset of numeric ids                      	0
+Use GPU                                    	0
+
+createdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/development.fasta /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input --createdb-mode 1 --write-lookup 0 --threads 16 
+
+Shuffle database cannot be combined with --createdb-mode 1
+We recompute with --shuffle 0
+Converting sequences
+[============
+Time for merging to input_h: 0h 0m 0s 0ms
+Time for merging to input: 0h 0m 0s 0ms
+Database type: Aminoacid
+Time for processing: 0h 0m 0s 61ms
+Create directory /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp
+cluster /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp --max-seqs 20 -c 0.8 --cov-mode 0 --spaced-kmer-mode 1 --threads 16 --alignment-mode 3 -e 0.001 --min-seq-id 0.9 --cluster-mode 1 --single-step-clustering 1 --remove-tmp-files 1 
+
+Set cluster sensitivity to -s 1.000000
+Set cluster iterations to 1
+clusthash /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/aln_redundancy --sub-mat 'aa:blosum62.out,nucl:nucleotide.out' --alph-size aa:3,nucl:5 --min-seq-id 0.99 --max-seq-len 65535 --db-load-mode 0 --threads 16 --compressed 0 -v 3 
+
+Reduced amino acid alphabet: (A B C D E G K N P Q R S T Z) (F H I J L M V W Y) (X) 
+Hashing sequences...
+[=================================================================] 120.14K 0s 8ms
+Found 114718 unique hashes
+==============================================================Time for merging to aln_redundancy: 0h 0m 0s 24ms
+Time for processing: 0h 0m 0s 64ms
+clust /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/aln_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/clu_redundancy --cluster-mode 1 --max-iterations 1000 --similarity-type 2 --threads 16 --compressed 0 -v 3 --cluster-weight-threshold 0.9 --set-mode 0 
+
+Clustering mode: Connected Component
+[=================================================================] 120.14K 0s 6ms
+Sort entries
+Find missing connections
+Found 4142 new connections.
+Reconstruct initial order
+[=================================================================] 120.14K 0s 6ms
+Add missing connections
+[=================================================================] 120.14K 0s 2ms
+
+Time for read in: 0h 0m 0s 24ms
+connected component mode
+Total time: 0h 0m 0s 32ms
+
+Size of the sequence database: 120143
+Size of the alignment database: 120143
+Number of clusters: 116001
+
+Writing results 0h 0m 0s 12ms
+Time for merging to clu_redundancy: 0h 0m 0s 0ms
+Time for processing: 0h 0m 0s 61ms
+createsubdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/clu_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/input_step_redundancy -v 3 --subdb-mode 1 
+
+Time for merging to input_step_redundancy: 0h 0m 0s 0ms
+Time for processing: 0h 0m 0s 20ms
+prefilter /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/pref --sub-mat 'aa:blosum62.out,nucl:nucleotide.out' --seed-sub-mat 'aa:VTML80.out,nucl:nucleotide.out' -s 1 -k 0 --target-search-mode 0 --k-score seq:2147483647,prof:2147483647 --alph-size aa:21,nucl:5 --max-seq-len 65535 --max-seqs 20 --split 0 --split-mode 2 --split-memory-limit 0 -c 0.8 --cov-mode 0 --comp-bias-corr 0 --comp-bias-corr-scale 1 --diag-score 1 --exact-kmer-matching 0 --mask 1 --mask-prob 0.9 --mask-lower-case 0 --mask-n-repeat 0 --min-ungapped-score 60 --add-self-matches 0 --spaced-kmer-mode 1 --db-load-mode 0 --pca substitution:1.100,context:1.400 --pcb substitution:4.100,context:5.800 --threads 16 --compressed 0 -v 3 
+
+Query database size: 116001 type: Aminoacid
+Estimated memory consumption: 1G
+Target database size: 116001 type: Aminoacid
+Index table k-mer threshold: 154 at k-mer size 6 
+Index table: counting k-mers
+[=================================================================] 116.00K 0s 429ms
+Index table: Masked residues: 2297395
+Index table: fill
+[=================================================================] 116.00K 0s 539ms
+Index statistics
+Entries:          29111612
+DB size:          654 MB
+Avg k-mer size:   0.454869
+Top 10 k-mers
+    IHDKNI	539
+    CGPYPE	366
+    LGGFVY	327
+    VHDKNI	266
+    HRLPLL	248
+    IGGFVY	243
+    DLPNLD	219
+    FAGTGK	198
+    EQCNNE	193
+    VGPYPE	179
+Time for index table init: 0h 0m 1s 404ms
+Process prefiltering step 1 of 1
+
+k-mer similarity threshold: 154
+Starting prefiltering scores calculation (step 1 of 1)
+Query db start 1 to 116001
+Target db start 1 to 116001
+[=================================================================] 116.00K 1s 950ms
+
+2.219857 k-mers per position
+1683 DB matches per sequence
+0 overflows
+9 sequences passed prefiltering per query sequence
+7 median result list length
+0 sequences with 0 size result lists
+Time for merging to pref: 0h 0m 0s 25ms
+Time for processing: 0h 0m 3s 636ms
+align /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/pref /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/aln --sub-mat 'aa:blosum62.out,nucl:nucleotide.out' -a 0 --alignment-mode 3 --alignment-output-mode 0 --wrapped-scoring 0 -e 0.001 --min-seq-id 0.9 --min-aln-len 0 --seq-id-mode 0 --alt-ali 0 -c 0.8 --cov-mode 0 --max-seq-len 65535 --comp-bias-corr 0 --comp-bias-corr-scale 1 --max-rejected 2147483647 --max-accept 2147483647 --add-self-matches 0 --db-load-mode 0 --pca substitution:1.100,context:1.400 --pcb substitution:4.100,context:5.800 --score-bias 0 --realign 0 --realign-score-bias -0.2 --realign-max-seqs 2147483647 --corr-score-weight 0 --gap-open aa:11,nucl:5 --gap-extend aa:1,nucl:2 --zdrop 40 --threads 16 --compressed 0 -v 3 
+
+Compute score, coverage and sequence identity
+Query database size: 116001 type: Aminoacid
+Target database size: 116001 type: Aminoacid
+Calculation of alignments
+[=============Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+===Block alignment failed, falling back to Smith-Waterman
+==Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+==Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+==Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+==Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+==Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+==Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+===Block alignment failed, falling back to Smith-Waterman
+==Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+===Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+=Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+=====Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+Block alignment failed, falling back to Smith-Waterman
+=] 116.00K 53s 64ms
+Time for merging to aln: 0h 0m 0s 23ms
+779370 alignments calculated
+187203 sequence pairs passed the thresholds (0.240198 of overall calculated)
+1.613805 hits per query sequence
+Time for processing: 0h 0m 53s 174ms
+clust /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/input_step_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/aln /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/clu_step0 --cluster-mode 1 --max-iterations 1000 --similarity-type 2 --threads 16 --compressed 0 -v 3 --cluster-weight-threshold 0.9 --set-mode 0 
+
+Clustering mode: Connected Component
+[=================================================================] 116.00K 0s 6ms
+Sort entries
+Find missing connections
+Found 798 new connections.
+Reconstruct initial order
+[=================================================================] 116.00K 0s 6ms
+Add missing connections
+[=================================================================] 116.00K 0s 3ms
+
+Time for read in: 0h 0m 0s 25ms
+connected component mode
+Total time: 0h 0m 0s 33ms
+
+Size of the sequence database: 116001
+Size of the alignment database: 116001
+Number of clusters: 95458
+
+Writing results 0h 0m 0s 10ms
+Time for merging to clu_step0: 0h 0m 0s 0ms
+Time for processing: 0h 0m 0s 60ms
+mergeclusters /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/clu_redundancy /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/clu_step0 --threads 16 --compressed 0 -v 3 
+
+Clustering step 1
+[=================================================================] 116.00K 0s 6ms
+Clustering step 2
+[=================================================================] 95.46K 0s 16ms
+Write merged clustering
+[=================================================================] 120.14K 0s 28ms
+Time for merging to clu: 0h 0m 0s 17ms
+Time for processing: 0h 0m 0s 61ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/pref -v 3 
+
+Time for processing: 0h 0m 0s 2ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/aln -v 3 
+
+Time for processing: 0h 0m 0s 2ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/clu_step0 -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/clu_redundancy -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/aln_redundancy -v 3 
+
+Time for processing: 0h 0m 0s 1ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_tmp/483823733630262044/input_step_redundancy -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+createtsv /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/cluster.tsv --threads 16 -v 3 
+
+Time for merging to cluster.tsv: 0h 0m 0s 20ms
+Time for processing: 0h 0m 0s 47ms
+result2repseq /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_rep --db-load-mode 0 --compressed 0 --threads 16 -v 3 
+
+[=================================================================] 95.46K 0s 8ms
+Time for merging to clu_rep: 0h 0m 0s 55ms
+Time for processing: 0h 0m 0s 110ms
+result2flat /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_rep /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/rep_seq.fasta --use-fasta-header -v 3 
+
+Time for processing: 0h 0m 0s 279ms
+createseqfiledb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_seqs --threads 16 -v 3 
+
+[=================================================================] 95.46K 0s 10ms
+Time for merging to clu_seqs: 0h 0m 0s 20ms
+Time for processing: 0h 0m 0s 92ms
+result2flat /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_seqs /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/all_seqs.fasta -v 3 
+
+Time for processing: 0h 0m 0s 324ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/input_h -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_seqs -v 3 
+
+Time for processing: 0h 0m 0s 10ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu_rep -v 3 
+
+Time for processing: 0h 0m 0s 7ms
+rmdb /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/mmseqs_tmp/16889637562989601949/clu -v 3 
+
+Time for processing: 0h 0m 0s 0ms
+[split] after: train=81,909, val=38,234, clusters=95,458
+[cohort:train] proteins=81,909, groups=64,911
+[cohort:early] proteins=9,543, groups=7,636
+[cohort:route] proteins=9,369, groups=7,637
+[cohort:calibrate] proteins=9,750, groups=7,637
+[cohort:audit] proteins=9,572, groups=7,637
+[vocabulary] 28,836 train-supported terms, 51,392 edges
+[metrics] IA terms=43,248, supported=28,836/28,836
+[02] cache frozen residues; fit sequence head using train and early cohorts
+[cache] reuse verified manifest: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/cache/15a3b068fab0a034cac3e85b71192848948e2d4a4d5439f8077524575525d154, shape=(65577927, 480)
+[sequence] before train=81,909, early=9,543, parameters=15,211,864
+/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/venv/lib/python3.12/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[sequence] epoch=1 step=1 x=(16, 963, 480) positives=624 loss=0.72702 hierarchy=0.01006 grad=0.0793
+[sequence] epoch=1 step=100 x=(16, 1822, 480) positives=463 loss=0.08948 hierarchy=0.00000 grad=0.0236
+[sequence] epoch=1 step=200 x=(16, 1491, 480) positives=912 loss=0.12539 hierarchy=0.00000 grad=0.0276
+[sequence] epoch=1 step=300 x=(16, 2672, 480) positives=685 loss=0.11419 hierarchy=0.00000 grad=0.0288
+[sequence] epoch=1 step=400 x=(16, 1330, 480) positives=526 loss=0.08381 hierarchy=0.00000 grad=0.0222
+[sequence] epoch=1 step=500 x=(16, 1904, 480) positives=349 loss=0.08268 hierarchy=0.00000 grad=0.0249
+[sequence] epoch=1 step=600 x=(16, 1253, 480) positives=550 loss=0.10047 hierarchy=0.00001 grad=0.0265
+[sequence] epoch=1 step=700 x=(16, 1506, 480) positives=634 loss=0.11226 hierarchy=0.00001 grad=0.0303
+[sequence] epoch=1 step=800 x=(16, 1147, 480) positives=540 loss=0.08507 hierarchy=0.00001 grad=0.0274
+[sequence] epoch=1 step=900 x=(16, 1287, 480) positives=283 loss=0.06223 hierarchy=0.00001 grad=0.0340
+[sequence] epoch=1 step=1000 x=(16, 4128, 480) positives=827 loss=0.10439 hierarchy=0.00001 grad=0.0417
+[sequence] epoch=1 step=1100 x=(16, 1137, 480) positives=765 loss=0.09890 hierarchy=0.00001 grad=0.0447
+[sequence] epoch=1 step=1200 x=(16, 1136, 480) positives=485 loss=0.08269 hierarchy=0.00001 grad=0.0307
+[sequence] epoch=1 step=1300 x=(16, 712, 480) positives=310 loss=0.04731 hierarchy=0.00001 grad=0.0417
+[sequence] epoch=1 step=1400 x=(16, 2157, 480) positives=481 loss=0.07590 hierarchy=0.00002 grad=0.0423
+[sequence] epoch=1 step=1500 x=(16, 779, 480) positives=395 loss=0.07116 hierarchy=0.00001 grad=0.0372
+[sequence] epoch=1 step=1600 x=(16, 1769, 480) positives=688 loss=0.09163 hierarchy=0.00001 grad=0.0652
+[sequence] epoch=1 step=1700 x=(16, 3664, 480) positives=618 loss=0.08844 hierarchy=0.00001 grad=0.0303
+[sequence] epoch=1 step=1800 x=(16, 1602, 480) positives=742 loss=0.10548 hierarchy=0.00001 grad=0.0517
+[sequence] epoch=1 step=1900 x=(16, 2968, 480) positives=373 loss=0.05932 hierarchy=0.00001 grad=0.0348
+[sequence] epoch=1 step=2000 x=(16, 923, 480) positives=780 loss=0.10731 hierarchy=0.00001 grad=0.0856
+[sequence] epoch=1 step=2100 x=(16, 1966, 480) positives=702 loss=0.07638 hierarchy=0.00002 grad=0.0391
+[sequence] epoch=1 step=2200 x=(16, 479, 480) positives=496 loss=0.07828 hierarchy=0.00001 grad=0.0342
+[sequence] epoch=1 step=2300 x=(16, 2944, 480) positives=411 loss=0.07956 hierarchy=0.00002 grad=0.0369
+[sequence] epoch=1 step=2400 x=(16, 1290, 480) positives=559 loss=0.07930 hierarchy=0.00001 grad=0.0417
+[sequence] epoch=1 step=2500 x=(16, 4872, 480) positives=492 loss=0.08793 hierarchy=0.00001 grad=0.0704
+[sequence] epoch=1 step=2600 x=(16, 3222, 480) positives=704 loss=0.10625 hierarchy=0.00002 grad=0.0569
+[sequence] epoch=1 step=2700 x=(16, 2170, 480) positives=331 loss=0.06110 hierarchy=0.00002 grad=0.0361
+[sequence] epoch=1 step=2800 x=(16, 1359, 480) positives=541 loss=0.07959 hierarchy=0.00001 grad=0.0416
+[sequence] epoch=1 step=2900 x=(16, 1173, 480) positives=305 loss=0.05671 hierarchy=0.00002 grad=0.0351
+[sequence] epoch=1 step=3000 x=(16, 3870, 480) positives=559 loss=0.07696 hierarchy=0.00001 grad=0.0509
+[sequence] epoch=1 step=3100 x=(16, 2230, 480) positives=590 loss=0.10448 hierarchy=0.00001 grad=0.0528
+[sequence] epoch=1 step=3200 x=(16, 5412, 480) positives=587 loss=0.07415 hierarchy=0.00001 grad=0.0343
+[sequence] epoch=1 step=3300 x=(16, 1716, 480) positives=351 loss=0.05591 hierarchy=0.00001 grad=0.0390
+[sequence] epoch=1 step=3400 x=(16, 2146, 480) positives=301 loss=0.07333 hierarchy=0.00002 grad=0.0470
+[sequence] epoch=1 step=3500 x=(16, 1845, 480) positives=358 loss=0.06583 hierarchy=0.00001 grad=0.0465
+[sequence] epoch=1 step=3600 x=(16, 1388, 480) positives=878 loss=0.14144 hierarchy=0.00002 grad=0.0645
+[sequence] epoch=1 step=3700 x=(16, 1584, 480) positives=560 loss=0.06321 hierarchy=0.00002 grad=0.0512
+[sequence] epoch=1 step=3800 x=(16, 1021, 480) positives=453 loss=0.07063 hierarchy=0.00002 grad=0.0449
+[sequence] epoch=1 step=3900 x=(16, 990, 480) positives=492 loss=0.06274 hierarchy=0.00002 grad=0.0469
+[sequence] epoch=1 step=4000 x=(16, 1005, 480) positives=550 loss=0.07249 hierarchy=0.00002 grad=0.0340
+[sequence] epoch=1 step=4100 x=(16, 4137, 480) positives=742 loss=0.08966 hierarchy=0.00001 grad=0.0608
+[sequence] epoch=1 step=4200 x=(16, 1094, 480) positives=543 loss=0.07032 hierarchy=0.00002 grad=0.0493
+[sequence] epoch=1 step=4300 x=(16, 1733, 480) positives=400 loss=0.06686 hierarchy=0.00002 grad=0.0384
+[sequence] epoch=1 step=4400 x=(16, 988, 480) positives=584 loss=0.06710 hierarchy=0.00001 grad=0.0601
+[sequence] epoch=1 step=4500 x=(16, 1321, 480) positives=782 loss=0.10854 hierarchy=0.00002 grad=0.0950
+[sequence] epoch=1 step=4600 x=(16, 2019, 480) positives=962 loss=0.08991 hierarchy=0.00002 grad=0.0631
+[sequence] epoch=1 step=4700 x=(16, 1687, 480) positives=684 loss=0.06827 hierarchy=0.00002 grad=0.0467
+[sequence] epoch=1 step=4800 x=(16, 1393, 480) positives=508 loss=0.06331 hierarchy=0.00002 grad=0.0516
+[sequence] epoch=1 step=4900 x=(16, 1127, 480) positives=572 loss=0.07985 hierarchy=0.00002 grad=0.0482
+[sequence] epoch=1 step=5000 x=(16, 2392, 480) positives=656 loss=0.07961 hierarchy=0.00002 grad=0.0557
+[sequence] epoch=1 step=5100 x=(16, 1455, 480) positives=386 loss=0.05535 hierarchy=0.00002 grad=0.0398
+[sequence] after {'epoch': 1, 'train_loss': 0.08601929850364308, 'data_loss': 0.08597661523377027, 'hierarchy_loss': 4.268332358059989e-05, 'validation_loss': 0.075373875901039}
+[sequence] epoch=2 step=1 x=(16, 974, 480) positives=750 loss=0.07599 hierarchy=0.00002 grad=0.0470
+[sequence] epoch=2 step=100 x=(16, 2872, 480) positives=525 loss=0.06746 hierarchy=0.00002 grad=0.0366
+[sequence] epoch=2 step=200 x=(16, 2241, 480) positives=614 loss=0.08536 hierarchy=0.00002 grad=0.0642
+[sequence] epoch=2 step=300 x=(16, 1330, 480) positives=657 loss=0.07418 hierarchy=0.00002 grad=0.1043
+[sequence] epoch=2 step=400 x=(16, 1757, 480) positives=422 loss=0.04808 hierarchy=0.00002 grad=0.0462
+[sequence] epoch=2 step=500 x=(16, 851, 480) positives=535 loss=0.04441 hierarchy=0.00002 grad=0.0573
+[sequence] epoch=2 step=600 x=(16, 770, 480) positives=425 loss=0.05215 hierarchy=0.00002 grad=0.0433
+[sequence] epoch=2 step=700 x=(16, 1274, 480) positives=651 loss=0.07473 hierarchy=0.00002 grad=0.0514
+[sequence] epoch=2 step=800 x=(16, 1873, 480) positives=719 loss=0.08486 hierarchy=0.00002 grad=0.0515
+[sequence] epoch=2 step=900 x=(16, 918, 480) positives=789 loss=0.09926 hierarchy=0.00002 grad=0.1198
+[sequence] epoch=2 step=1000 x=(16, 1951, 480) positives=880 loss=0.09650 hierarchy=0.00003 grad=0.0639
+[sequence] epoch=2 step=1100 x=(16, 2255, 480) positives=730 loss=0.10853 hierarchy=0.00002 grad=0.0934
+[sequence] epoch=2 step=1200 x=(16, 3020, 480) positives=383 loss=0.05903 hierarchy=0.00002 grad=0.0569
+[sequence] epoch=2 step=1300 x=(16, 1049, 480) positives=489 loss=0.07638 hierarchy=0.00002 grad=0.0384
+[sequence] epoch=2 step=1400 x=(16, 891, 480) positives=408 loss=0.05192 hierarchy=0.00003 grad=0.0600
+[sequence] epoch=2 step=1500 x=(16, 3119, 480) positives=759 loss=0.09519 hierarchy=0.00002 grad=0.1100
+[sequence] epoch=2 step=1600 x=(16, 1554, 480) positives=858 loss=0.08397 hierarchy=0.00002 grad=0.0818
+[sequence] epoch=2 step=1700 x=(16, 737, 480) positives=313 loss=0.04315 hierarchy=0.00002 grad=0.0565
+[sequence] epoch=2 step=1800 x=(16, 3056, 480) positives=449 loss=0.06123 hierarchy=0.00002 grad=0.0480
+[sequence] epoch=2 step=1900 x=(16, 796, 480) positives=777 loss=0.06881 hierarchy=0.00002 grad=0.0413
+[sequence] epoch=2 step=2000 x=(16, 1041, 480) positives=655 loss=0.07317 hierarchy=0.00002 grad=0.0818
+[sequence] epoch=2 step=2100 x=(16, 1038, 480) positives=584 loss=0.05028 hierarchy=0.00003 grad=0.0437
+[sequence] epoch=2 step=2200 x=(16, 1249, 480) positives=584 loss=0.05867 hierarchy=0.00002 grad=0.0565
+[sequence] epoch=2 step=2300 x=(16, 1433, 480) positives=752 loss=0.05966 hierarchy=0.00003 grad=0.0432
+[sequence] epoch=2 step=2400 x=(16, 1969, 480) positives=534 loss=0.09135 hierarchy=0.00002 grad=0.0612
+[sequence] epoch=2 step=2500 x=(16, 998, 480) positives=666 loss=0.06960 hierarchy=0.00002 grad=0.0505
+[sequence] epoch=2 step=2600 x=(16, 970, 480) positives=534 loss=0.06793 hierarchy=0.00003 grad=0.0968
+[sequence] epoch=2 step=2700 x=(16, 962, 480) positives=508 loss=0.07566 hierarchy=0.00002 grad=0.0507
+[sequence] epoch=2 step=2800 x=(16, 2629, 480) positives=755 loss=0.10189 hierarchy=0.00001 grad=0.1177
+[sequence] epoch=2 step=2900 x=(16, 982, 480) positives=501 loss=0.05601 hierarchy=0.00003 grad=0.0641
+[sequence] epoch=2 step=3000 x=(16, 2326, 480) positives=625 loss=0.07905 hierarchy=0.00002 grad=0.0677
+[sequence] epoch=2 step=3100 x=(16, 4118, 480) positives=589 loss=0.07337 hierarchy=0.00002 grad=0.0451
+[sequence] epoch=2 step=3200 x=(16, 1885, 480) positives=627 loss=0.09363 hierarchy=0.00002 grad=0.0925
+[sequence] epoch=2 step=3300 x=(16, 2812, 480) positives=410 loss=0.05058 hierarchy=0.00002 grad=0.0546
+[sequence] epoch=2 step=3400 x=(16, 2229, 480) positives=333 loss=0.05250 hierarchy=0.00002 grad=0.0511
+[sequence] epoch=2 step=3500 x=(16, 863, 480) positives=931 loss=0.07655 hierarchy=0.00003 grad=0.0594
+[sequence] epoch=2 step=3600 x=(16, 1388, 480) positives=817 loss=0.11160 hierarchy=0.00002 grad=0.1277
+[sequence] epoch=2 step=3700 x=(16, 1067, 480) positives=438 loss=0.05049 hierarchy=0.00002 grad=0.0561
+[sequence] epoch=2 step=3800 x=(16, 1875, 480) positives=788 loss=0.08514 hierarchy=0.00002 grad=0.0759
+[sequence] epoch=2 step=3900 x=(16, 1108, 480) positives=440 loss=0.06658 hierarchy=0.00002 grad=0.0766
+[sequence] epoch=2 step=4000 x=(16, 2202, 480) positives=521 loss=0.05599 hierarchy=0.00002 grad=0.0397
+[sequence] epoch=2 step=4100 x=(16, 994, 480) positives=346 loss=0.04149 hierarchy=0.00002 grad=0.0550
+[sequence] epoch=2 step=4200 x=(16, 774, 480) positives=469 loss=0.06236 hierarchy=0.00002 grad=0.0662
+[sequence] epoch=2 step=4300 x=(16, 1214, 480) positives=658 loss=0.06195 hierarchy=0.00002 grad=0.0562
+[sequence] epoch=2 step=4400 x=(16, 2430, 480) positives=491 loss=0.05615 hierarchy=0.00002 grad=0.0422
+[sequence] epoch=2 step=4500 x=(16, 4870, 480) positives=538 loss=0.05146 hierarchy=0.00002 grad=0.0656
+[sequence] epoch=2 step=4600 x=(16, 1403, 480) positives=389 loss=0.04153 hierarchy=0.00002 grad=0.0362
+[sequence] epoch=2 step=4700 x=(16, 1724, 480) positives=829 loss=0.08553 hierarchy=0.00002 grad=0.0654
+[sequence] epoch=2 step=4800 x=(16, 1796, 480) positives=779 loss=0.08250 hierarchy=0.00004 grad=0.0512
+[sequence] epoch=2 step=4900 x=(16, 667, 480) positives=208 loss=0.04136 hierarchy=0.00003 grad=0.0697
+[sequence] epoch=2 step=5000 x=(16, 889, 480) positives=488 loss=0.05729 hierarchy=0.00003 grad=0.0770
+[sequence] epoch=2 step=5100 x=(16, 1174, 480) positives=593 loss=0.07083 hierarchy=0.00003 grad=0.0621
+[sequence] after {'epoch': 2, 'train_loss': 0.07054636789120078, 'data_loss': 0.07052515292341145, 'hierarchy_loss': 2.121493422308461e-05, 'validation_loss': 0.07124344558523071}
+[sequence] epoch=3 step=1 x=(16, 1305, 480) positives=293 loss=0.04130 hierarchy=0.00003 grad=0.0567
+[sequence] epoch=3 step=100 x=(16, 4555, 480) positives=430 loss=0.04127 hierarchy=0.00003 grad=0.0390
+[sequence] epoch=3 step=200 x=(16, 822, 480) positives=614 loss=0.06833 hierarchy=0.00003 grad=0.0919
+[sequence] epoch=3 step=300 x=(16, 1197, 480) positives=374 loss=0.04587 hierarchy=0.00002 grad=0.0560
+[sequence] epoch=3 step=400 x=(16, 2051, 480) positives=495 loss=0.06863 hierarchy=0.00002 grad=0.0993
+[sequence] epoch=3 step=500 x=(16, 521, 480) positives=428 loss=0.04953 hierarchy=0.00002 grad=0.0512
+[sequence] epoch=3 step=600 x=(16, 946, 480) positives=470 loss=0.05945 hierarchy=0.00002 grad=0.0714
+[sequence] epoch=3 step=700 x=(16, 1135, 480) positives=558 loss=0.05012 hierarchy=0.00002 grad=0.0460
+[sequence] epoch=3 step=800 x=(16, 1220, 480) positives=463 loss=0.05454 hierarchy=0.00002 grad=0.0556
+[sequence] epoch=3 step=900 x=(16, 617, 480) positives=633 loss=0.06475 hierarchy=0.00002 grad=0.0507
+[sequence] epoch=3 step=1000 x=(16, 3261, 480) positives=643 loss=0.06088 hierarchy=0.00002 grad=0.0478
+[sequence] epoch=3 step=1100 x=(16, 1426, 480) positives=945 loss=0.11128 hierarchy=0.00003 grad=0.2147
+[sequence] epoch=3 step=1200 x=(16, 2564, 480) positives=904 loss=0.09319 hierarchy=0.00003 grad=0.1203
+[sequence] epoch=3 step=1300 x=(16, 1100, 480) positives=805 loss=0.09154 hierarchy=0.00002 grad=0.1234
+[sequence] epoch=3 step=1400 x=(16, 1901, 480) positives=510 loss=0.07438 hierarchy=0.00002 grad=0.0916
+[sequence] epoch=3 step=1500 x=(16, 1157, 480) positives=424 loss=0.04941 hierarchy=0.00002 grad=0.0538
+[sequence] epoch=3 step=1600 x=(16, 1729, 480) positives=664 loss=0.07382 hierarchy=0.00003 grad=0.1065
+[sequence] epoch=3 step=1700 x=(16, 2193, 480) positives=298 loss=0.05259 hierarchy=0.00002 grad=0.0794
+[sequence] epoch=3 step=1800 x=(16, 1990, 480) positives=600 loss=0.08166 hierarchy=0.00003 grad=0.0904
+[sequence] epoch=3 step=1900 x=(16, 5085, 480) positives=773 loss=0.06585 hierarchy=0.00002 grad=0.0573
+[sequence] epoch=3 step=2000 x=(16, 1579, 480) positives=330 loss=0.04426 hierarchy=0.00003 grad=0.0546
+[sequence] epoch=3 step=2100 x=(16, 1292, 480) positives=549 loss=0.06971 hierarchy=0.00003 grad=0.0654
+[sequence] epoch=3 step=2200 x=(16, 2008, 480) positives=992 loss=0.07497 hierarchy=0.00003 grad=0.0756
+[sequence] epoch=3 step=2300 x=(16, 1757, 480) positives=448 loss=0.04246 hierarchy=0.00003 grad=0.0540
+[sequence] epoch=3 step=2400 x=(16, 4479, 480) positives=764 loss=0.07108 hierarchy=0.00002 grad=0.0480
+[sequence] epoch=3 step=2500 x=(16, 1858, 480) positives=520 loss=0.06029 hierarchy=0.00004 grad=0.0618
+[sequence] epoch=3 step=2600 x=(16, 1031, 480) positives=634 loss=0.05623 hierarchy=0.00003 grad=0.0705
+[sequence] epoch=3 step=2700 x=(16, 4563, 480) positives=440 loss=0.06286 hierarchy=0.00003 grad=0.0930
+[sequence] epoch=3 step=2800 x=(16, 994, 480) positives=677 loss=0.07542 hierarchy=0.00002 grad=0.1544
+[sequence] epoch=3 step=2900 x=(16, 1287, 480) positives=566 loss=0.06850 hierarchy=0.00003 grad=0.0938
+[sequence] epoch=3 step=3000 x=(16, 3056, 480) positives=702 loss=0.07105 hierarchy=0.00003 grad=0.1166
+[sequence] epoch=3 step=3100 x=(16, 1919, 480) positives=710 loss=0.07503 hierarchy=0.00002 grad=0.0806
+[sequence] epoch=3 step=3200 x=(16, 2152, 480) positives=509 loss=0.06186 hierarchy=0.00003 grad=0.0610
+[sequence] epoch=3 step=3300 x=(16, 890, 480) positives=488 loss=0.05739 hierarchy=0.00003 grad=0.0744
+[sequence] epoch=3 step=3400 x=(16, 3187, 480) positives=606 loss=0.07368 hierarchy=0.00002 grad=0.1017
+[sequence] epoch=3 step=3500 x=(16, 808, 480) positives=336 loss=0.04421 hierarchy=0.00002 grad=0.0630
+[sequence] epoch=3 step=3600 x=(16, 1993, 480) positives=612 loss=0.05972 hierarchy=0.00002 grad=0.0663
+[sequence] epoch=3 step=3700 x=(16, 1106, 480) positives=600 loss=0.08312 hierarchy=0.00003 grad=0.0869
+[sequence] epoch=3 step=3800 x=(16, 2479, 480) positives=557 loss=0.04910 hierarchy=0.00002 grad=0.0583
+[sequence] epoch=3 step=3900 x=(16, 1122, 480) positives=455 loss=0.05138 hierarchy=0.00003 grad=0.0760
+[sequence] epoch=3 step=4000 x=(16, 3924, 480) positives=698 loss=0.07800 hierarchy=0.00003 grad=0.0944
+[sequence] epoch=3 step=4100 x=(16, 551, 480) positives=479 loss=0.05758 hierarchy=0.00003 grad=0.0604
+[sequence] epoch=3 step=4200 x=(16, 863, 480) positives=726 loss=0.07856 hierarchy=0.00003 grad=0.1491
+[sequence] epoch=3 step=4300 x=(16, 2514, 480) positives=485 loss=0.04887 hierarchy=0.00003 grad=0.0496
+[sequence] epoch=3 step=4400 x=(16, 3843, 480) positives=376 loss=0.04453 hierarchy=0.00002 grad=0.0535
+[sequence] epoch=3 step=4500 x=(16, 2242, 480) positives=685 loss=0.05781 hierarchy=0.00002 grad=0.0572
+[sequence] epoch=3 step=4600 x=(16, 2255, 480) positives=688 loss=0.06876 hierarchy=0.00003 grad=0.0842
+[sequence] epoch=3 step=4700 x=(16, 2331, 480) positives=399 loss=0.05248 hierarchy=0.00003 grad=0.0623
+[sequence] epoch=3 step=4800 x=(16, 1608, 480) positives=317 loss=0.03246 hierarchy=0.00002 grad=0.0460
+[sequence] epoch=3 step=4900 x=(16, 1311, 480) positives=516 loss=0.05889 hierarchy=0.00003 grad=0.0563
+[sequence] epoch=3 step=5000 x=(16, 906, 480) positives=483 loss=0.08039 hierarchy=0.00003 grad=0.1354
+[sequence] epoch=3 step=5100 x=(16, 1262, 480) positives=861 loss=0.13384 hierarchy=0.00002 grad=0.2809
+[sequence] after {'epoch': 3, 'train_loss': 0.06494017760187763, 'data_loss': 0.0649139252664293, 'hierarchy_loss': 2.6252335251736547e-05, 'validation_loss': 0.06857959651777133}
+[sequence] epoch=4 step=1 x=(16, 803, 480) positives=478 loss=0.04791 hierarchy=0.00002 grad=0.0560
+[sequence] epoch=4 step=100 x=(16, 1675, 480) positives=454 loss=0.05402 hierarchy=0.00002 grad=0.0474
+[sequence] epoch=4 step=200 x=(16, 1463, 480) positives=459 loss=0.04705 hierarchy=0.00003 grad=0.0753
+[sequence] epoch=4 step=300 x=(16, 1893, 480) positives=584 loss=0.04761 hierarchy=0.00002 grad=0.0548
+[sequence] epoch=4 step=400 x=(16, 1189, 480) positives=670 loss=0.07615 hierarchy=0.00003 grad=0.1070
+[sequence] epoch=4 step=500 x=(16, 1199, 480) positives=349 loss=0.03951 hierarchy=0.00003 grad=0.0517
+[sequence] epoch=4 step=600 x=(16, 1142, 480) positives=450 loss=0.04536 hierarchy=0.00003 grad=0.0538
+[sequence] epoch=4 step=700 x=(16, 4246, 480) positives=784 loss=0.06426 hierarchy=0.00002 grad=0.0609
+[sequence] epoch=4 step=800 x=(16, 1718, 480) positives=690 loss=0.07647 hierarchy=0.00003 grad=0.0805
+[sequence] epoch=4 step=900 x=(16, 2896, 480) positives=499 loss=0.06118 hierarchy=0.00002 grad=0.0872
+[sequence] epoch=4 step=1000 x=(16, 1848, 480) positives=678 loss=0.06727 hierarchy=0.00003 grad=0.1086
+[sequence] epoch=4 step=1100 x=(16, 1210, 480) positives=765 loss=0.08513 hierarchy=0.00004 grad=0.0778
+[sequence] epoch=4 step=1200 x=(16, 1116, 480) positives=842 loss=0.07015 hierarchy=0.00003 grad=0.1077
+[sequence] epoch=4 step=1300 x=(16, 2102, 480) positives=605 loss=0.07255 hierarchy=0.00003 grad=0.1569
+[sequence] epoch=4 step=1400 x=(16, 933, 480) positives=550 loss=0.05088 hierarchy=0.00002 grad=0.0744
+[sequence] epoch=4 step=1500 x=(16, 1305, 480) positives=730 loss=0.06491 hierarchy=0.00003 grad=0.0606
+[sequence] epoch=4 step=1600 x=(16, 1478, 480) positives=744 loss=0.07277 hierarchy=0.00003 grad=0.0665
+[sequence] epoch=4 step=1700 x=(16, 688, 480) positives=665 loss=0.06036 hierarchy=0.00002 grad=0.0745
+[sequence] epoch=4 step=1800 x=(16, 2353, 480) positives=1013 loss=0.08390 hierarchy=0.00004 grad=0.1299
+[sequence] epoch=4 step=1900 x=(16, 1290, 480) positives=579 loss=0.05669 hierarchy=0.00004 grad=0.0944
+[sequence] epoch=4 step=2000 x=(16, 984, 480) positives=608 loss=0.06303 hierarchy=0.00003 grad=0.1024
+[sequence] epoch=4 step=2100 x=(16, 2731, 480) positives=704 loss=0.07841 hierarchy=0.00002 grad=0.0786
+[sequence] epoch=4 step=2200 x=(16, 1043, 480) positives=815 loss=0.08603 hierarchy=0.00003 grad=0.1723
+[sequence] epoch=4 step=2300 x=(16, 1409, 480) positives=683 loss=0.08684 hierarchy=0.00003 grad=0.1111
+[sequence] epoch=4 step=2400 x=(16, 6909, 480) positives=590 loss=0.06005 hierarchy=0.00004 grad=0.0585
+[sequence] epoch=4 step=2500 x=(16, 2335, 480) positives=533 loss=0.06445 hierarchy=0.00002 grad=0.1043
+[sequence] epoch=4 step=2600 x=(16, 1435, 480) positives=587 loss=0.07124 hierarchy=0.00003 grad=0.0750
+[sequence] epoch=4 step=2700 x=(16, 1473, 480) positives=664 loss=0.06114 hierarchy=0.00003 grad=0.0550
+[sequence] epoch=4 step=2800 x=(16, 1024, 480) positives=842 loss=0.08765 hierarchy=0.00003 grad=0.1009
+[sequence] epoch=4 step=2900 x=(16, 1016, 480) positives=629 loss=0.05624 hierarchy=0.00003 grad=0.0778
+[sequence] epoch=4 step=3000 x=(16, 3962, 480) positives=551 loss=0.06012 hierarchy=0.00003 grad=0.0591
+[sequence] epoch=4 step=3100 x=(16, 1615, 480) positives=523 loss=0.09180 hierarchy=0.00004 grad=0.2137
+[sequence] epoch=4 step=3200 x=(16, 2555, 480) positives=700 loss=0.06395 hierarchy=0.00005 grad=0.0728
+[sequence] epoch=4 step=3300 x=(16, 1201, 480) positives=776 loss=0.10495 hierarchy=0.00003 grad=0.2362
+[sequence] epoch=4 step=3400 x=(16, 894, 480) positives=414 loss=0.04330 hierarchy=0.00003 grad=0.0912
+[sequence] epoch=4 step=3500 x=(16, 2312, 480) positives=901 loss=0.10407 hierarchy=0.00003 grad=0.2090
+[sequence] epoch=4 step=3600 x=(16, 861, 480) positives=400 loss=0.04224 hierarchy=0.00004 grad=0.0723
+[sequence] epoch=4 step=3700 x=(16, 4351, 480) positives=408 loss=0.04739 hierarchy=0.00003 grad=0.0526
+[sequence] epoch=4 step=3800 x=(16, 1687, 480) positives=601 loss=0.05669 hierarchy=0.00002 grad=0.0820
+[sequence] epoch=4 step=3900 x=(16, 2245, 480) positives=548 loss=0.05944 hierarchy=0.00003 grad=0.0916
+[sequence] epoch=4 step=4000 x=(16, 3951, 480) positives=506 loss=0.05398 hierarchy=0.00003 grad=0.0613
+[sequence] epoch=4 step=4100 x=(16, 1039, 480) positives=437 loss=0.05226 hierarchy=0.00004 grad=0.0614
+[sequence] epoch=4 step=4200 x=(16, 1087, 480) positives=673 loss=0.06124 hierarchy=0.00004 grad=0.0972
+[sequence] epoch=4 step=4300 x=(16, 1404, 480) positives=532 loss=0.05151 hierarchy=0.00003 grad=0.0968
+[sequence] epoch=4 step=4400 x=(16, 1193, 480) positives=499 loss=0.04078 hierarchy=0.00005 grad=0.0671
+[sequence] epoch=4 step=4500 x=(16, 4488, 480) positives=478 loss=0.05463 hierarchy=0.00004 grad=0.1466
+[sequence] epoch=4 step=4600 x=(16, 1530, 480) positives=542 loss=0.05905 hierarchy=0.00002 grad=0.1297
+[sequence] epoch=4 step=4700 x=(16, 1007, 480) positives=515 loss=0.06028 hierarchy=0.00003 grad=0.0569
+[sequence] epoch=4 step=4800 x=(16, 1945, 480) positives=372 loss=0.04905 hierarchy=0.00004 grad=0.0819
+[sequence] epoch=4 step=4900 x=(16, 1691, 480) positives=502 loss=0.05936 hierarchy=0.00003 grad=0.0698
+[sequence] epoch=4 step=5000 x=(16, 938, 480) positives=657 loss=0.05904 hierarchy=0.00003 grad=0.0599
+[sequence] epoch=4 step=5100 x=(16, 918, 480) positives=495 loss=0.05150 hierarchy=0.00003 grad=0.0604
+[sequence] after {'epoch': 4, 'train_loss': 0.061255081412142455, 'data_loss': 0.06122383189661221, 'hierarchy_loss': 3.124955384450305e-05, 'validation_loss': 0.06765015667044216}
+[sequence] epoch=5 step=1 x=(16, 2025, 480) positives=518 loss=0.06149 hierarchy=0.00003 grad=0.0902
+[sequence] epoch=5 step=100 x=(16, 1462, 480) positives=619 loss=0.08641 hierarchy=0.00003 grad=0.1972
+[sequence] epoch=5 step=200 x=(16, 2073, 480) positives=374 loss=0.04321 hierarchy=0.00003 grad=0.0705
+[sequence] epoch=5 step=300 x=(16, 1289, 480) positives=484 loss=0.04720 hierarchy=0.00004 grad=0.0736
+[sequence] epoch=5 step=400 x=(16, 1399, 480) positives=530 loss=0.04176 hierarchy=0.00004 grad=0.0756
+[sequence] epoch=5 step=500 x=(16, 1398, 480) positives=691 loss=0.06366 hierarchy=0.00003 grad=0.0857
+[sequence] epoch=5 step=600 x=(16, 2231, 480) positives=498 loss=0.04586 hierarchy=0.00003 grad=0.0771
+[sequence] epoch=5 step=700 x=(16, 1453, 480) positives=487 loss=0.05701 hierarchy=0.00003 grad=0.1017
+[sequence] epoch=5 step=800 x=(16, 1584, 480) positives=777 loss=0.06739 hierarchy=0.00004 grad=0.1374
+[sequence] epoch=5 step=900 x=(16, 959, 480) positives=463 loss=0.04347 hierarchy=0.00004 grad=0.1051
+[sequence] epoch=5 step=1000 x=(16, 2019, 480) positives=510 loss=0.05376 hierarchy=0.00004 grad=0.0491
+[sequence] epoch=5 step=1100 x=(16, 1488, 480) positives=584 loss=0.06509 hierarchy=0.00003 grad=0.0690
+[sequence] epoch=5 step=1200 x=(16, 1451, 480) positives=773 loss=0.05250 hierarchy=0.00004 grad=0.0679
+[sequence] epoch=5 step=1300 x=(16, 3382, 480) positives=392 loss=0.05156 hierarchy=0.00003 grad=0.0605
+[sequence] epoch=5 step=1400 x=(16, 983, 480) positives=611 loss=0.04816 hierarchy=0.00003 grad=0.0718
+[sequence] epoch=5 step=1500 x=(16, 1062, 480) positives=533 loss=0.06102 hierarchy=0.00003 grad=0.0608
+[sequence] epoch=5 step=1600 x=(16, 3152, 480) positives=759 loss=0.05525 hierarchy=0.00003 grad=0.0693
+[sequence] epoch=5 step=1700 x=(16, 1327, 480) positives=716 loss=0.06127 hierarchy=0.00002 grad=0.0767
+[sequence] epoch=5 step=1800 x=(16, 1276, 480) positives=888 loss=0.08577 hierarchy=0.00005 grad=0.1378
+[sequence] epoch=5 step=1900 x=(16, 1385, 480) positives=693 loss=0.06747 hierarchy=0.00004 grad=0.1381
+[sequence] epoch=5 step=2000 x=(16, 643, 480) positives=700 loss=0.06419 hierarchy=0.00005 grad=0.1171
+[sequence] epoch=5 step=2100 x=(16, 6885, 480) positives=590 loss=0.05141 hierarchy=0.00005 grad=0.0859
+[sequence] epoch=5 step=2200 x=(16, 1706, 480) positives=596 loss=0.05516 hierarchy=0.00004 grad=0.0645
+[sequence] epoch=5 step=2300 x=(16, 986, 480) positives=407 loss=0.03411 hierarchy=0.00002 grad=0.0545
+[sequence] epoch=5 step=2400 x=(16, 3126, 480) positives=664 loss=0.04874 hierarchy=0.00005 grad=0.0663
+[sequence] epoch=5 step=2500 x=(16, 1079, 480) positives=538 loss=0.05610 hierarchy=0.00004 grad=0.0901
+[sequence] epoch=5 step=2600 x=(16, 2735, 480) positives=529 loss=0.04560 hierarchy=0.00003 grad=0.0478
+[sequence] epoch=5 step=2700 x=(16, 1282, 480) positives=804 loss=0.06184 hierarchy=0.00005 grad=0.1269
+[sequence] epoch=5 step=2800 x=(16, 2265, 480) positives=638 loss=0.05646 hierarchy=0.00003 grad=0.0891
+[sequence] epoch=5 step=2900 x=(16, 2154, 480) positives=396 loss=0.04808 hierarchy=0.00004 grad=0.0662
+[sequence] epoch=5 step=3000 x=(16, 1143, 480) positives=714 loss=0.07752 hierarchy=0.00004 grad=0.0940
+[sequence] epoch=5 step=3100 x=(16, 876, 480) positives=312 loss=0.05119 hierarchy=0.00004 grad=0.0717
+[sequence] epoch=5 step=3200 x=(16, 818, 480) positives=524 loss=0.05440 hierarchy=0.00003 grad=0.1046
+[sequence] epoch=5 step=3300 x=(16, 1886, 480) positives=524 loss=0.05490 hierarchy=0.00004 grad=0.0943
+[sequence] epoch=5 step=3400 x=(16, 1036, 480) positives=581 loss=0.06499 hierarchy=0.00004 grad=0.0798
+[sequence] epoch=5 step=3500 x=(16, 2248, 480) positives=677 loss=0.04954 hierarchy=0.00004 grad=0.0586
+[sequence] epoch=5 step=3600 x=(16, 3157, 480) positives=368 loss=0.05019 hierarchy=0.00004 grad=0.0835
+[sequence] epoch=5 step=3700 x=(16, 4007, 480) positives=518 loss=0.05680 hierarchy=0.00006 grad=0.0845
+[sequence] epoch=5 step=3800 x=(16, 1278, 480) positives=612 loss=0.05563 hierarchy=0.00004 grad=0.0923
+[sequence] epoch=5 step=3900 x=(16, 966, 480) positives=608 loss=0.05888 hierarchy=0.00012 grad=0.1064
+[sequence] epoch=5 step=4000 x=(16, 3131, 480) positives=952 loss=0.07541 hierarchy=0.00004 grad=0.0901
+[sequence] epoch=5 step=4100 x=(16, 883, 480) positives=572 loss=0.06515 hierarchy=0.00004 grad=0.0827
+[sequence] epoch=5 step=4200 x=(16, 1559, 480) positives=573 loss=0.06243 hierarchy=0.00004 grad=0.0940
+[sequence] epoch=5 step=4300 x=(16, 1850, 480) positives=524 loss=0.04550 hierarchy=0.00003 grad=0.0572
+[sequence] epoch=5 step=4400 x=(16, 1344, 480) positives=714 loss=0.07785 hierarchy=0.00005 grad=0.0981
+[sequence] epoch=5 step=4500 x=(16, 1762, 480) positives=789 loss=0.10008 hierarchy=0.00005 grad=0.1826
+[sequence] epoch=5 step=4600 x=(16, 1085, 480) positives=332 loss=0.03716 hierarchy=0.00004 grad=0.0900
+[sequence] epoch=5 step=4700 x=(16, 1246, 480) positives=869 loss=0.08547 hierarchy=0.00004 grad=0.1505
+[sequence] epoch=5 step=4800 x=(16, 1216, 480) positives=398 loss=0.03544 hierarchy=0.00003 grad=0.0778
+[sequence] epoch=5 step=4900 x=(16, 4876, 480) positives=570 loss=0.05960 hierarchy=0.00003 grad=0.0966
+[sequence] epoch=5 step=5000 x=(16, 1312, 480) positives=762 loss=0.06768 hierarchy=0.00004 grad=0.0698
+[sequence] epoch=5 step=5100 x=(16, 1383, 480) positives=549 loss=0.04354 hierarchy=0.00004 grad=0.0636
+[sequence] after {'epoch': 5, 'train_loss': 0.05853409822401916, 'data_loss': 0.05849765205307184, 'hierarchy_loss': 3.644616718204318e-05, 'validation_loss': 0.06706333997117066}
+[sequence] epoch=6 step=1 x=(16, 2445, 480) positives=416 loss=0.04672 hierarchy=0.00003 grad=0.0665
+[sequence] epoch=6 step=100 x=(16, 2482, 480) positives=571 loss=0.06179 hierarchy=0.00004 grad=0.1888
+[sequence] epoch=6 step=200 x=(16, 4061, 480) positives=653 loss=0.05361 hierarchy=0.00003 grad=0.0886
+[sequence] epoch=6 step=300 x=(16, 689, 480) positives=377 loss=0.03653 hierarchy=0.00004 grad=0.0464
+[sequence] epoch=6 step=400 x=(16, 1487, 480) positives=518 loss=0.05028 hierarchy=0.00004 grad=0.1068
+[sequence] epoch=6 step=500 x=(16, 2793, 480) positives=536 loss=0.05330 hierarchy=0.00005 grad=0.0984
+[sequence] epoch=6 step=600 x=(16, 910, 480) positives=480 loss=0.05569 hierarchy=0.00004 grad=0.1484
+[sequence] epoch=6 step=700 x=(16, 1875, 480) positives=894 loss=0.06640 hierarchy=0.00004 grad=0.1217
+[sequence] epoch=6 step=800 x=(16, 4022, 480) positives=837 loss=0.07707 hierarchy=0.00004 grad=0.1633
+[sequence] epoch=6 step=900 x=(16, 2815, 480) positives=703 loss=0.05941 hierarchy=0.00004 grad=0.1204
+[sequence] epoch=6 step=1000 x=(16, 3893, 480) positives=577 loss=0.04703 hierarchy=0.00004 grad=0.0817
+[sequence] epoch=6 step=1100 x=(16, 1199, 480) positives=533 loss=0.05411 hierarchy=0.00003 grad=0.1540
+[sequence] epoch=6 step=1200 x=(16, 1090, 480) positives=575 loss=0.05284 hierarchy=0.00006 grad=0.0798
+[sequence] epoch=6 step=1300 x=(16, 5142, 480) positives=619 loss=0.05939 hierarchy=0.00004 grad=0.0854
+[sequence] epoch=6 step=1400 x=(16, 1070, 480) positives=504 loss=0.04863 hierarchy=0.00004 grad=0.0784
+[sequence] epoch=6 step=1500 x=(16, 2672, 480) positives=717 loss=0.07737 hierarchy=0.00004 grad=0.1494
+[sequence] epoch=6 step=1600 x=(16, 1109, 480) positives=422 loss=0.04950 hierarchy=0.00004 grad=0.0668
+[sequence] epoch=6 step=1700 x=(16, 1382, 480) positives=368 loss=0.03985 hierarchy=0.00003 grad=0.0955
+[sequence] epoch=6 step=1800 x=(16, 1854, 480) positives=599 loss=0.04555 hierarchy=0.00004 grad=0.0560
+[sequence] epoch=6 step=1900 x=(16, 1641, 480) positives=849 loss=0.05603 hierarchy=0.00004 grad=0.1039
+[sequence] epoch=6 step=2000 x=(16, 1669, 480) positives=685 loss=0.04879 hierarchy=0.00003 grad=0.0872
+[sequence] epoch=6 step=2100 x=(16, 1539, 480) positives=547 loss=0.04128 hierarchy=0.00005 grad=0.0527
+[sequence] epoch=6 step=2200 x=(16, 1865, 480) positives=768 loss=0.09083 hierarchy=0.00005 grad=0.2533
+[sequence] epoch=6 step=2300 x=(16, 899, 480) positives=449 loss=0.05387 hierarchy=0.00006 grad=0.0806
+[sequence] epoch=6 step=2400 x=(16, 1537, 480) positives=602 loss=0.05598 hierarchy=0.00003 grad=0.0969
+[sequence] epoch=6 step=2500 x=(16, 759, 480) positives=659 loss=0.06525 hierarchy=0.00004 grad=0.1330
+[sequence] epoch=6 step=2600 x=(16, 1764, 480) positives=453 loss=0.04655 hierarchy=0.00003 grad=0.0760
+[sequence] epoch=6 step=2700 x=(16, 1079, 480) positives=322 loss=0.05338 hierarchy=0.00005 grad=0.1058
+[sequence] epoch=6 step=2800 x=(16, 1037, 480) positives=543 loss=0.04427 hierarchy=0.00004 grad=0.0554
+[sequence] epoch=6 step=2900 x=(16, 3754, 480) positives=499 loss=0.04916 hierarchy=0.00003 grad=0.0663
+[sequence] epoch=6 step=3000 x=(16, 1002, 480) positives=530 loss=0.06556 hierarchy=0.00005 grad=0.0996
+[sequence] epoch=6 step=3100 x=(16, 2583, 480) positives=697 loss=0.05355 hierarchy=0.00005 grad=0.0934
+[sequence] epoch=6 step=3200 x=(16, 1143, 480) positives=548 loss=0.05823 hierarchy=0.00004 grad=0.0908
+[sequence] epoch=6 step=3300 x=(16, 1513, 480) positives=447 loss=0.04772 hierarchy=0.00003 grad=0.0828
+[sequence] epoch=6 step=3400 x=(16, 1028, 480) positives=528 loss=0.04607 hierarchy=0.00003 grad=0.0534
+[sequence] epoch=6 step=3500 x=(16, 1461, 480) positives=414 loss=0.04397 hierarchy=0.00004 grad=0.0642
+[sequence] epoch=6 step=3600 x=(16, 950, 480) positives=554 loss=0.05047 hierarchy=0.00006 grad=0.0804
+[sequence] epoch=6 step=3700 x=(16, 1735, 480) positives=499 loss=0.04911 hierarchy=0.00006 grad=0.0572
+[sequence] epoch=6 step=3800 x=(16, 903, 480) positives=492 loss=0.05479 hierarchy=0.00005 grad=0.0839
+[sequence] epoch=6 step=3900 x=(16, 2997, 480) positives=517 loss=0.04529 hierarchy=0.00004 grad=0.0992
+[sequence] epoch=6 step=4000 x=(16, 1890, 480) positives=371 loss=0.04052 hierarchy=0.00005 grad=0.0664
+[sequence] epoch=6 step=4100 x=(16, 2146, 480) positives=531 loss=0.05020 hierarchy=0.00005 grad=0.0819
+[sequence] epoch=6 step=4200 x=(16, 2059, 480) positives=477 loss=0.04136 hierarchy=0.00003 grad=0.0618
+[sequence] epoch=6 step=4300 x=(16, 670, 480) positives=643 loss=0.05172 hierarchy=0.00005 grad=0.0615
+[sequence] epoch=6 step=4400 x=(16, 1173, 480) positives=470 loss=0.04822 hierarchy=0.00005 grad=0.0832
+[sequence] epoch=6 step=4500 x=(16, 1498, 480) positives=866 loss=0.08071 hierarchy=0.00004 grad=0.1296
+[sequence] epoch=6 step=4600 x=(16, 1344, 480) positives=608 loss=0.05668 hierarchy=0.00004 grad=0.0777
+[sequence] epoch=6 step=4700 x=(16, 1388, 480) positives=312 loss=0.05580 hierarchy=0.00004 grad=0.0998
+[sequence] epoch=6 step=4800 x=(16, 1795, 480) positives=439 loss=0.05687 hierarchy=0.00003 grad=0.0810
+[sequence] epoch=6 step=4900 x=(16, 1739, 480) positives=750 loss=0.05448 hierarchy=0.00005 grad=0.0937
+[sequence] epoch=6 step=5000 x=(16, 2419, 480) positives=638 loss=0.05135 hierarchy=0.00003 grad=0.0789
+[sequence] epoch=6 step=5100 x=(16, 5538, 480) positives=526 loss=0.05629 hierarchy=0.00004 grad=0.1144
+[sequence] after {'epoch': 6, 'train_loss': 0.05615799336188127, 'data_loss': 0.056117001219805826, 'hierarchy_loss': 4.099215391162989e-05, 'validation_loss': 0.06654217614700843}
+[sequence] epoch=7 step=1 x=(16, 1036, 480) positives=726 loss=0.05297 hierarchy=0.00005 grad=0.0854
+[sequence] epoch=7 step=100 x=(16, 1150, 480) positives=354 loss=0.04418 hierarchy=0.00003 grad=0.0771
+[sequence] epoch=7 step=200 x=(16, 1108, 480) positives=893 loss=0.07082 hierarchy=0.00004 grad=0.1639
+[sequence] epoch=7 step=300 x=(16, 3646, 480) positives=675 loss=0.05655 hierarchy=0.00003 grad=0.1119
+[sequence] epoch=7 step=400 x=(16, 923, 480) positives=731 loss=0.06467 hierarchy=0.00007 grad=0.1022
+[sequence] epoch=7 step=500 x=(16, 1680, 480) positives=534 loss=0.04641 hierarchy=0.00004 grad=0.0609
+[sequence] epoch=7 step=600 x=(16, 1509, 480) positives=595 loss=0.04298 hierarchy=0.00004 grad=0.0710
+[sequence] epoch=7 step=700 x=(16, 3707, 480) positives=609 loss=0.07534 hierarchy=0.00005 grad=0.1354
+[sequence] epoch=7 step=800 x=(16, 1553, 480) positives=696 loss=0.05048 hierarchy=0.00004 grad=0.0771
+[sequence] epoch=7 step=900 x=(16, 1082, 480) positives=661 loss=0.07230 hierarchy=0.00004 grad=0.1836
+[sequence] epoch=7 step=1000 x=(16, 1217, 480) positives=631 loss=0.04255 hierarchy=0.00004 grad=0.0521
+[sequence] epoch=7 step=1100 x=(16, 846, 480) positives=707 loss=0.05709 hierarchy=0.00003 grad=0.1074
+[sequence] epoch=7 step=1200 x=(16, 1876, 480) positives=698 loss=0.05248 hierarchy=0.00004 grad=0.0626
+[sequence] epoch=7 step=1300 x=(16, 6062, 480) positives=420 loss=0.05494 hierarchy=0.00003 grad=0.1061
+[sequence] epoch=7 step=1400 x=(16, 4277, 480) positives=242 loss=0.03658 hierarchy=0.00004 grad=0.0980
+[sequence] epoch=7 step=1500 x=(16, 1427, 480) positives=493 loss=0.04037 hierarchy=0.00004 grad=0.0748
+[sequence] epoch=7 step=1600 x=(16, 1319, 480) positives=593 loss=0.05260 hierarchy=0.00005 grad=0.1090
+[sequence] epoch=7 step=1700 x=(16, 3313, 480) positives=599 loss=0.05612 hierarchy=0.00005 grad=0.0786
+[sequence] epoch=7 step=1800 x=(16, 1094, 480) positives=455 loss=0.04743 hierarchy=0.00004 grad=0.1029
+[sequence] epoch=7 step=1900 x=(16, 1089, 480) positives=537 loss=0.05532 hierarchy=0.00005 grad=0.1098
+[sequence] epoch=7 step=2000 x=(16, 1518, 480) positives=428 loss=0.04511 hierarchy=0.00005 grad=0.1125
+[sequence] epoch=7 step=2100 x=(16, 1430, 480) positives=659 loss=0.04801 hierarchy=0.00004 grad=0.0956
+[sequence] epoch=7 step=2200 x=(16, 3586, 480) positives=765 loss=0.06503 hierarchy=0.00005 grad=0.1337
+[sequence] epoch=7 step=2300 x=(16, 1273, 480) positives=724 loss=0.05075 hierarchy=0.00003 grad=0.0728
+[sequence] epoch=7 step=2400 x=(16, 1245, 480) positives=404 loss=0.04856 hierarchy=0.00005 grad=0.0672
+[sequence] epoch=7 step=2500 x=(16, 1631, 480) positives=343 loss=0.03315 hierarchy=0.00005 grad=0.0578
+[sequence] epoch=7 step=2600 x=(16, 3183, 480) positives=487 loss=0.04103 hierarchy=0.00004 grad=0.0686
+[sequence] epoch=7 step=2700 x=(16, 1738, 480) positives=619 loss=0.04365 hierarchy=0.00004 grad=0.0911
+[sequence] epoch=7 step=2800 x=(16, 2011, 480) positives=397 loss=0.04221 hierarchy=0.00004 grad=0.0722
+[sequence] epoch=7 step=2900 x=(16, 1984, 480) positives=596 loss=0.04525 hierarchy=0.00003 grad=0.0921
+[sequence] epoch=7 step=3000 x=(16, 1505, 480) positives=346 loss=0.04411 hierarchy=0.00005 grad=0.0792
+[sequence] epoch=7 step=3100 x=(16, 1850, 480) positives=515 loss=0.05901 hierarchy=0.00004 grad=0.1423
+[sequence] epoch=7 step=3200 x=(16, 1503, 480) positives=319 loss=0.04211 hierarchy=0.00004 grad=0.0602
+[sequence] epoch=7 step=3300 x=(16, 2424, 480) positives=763 loss=0.05473 hierarchy=0.00004 grad=0.1059
+[sequence] epoch=7 step=3400 x=(16, 1657, 480) positives=707 loss=0.05927 hierarchy=0.00004 grad=0.1029
+[sequence] epoch=7 step=3500 x=(16, 1489, 480) positives=693 loss=0.05705 hierarchy=0.00005 grad=0.0911
+[sequence] epoch=7 step=3600 x=(16, 1302, 480) positives=554 loss=0.04826 hierarchy=0.00005 grad=0.0753
+[sequence] epoch=7 step=3700 x=(16, 922, 480) positives=394 loss=0.06698 hierarchy=0.00004 grad=0.1415
+[sequence] epoch=7 step=3800 x=(16, 1505, 480) positives=335 loss=0.05079 hierarchy=0.00004 grad=0.1181
+[sequence] epoch=7 step=3900 x=(16, 2008, 480) positives=935 loss=0.07138 hierarchy=0.00006 grad=0.1653
+[sequence] epoch=7 step=4000 x=(16, 2605, 480) positives=459 loss=0.03833 hierarchy=0.00004 grad=0.0663
+[sequence] epoch=7 step=4100 x=(16, 1498, 480) positives=676 loss=0.04626 hierarchy=0.00004 grad=0.0806
+[sequence] epoch=7 step=4200 x=(16, 1335, 480) positives=706 loss=0.05840 hierarchy=0.00005 grad=0.0985
+[sequence] epoch=7 step=4300 x=(16, 1436, 480) positives=726 loss=0.07043 hierarchy=0.00005 grad=0.1115
+[sequence] epoch=7 step=4400 x=(16, 1886, 480) positives=1186 loss=0.11131 hierarchy=0.00013 grad=0.3279
+[sequence] epoch=7 step=4500 x=(16, 1169, 480) positives=523 loss=0.06042 hierarchy=0.00006 grad=0.1107
+[sequence] epoch=7 step=4600 x=(16, 1912, 480) positives=728 loss=0.05727 hierarchy=0.00004 grad=0.0773
+[sequence] epoch=7 step=4700 x=(16, 1101, 480) positives=797 loss=0.06002 hierarchy=0.00004 grad=0.0846
+[sequence] epoch=7 step=4800 x=(16, 2614, 480) positives=609 loss=0.04812 hierarchy=0.00004 grad=0.0741
+[sequence] epoch=7 step=4900 x=(16, 1607, 480) positives=330 loss=0.04593 hierarchy=0.00003 grad=0.0622
+[sequence] epoch=7 step=5000 x=(16, 4488, 480) positives=679 loss=0.06062 hierarchy=0.00003 grad=0.0995
+[sequence] epoch=7 step=5100 x=(16, 1368, 480) positives=396 loss=0.05172 hierarchy=0.00004 grad=0.1042
+[sequence] after {'epoch': 7, 'train_loss': 0.054255914173230835, 'data_loss': 0.0542099923148305, 'hierarchy_loss': 4.592184601488786e-05, 'validation_loss': 0.06662279071781503}
+[sequence] epoch=8 step=1 x=(16, 991, 480) positives=370 loss=0.03998 hierarchy=0.00005 grad=0.0661
+[sequence] epoch=8 step=100 x=(16, 5475, 480) positives=633 loss=0.06102 hierarchy=0.00003 grad=0.0828
+[sequence] epoch=8 step=200 x=(16, 3122, 480) positives=368 loss=0.03320 hierarchy=0.00005 grad=0.0609
+[sequence] epoch=8 step=300 x=(16, 1538, 480) positives=687 loss=0.06066 hierarchy=0.00003 grad=0.1163
+[sequence] epoch=8 step=400 x=(16, 843, 480) positives=599 loss=0.05536 hierarchy=0.00007 grad=0.0959
+[sequence] epoch=8 step=500 x=(16, 2304, 480) positives=818 loss=0.05961 hierarchy=0.00004 grad=0.0918
+[sequence] epoch=8 step=600 x=(16, 1743, 480) positives=547 loss=0.04527 hierarchy=0.00006 grad=0.0814
+[sequence] epoch=8 step=700 x=(16, 1815, 480) positives=474 loss=0.05829 hierarchy=0.00007 grad=0.1192
+[sequence] epoch=8 step=800 x=(16, 1462, 480) positives=630 loss=0.04772 hierarchy=0.00004 grad=0.1217
+[sequence] epoch=8 step=900 x=(16, 3084, 480) positives=347 loss=0.03738 hierarchy=0.00007 grad=0.0703
+[sequence] epoch=8 step=1000 x=(16, 1478, 480) positives=598 loss=0.05368 hierarchy=0.00005 grad=0.0914
+[sequence] epoch=8 step=1100 x=(16, 2223, 480) positives=599 loss=0.05176 hierarchy=0.00004 grad=0.0821
+[sequence] epoch=8 step=1200 x=(16, 941, 480) positives=559 loss=0.03846 hierarchy=0.00005 grad=0.0538
+[sequence] epoch=8 step=1300 x=(16, 4059, 480) positives=520 loss=0.04469 hierarchy=0.00006 grad=0.0861
+[sequence] epoch=8 step=1400 x=(16, 4723, 480) positives=743 loss=0.06576 hierarchy=0.00004 grad=0.1228
+[sequence] epoch=8 step=1500 x=(16, 1189, 480) positives=815 loss=0.05632 hierarchy=0.00005 grad=0.0857
+[sequence] epoch=8 step=1600 x=(16, 1931, 480) positives=671 loss=0.05577 hierarchy=0.00006 grad=0.1072
+[sequence] epoch=8 step=1700 x=(16, 1287, 480) positives=524 loss=0.04856 hierarchy=0.00004 grad=0.0801
+[sequence] epoch=8 step=1800 x=(16, 1941, 480) positives=462 loss=0.06854 hierarchy=0.00003 grad=0.1675
+[sequence] epoch=8 step=1900 x=(16, 1253, 480) positives=360 loss=0.04203 hierarchy=0.00004 grad=0.0822
+[sequence] epoch=8 step=2000 x=(16, 3064, 480) positives=668 loss=0.05979 hierarchy=0.00005 grad=0.1098
+[sequence] epoch=8 step=2100 x=(16, 1787, 480) positives=331 loss=0.03953 hierarchy=0.00005 grad=0.0655
+[sequence] epoch=8 step=2200 x=(16, 1522, 480) positives=486 loss=0.04866 hierarchy=0.00008 grad=0.1056
+[sequence] epoch=8 step=2300 x=(16, 1011, 480) positives=600 loss=0.06604 hierarchy=0.00005 grad=0.1633
+[sequence] epoch=8 step=2400 x=(16, 1068, 480) positives=493 loss=0.05112 hierarchy=0.00005 grad=0.0924
+[sequence] epoch=8 step=2500 x=(16, 1167, 480) positives=867 loss=0.06085 hierarchy=0.00006 grad=0.1320
+[sequence] epoch=8 step=2600 x=(16, 1035, 480) positives=625 loss=0.05035 hierarchy=0.00005 grad=0.0940
+[sequence] epoch=8 step=2700 x=(16, 1204, 480) positives=424 loss=0.03855 hierarchy=0.00006 grad=0.0693
+[sequence] epoch=8 step=2800 x=(16, 1125, 480) positives=506 loss=0.03946 hierarchy=0.00005 grad=0.0683
+[sequence] epoch=8 step=2900 x=(16, 1123, 480) positives=615 loss=0.05587 hierarchy=0.00005 grad=0.1426
+[sequence] epoch=8 step=3000 x=(16, 1600, 480) positives=625 loss=0.05566 hierarchy=0.00004 grad=0.0833
+[sequence] epoch=8 step=3100 x=(16, 2892, 480) positives=651 loss=0.07134 hierarchy=0.00006 grad=0.1642
+[sequence] epoch=8 step=3200 x=(16, 2352, 480) positives=589 loss=0.06613 hierarchy=0.00004 grad=0.1274
+[sequence] epoch=8 step=3300 x=(16, 2167, 480) positives=460 loss=0.05112 hierarchy=0.00004 grad=0.1024
+[sequence] epoch=8 step=3400 x=(16, 1461, 480) positives=363 loss=0.03476 hierarchy=0.00005 grad=0.0613
+[sequence] epoch=8 step=3500 x=(16, 2444, 480) positives=588 loss=0.04402 hierarchy=0.00005 grad=0.0905
+[sequence] epoch=8 step=3600 x=(16, 5795, 480) positives=387 loss=0.04182 hierarchy=0.00005 grad=0.1164
+[sequence] epoch=8 step=3700 x=(16, 2248, 480) positives=675 loss=0.08021 hierarchy=0.00004 grad=0.1816
+[sequence] epoch=8 step=3800 x=(16, 2019, 480) positives=446 loss=0.03258 hierarchy=0.00003 grad=0.0969
+[sequence] epoch=8 step=3900 x=(16, 2090, 480) positives=597 loss=0.03980 hierarchy=0.00004 grad=0.0768
+[sequence] epoch=8 step=4000 x=(16, 2672, 480) positives=594 loss=0.08311 hierarchy=0.00006 grad=0.1653
+[sequence] epoch=8 step=4100 x=(16, 2477, 480) positives=428 loss=0.04531 hierarchy=0.00005 grad=0.1011
+[sequence] epoch=8 step=4200 x=(16, 1021, 480) positives=355 loss=0.04322 hierarchy=0.00007 grad=0.0776
+[sequence] epoch=8 step=4300 x=(16, 3754, 480) positives=429 loss=0.03947 hierarchy=0.00003 grad=0.0532
+[sequence] epoch=8 step=4400 x=(16, 1155, 480) positives=426 loss=0.03708 hierarchy=0.00008 grad=0.0851
+[sequence] epoch=8 step=4500 x=(16, 1435, 480) positives=679 loss=0.06752 hierarchy=0.00010 grad=0.1069
+[sequence] epoch=8 step=4600 x=(16, 1177, 480) positives=1074 loss=0.09560 hierarchy=0.00006 grad=0.3158
+[sequence] epoch=8 step=4700 x=(16, 1202, 480) positives=1220 loss=0.13111 hierarchy=0.00004 grad=0.3001
+[sequence] epoch=8 step=4800 x=(16, 1237, 480) positives=489 loss=0.04392 hierarchy=0.00005 grad=0.1381
+[sequence] epoch=8 step=4900 x=(16, 2073, 480) positives=603 loss=0.05091 hierarchy=0.00004 grad=0.1314
+[sequence] epoch=8 step=5000 x=(16, 1622, 480) positives=720 loss=0.05698 hierarchy=0.00004 grad=0.0942
+[sequence] epoch=8 step=5100 x=(16, 1825, 480) positives=437 loss=0.07331 hierarchy=0.00004 grad=0.2289
+[sequence] after {'epoch': 8, 'train_loss': 0.05259599305398621, 'data_loss': 0.05254573612262476, 'hierarchy_loss': 5.025691454722124e-05, 'validation_loss': 0.0664085707508467}
+[sequence] epoch=9 step=1 x=(16, 2549, 480) positives=1285 loss=0.09365 hierarchy=0.00006 grad=0.2741
+[sequence] epoch=9 step=100 x=(16, 861, 480) positives=365 loss=0.04395 hierarchy=0.00004 grad=0.0828
+[sequence] epoch=9 step=200 x=(16, 4377, 480) positives=565 loss=0.04442 hierarchy=0.00003 grad=0.1156
+[sequence] epoch=9 step=300 x=(16, 1246, 480) positives=522 loss=0.05121 hierarchy=0.00004 grad=0.1188
+[sequence] epoch=9 step=400 x=(16, 1344, 480) positives=391 loss=0.04948 hierarchy=0.00003 grad=0.0826
+[sequence] epoch=9 step=500 x=(16, 2130, 480) positives=569 loss=0.04266 hierarchy=0.00004 grad=0.0888
+[sequence] epoch=9 step=600 x=(16, 920, 480) positives=315 loss=0.04457 hierarchy=0.00004 grad=0.1844
+[sequence] epoch=9 step=700 x=(16, 2020, 480) positives=434 loss=0.02951 hierarchy=0.00003 grad=0.0520
+[sequence] epoch=9 step=800 x=(16, 877, 480) positives=547 loss=0.04358 hierarchy=0.00005 grad=0.0657
+[sequence] epoch=9 step=900 x=(16, 1165, 480) positives=882 loss=0.06752 hierarchy=0.00008 grad=0.1584
+[sequence] epoch=9 step=1000 x=(16, 1166, 480) positives=777 loss=0.07356 hierarchy=0.00006 grad=0.1178
+[sequence] epoch=9 step=1100 x=(16, 973, 480) positives=734 loss=0.05083 hierarchy=0.00005 grad=0.0746
+[sequence] epoch=9 step=1200 x=(16, 5370, 480) positives=673 loss=0.05525 hierarchy=0.00007 grad=0.1217
+[sequence] epoch=9 step=1300 x=(16, 2527, 480) positives=379 loss=0.03938 hierarchy=0.00004 grad=0.0811
+[sequence] epoch=9 step=1400 x=(16, 1454, 480) positives=604 loss=0.04951 hierarchy=0.00004 grad=0.1137
+[sequence] epoch=9 step=1500 x=(16, 3661, 480) positives=583 loss=0.05288 hierarchy=0.00006 grad=0.1478
+[sequence] epoch=9 step=1600 x=(16, 1070, 480) positives=447 loss=0.03449 hierarchy=0.00006 grad=0.0771
+[sequence] epoch=9 step=1700 x=(16, 1819, 480) positives=609 loss=0.04068 hierarchy=0.00004 grad=0.0802
+[sequence] epoch=9 step=1800 x=(16, 972, 480) positives=449 loss=0.03726 hierarchy=0.00005 grad=0.0650
+[sequence] epoch=9 step=1900 x=(16, 1694, 480) positives=736 loss=0.05449 hierarchy=0.00004 grad=0.1196
+[sequence] epoch=9 step=2000 x=(16, 2563, 480) positives=437 loss=0.05039 hierarchy=0.00007 grad=0.0749
+[sequence] epoch=9 step=2100 x=(16, 849, 480) positives=833 loss=0.07514 hierarchy=0.00006 grad=0.1644
+[sequence] epoch=9 step=2200 x=(16, 4910, 480) positives=565 loss=0.04966 hierarchy=0.00004 grad=0.2160
+[sequence] epoch=9 step=2300 x=(16, 3526, 480) positives=613 loss=0.05646 hierarchy=0.00003 grad=0.0814
+[sequence] epoch=9 step=2400 x=(16, 2512, 480) positives=651 loss=0.04243 hierarchy=0.00006 grad=0.0542
+[sequence] epoch=9 step=2500 x=(16, 970, 480) positives=603 loss=0.04439 hierarchy=0.00005 grad=0.0730
+[sequence] epoch=9 step=2600 x=(16, 1905, 480) positives=579 loss=0.04846 hierarchy=0.00005 grad=0.1484
+[sequence] epoch=9 step=2700 x=(16, 2488, 480) positives=512 loss=0.06147 hierarchy=0.00007 grad=0.1787
+[sequence] epoch=9 step=2800 x=(16, 948, 480) positives=516 loss=0.05689 hierarchy=0.00005 grad=0.1653
+[sequence] epoch=9 step=2900 x=(16, 1089, 480) positives=483 loss=0.03942 hierarchy=0.00004 grad=0.0741
+[sequence] epoch=9 step=3000 x=(16, 35213, 480) positives=908 loss=0.06771 hierarchy=0.00006 grad=0.1302
+[sequence] epoch=9 step=3100 x=(16, 2031, 480) positives=605 loss=0.03763 hierarchy=0.00005 grad=0.0691
+[sequence] epoch=9 step=3200 x=(16, 1534, 480) positives=336 loss=0.03546 hierarchy=0.00005 grad=0.0656
+[sequence] epoch=9 step=3300 x=(16, 1210, 480) positives=603 loss=0.04703 hierarchy=0.00005 grad=0.0718
+[sequence] epoch=9 step=3400 x=(16, 1540, 480) positives=414 loss=0.03243 hierarchy=0.00004 grad=0.0608
+[sequence] epoch=9 step=3500 x=(16, 1491, 480) positives=562 loss=0.04991 hierarchy=0.00005 grad=0.1710
+[sequence] epoch=9 step=3600 x=(16, 2098, 480) positives=663 loss=0.05516 hierarchy=0.00006 grad=0.1550
+[sequence] epoch=9 step=3700 x=(16, 1815, 480) positives=554 loss=0.04804 hierarchy=0.00008 grad=0.0873
+[sequence] epoch=9 step=3800 x=(16, 1165, 480) positives=577 loss=0.04315 hierarchy=0.00005 grad=0.1079
+[sequence] epoch=9 step=3900 x=(16, 1440, 480) positives=568 loss=0.05540 hierarchy=0.00007 grad=0.1596
+[sequence] epoch=9 step=4000 x=(16, 915, 480) positives=530 loss=0.03575 hierarchy=0.00008 grad=0.0941
+[sequence] epoch=9 step=4100 x=(16, 951, 480) positives=630 loss=0.04797 hierarchy=0.00005 grad=0.0733
+[sequence] epoch=9 step=4200 x=(16, 3010, 480) positives=378 loss=0.04378 hierarchy=0.00006 grad=0.1002
+[sequence] epoch=9 step=4300 x=(16, 1651, 480) positives=656 loss=0.04480 hierarchy=0.00005 grad=0.1065
+[sequence] epoch=9 step=4400 x=(16, 1607, 480) positives=761 loss=0.05049 hierarchy=0.00006 grad=0.1154
+[sequence] epoch=9 step=4500 x=(16, 1333, 480) positives=467 loss=0.04327 hierarchy=0.00005 grad=0.0943
+[sequence] epoch=9 step=4600 x=(16, 2602, 480) positives=554 loss=0.05327 hierarchy=0.00004 grad=0.0931
+[sequence] epoch=9 step=4700 x=(16, 1089, 480) positives=593 loss=0.05933 hierarchy=0.00008 grad=0.1751
+[sequence] epoch=9 step=4800 x=(16, 1170, 480) positives=209 loss=0.03404 hierarchy=0.00007 grad=0.0803
+[sequence] epoch=9 step=4900 x=(16, 2944, 480) positives=634 loss=0.06749 hierarchy=0.00006 grad=0.1746
+[sequence] epoch=9 step=5000 x=(16, 1773, 480) positives=908 loss=0.08302 hierarchy=0.00005 grad=0.1965
+[sequence] epoch=9 step=5100 x=(16, 980, 480) positives=452 loss=0.03820 hierarchy=0.00009 grad=0.1035
+[sequence] after {'epoch': 9, 'train_loss': 0.05121054186969317, 'data_loss': 0.05115595053994245, 'hierarchy_loss': 5.45913222509797e-05, 'validation_loss': 0.0666086096654245}
+[sequence] epoch=10 step=1 x=(16, 1880, 480) positives=374 loss=0.03766 hierarchy=0.00005 grad=0.0864
+[sequence] epoch=10 step=100 x=(16, 2214, 480) positives=466 loss=0.03431 hierarchy=0.00005 grad=0.0604
+[sequence] epoch=10 step=200 x=(16, 1706, 480) positives=651 loss=0.05904 hierarchy=0.00006 grad=0.2046
+[sequence] epoch=10 step=300 x=(16, 775, 480) positives=426 loss=0.03351 hierarchy=0.00007 grad=0.0606
+[sequence] epoch=10 step=400 x=(16, 1848, 480) positives=748 loss=0.07429 hierarchy=0.00006 grad=0.2947
+[sequence] epoch=10 step=500 x=(16, 1009, 480) positives=913 loss=0.06846 hierarchy=0.00007 grad=0.1267
+[sequence] epoch=10 step=600 x=(16, 1116, 480) positives=484 loss=0.03573 hierarchy=0.00004 grad=0.0610
+[sequence] epoch=10 step=700 x=(16, 1136, 480) positives=590 loss=0.04068 hierarchy=0.00005 grad=0.1085
+[sequence] epoch=10 step=800 x=(16, 1496, 480) positives=300 loss=0.02916 hierarchy=0.00005 grad=0.0812
+[sequence] epoch=10 step=900 x=(16, 1013, 480) positives=339 loss=0.04220 hierarchy=0.00008 grad=0.1331
+[sequence] epoch=10 step=1000 x=(16, 4743, 480) positives=462 loss=0.04572 hierarchy=0.00004 grad=0.0856
+[sequence] epoch=10 step=1100 x=(16, 2034, 480) positives=432 loss=0.04295 hierarchy=0.00007 grad=0.1011
+[sequence] epoch=10 step=1200 x=(16, 1076, 480) positives=430 loss=0.03543 hierarchy=0.00007 grad=0.0931
+[sequence] epoch=10 step=1300 x=(16, 2470, 480) positives=840 loss=0.06266 hierarchy=0.00008 grad=0.1099
+[sequence] epoch=10 step=1400 x=(16, 677, 480) positives=440 loss=0.04940 hierarchy=0.00004 grad=0.0978
+[sequence] epoch=10 step=1500 x=(16, 1218, 480) positives=646 loss=0.05109 hierarchy=0.00007 grad=0.0698
+[sequence] epoch=10 step=1600 x=(16, 1074, 480) positives=1259 loss=0.08722 hierarchy=0.00003 grad=0.1590
+[sequence] epoch=10 step=1700 x=(16, 1507, 480) positives=683 loss=0.05641 hierarchy=0.00007 grad=0.0920
+[sequence] epoch=10 step=1800 x=(16, 2656, 480) positives=379 loss=0.04640 hierarchy=0.00008 grad=0.1777
+[sequence] epoch=10 step=1900 x=(16, 1884, 480) positives=497 loss=0.04336 hierarchy=0.00008 grad=0.1027
+[sequence] epoch=10 step=2000 x=(16, 1028, 480) positives=536 loss=0.04632 hierarchy=0.00005 grad=0.1018
+[sequence] epoch=10 step=2100 x=(16, 2462, 480) positives=590 loss=0.03665 hierarchy=0.00006 grad=0.0796
+[sequence] epoch=10 step=2200 x=(16, 2914, 480) positives=558 loss=0.04636 hierarchy=0.00006 grad=0.0719
+[sequence] epoch=10 step=2300 x=(16, 2606, 480) positives=832 loss=0.07517 hierarchy=0.00006 grad=0.1420
+[sequence] epoch=10 step=2400 x=(16, 2157, 480) positives=706 loss=0.04957 hierarchy=0.00004 grad=0.1334
+[sequence] epoch=10 step=2500 x=(16, 6497, 480) positives=721 loss=0.04383 hierarchy=0.00007 grad=0.0918
+[sequence] epoch=10 step=2600 x=(16, 1982, 480) positives=552 loss=0.05097 hierarchy=0.00004 grad=0.0850
+[sequence] epoch=10 step=2700 x=(16, 1168, 480) positives=699 loss=0.04859 hierarchy=0.00008 grad=0.0944
+[sequence] epoch=10 step=2800 x=(16, 1214, 480) positives=610 loss=0.05433 hierarchy=0.00006 grad=0.1044
+[sequence] epoch=10 step=2900 x=(16, 2376, 480) positives=531 loss=0.03369 hierarchy=0.00006 grad=0.0620
+[sequence] epoch=10 step=3000 x=(16, 2045, 480) positives=577 loss=0.05927 hierarchy=0.00008 grad=0.1386
+[sequence] epoch=10 step=3100 x=(16, 2477, 480) positives=716 loss=0.05920 hierarchy=0.00008 grad=0.1522
+[sequence] epoch=10 step=3200 x=(16, 1267, 480) positives=419 loss=0.04181 hierarchy=0.00006 grad=0.0779
+[sequence] epoch=10 step=3300 x=(16, 2058, 480) positives=678 loss=0.04897 hierarchy=0.00005 grad=0.1037
+[sequence] epoch=10 step=3400 x=(16, 3584, 480) positives=386 loss=0.03962 hierarchy=0.00007 grad=0.0737
+[sequence] epoch=10 step=3500 x=(16, 2454, 480) positives=508 loss=0.04927 hierarchy=0.00005 grad=0.1071
+[sequence] epoch=10 step=3600 x=(16, 1584, 480) positives=846 loss=0.06949 hierarchy=0.00005 grad=0.1706
+[sequence] epoch=10 step=3700 x=(16, 1761, 480) positives=677 loss=0.06185 hierarchy=0.00005 grad=0.1057
+[sequence] epoch=10 step=3800 x=(16, 1578, 480) positives=604 loss=0.04642 hierarchy=0.00006 grad=0.0710
+[sequence] epoch=10 step=3900 x=(16, 4223, 480) positives=494 loss=0.03958 hierarchy=0.00006 grad=0.0831
+[sequence] epoch=10 step=4000 x=(16, 2120, 480) positives=610 loss=0.04482 hierarchy=0.00004 grad=0.0809
+[sequence] epoch=10 step=4100 x=(16, 1164, 480) positives=417 loss=0.03063 hierarchy=0.00005 grad=0.0923
+[sequence] epoch=10 step=4200 x=(16, 1312, 480) positives=534 loss=0.04378 hierarchy=0.00007 grad=0.0739
+[sequence] epoch=10 step=4300 x=(16, 1606, 480) positives=684 loss=0.05148 hierarchy=0.00005 grad=0.1037
+[sequence] epoch=10 step=4400 x=(16, 1357, 480) positives=342 loss=0.03679 hierarchy=0.00006 grad=0.1124
+[sequence] epoch=10 step=4500 x=(16, 1847, 480) positives=516 loss=0.05194 hierarchy=0.00007 grad=0.0946
+[sequence] epoch=10 step=4600 x=(16, 1654, 480) positives=447 loss=0.04432 hierarchy=0.00009 grad=0.1167
+[sequence] epoch=10 step=4700 x=(16, 3375, 480) positives=677 loss=0.04884 hierarchy=0.00006 grad=0.0710
+[sequence] epoch=10 step=4800 x=(16, 960, 480) positives=472 loss=0.03752 hierarchy=0.00005 grad=0.0833
+[sequence] epoch=10 step=4900 x=(16, 4861, 480) positives=497 loss=0.04334 hierarchy=0.00006 grad=0.0784
+[sequence] epoch=10 step=5000 x=(16, 1019, 480) positives=409 loss=0.04570 hierarchy=0.00010 grad=0.1250
+[sequence] epoch=10 step=5100 x=(16, 1143, 480) positives=697 loss=0.06704 hierarchy=0.00005 grad=0.1229
+[sequence] after {'epoch': 10, 'train_loss': 0.04995477334507472, 'data_loss': 0.04989609109882777, 'hierarchy_loss': 5.8682255501062905e-05, 'validation_loss': 0.06667701924910875}
+[sequence] epoch=11 step=1 x=(16, 2472, 480) positives=704 loss=0.06327 hierarchy=0.00007 grad=0.0968
+[sequence] epoch=11 step=100 x=(16, 699, 480) positives=486 loss=0.04761 hierarchy=0.00005 grad=0.2892
+[sequence] epoch=11 step=200 x=(16, 3423, 480) positives=787 loss=0.05254 hierarchy=0.00004 grad=0.1355
+[sequence] epoch=11 step=300 x=(16, 4967, 480) positives=1114 loss=0.08661 hierarchy=0.00006 grad=0.2732
+[sequence] epoch=11 step=400 x=(16, 927, 480) positives=817 loss=0.06072 hierarchy=0.00005 grad=0.2366
+[sequence] epoch=11 step=500 x=(16, 1114, 480) positives=679 loss=0.04737 hierarchy=0.00004 grad=0.1040
+[sequence] epoch=11 step=600 x=(16, 1011, 480) positives=685 loss=0.06036 hierarchy=0.00013 grad=0.1564
+[sequence] epoch=11 step=700 x=(16, 2536, 480) positives=788 loss=0.06996 hierarchy=0.00004 grad=0.1159
+[sequence] epoch=11 step=800 x=(16, 1411, 480) positives=364 loss=0.02660 hierarchy=0.00005 grad=0.0559
+[sequence] epoch=11 step=900 x=(16, 904, 480) positives=775 loss=0.05719 hierarchy=0.00005 grad=0.1187
+[sequence] epoch=11 step=1000 x=(16, 5479, 480) positives=711 loss=0.03966 hierarchy=0.00009 grad=0.0820
+[sequence] epoch=11 step=1100 x=(16, 3391, 480) positives=629 loss=0.04439 hierarchy=0.00006 grad=0.0906
+[sequence] epoch=11 step=1200 x=(16, 928, 480) positives=335 loss=0.03246 hierarchy=0.00006 grad=0.0699
+[sequence] epoch=11 step=1300 x=(16, 1465, 480) positives=410 loss=0.02784 hierarchy=0.00007 grad=0.0600
+[sequence] epoch=11 step=1400 x=(16, 1530, 480) positives=344 loss=0.03996 hierarchy=0.00004 grad=0.1298
+[sequence] epoch=11 step=1500 x=(16, 1108, 480) positives=885 loss=0.06449 hierarchy=0.00012 grad=0.1355
+[sequence] epoch=11 step=1600 x=(16, 2713, 480) positives=409 loss=0.04836 hierarchy=0.00004 grad=0.0994
+[sequence] epoch=11 step=1700 x=(16, 2822, 480) positives=487 loss=0.05226 hierarchy=0.00006 grad=0.1136
+[sequence] epoch=11 step=1800 x=(16, 1962, 480) positives=568 loss=0.05295 hierarchy=0.00005 grad=0.1047
+[sequence] epoch=11 step=1900 x=(16, 2073, 480) positives=509 loss=0.03913 hierarchy=0.00006 grad=0.0849
+[sequence] epoch=11 step=2000 x=(16, 1412, 480) positives=469 loss=0.03698 hierarchy=0.00007 grad=0.0640
+[sequence] epoch=11 step=2100 x=(16, 1211, 480) positives=588 loss=0.04803 hierarchy=0.00007 grad=0.1201
+[sequence] epoch=11 step=2200 x=(16, 4969, 480) positives=595 loss=0.04905 hierarchy=0.00006 grad=0.0925
+[sequence] epoch=11 step=2300 x=(16, 1241, 480) positives=454 loss=0.03522 hierarchy=0.00007 grad=0.0703
+[sequence] epoch=11 step=2400 x=(16, 746, 480) positives=590 loss=0.04474 hierarchy=0.00009 grad=0.1407
+[sequence] epoch=11 step=2500 x=(16, 4743, 480) positives=497 loss=0.04478 hierarchy=0.00009 grad=0.0745
+[sequence] epoch=11 step=2600 x=(16, 2781, 480) positives=482 loss=0.04918 hierarchy=0.00010 grad=0.1774
+[sequence] epoch=11 step=2700 x=(16, 1596, 480) positives=568 loss=0.05007 hierarchy=0.00007 grad=0.0780
+[sequence] epoch=11 step=2800 x=(16, 2518, 480) positives=727 loss=0.06301 hierarchy=0.00010 grad=0.1209
+[sequence] epoch=11 step=2900 x=(16, 1604, 480) positives=668 loss=0.04380 hierarchy=0.00007 grad=0.0990
+[sequence] epoch=11 step=3000 x=(16, 1069, 480) positives=460 loss=0.04078 hierarchy=0.00006 grad=0.0937
+[sequence] epoch=11 step=3100 x=(16, 1265, 480) positives=591 loss=0.04120 hierarchy=0.00007 grad=0.0851
+[sequence] epoch=11 step=3200 x=(16, 1706, 480) positives=1042 loss=0.05993 hierarchy=0.00009 grad=0.1227
+[sequence] epoch=11 step=3300 x=(16, 4223, 480) positives=760 loss=0.06060 hierarchy=0.00005 grad=0.1855
+[sequence] epoch=11 step=3400 x=(16, 1958, 480) positives=630 loss=0.04264 hierarchy=0.00007 grad=0.0834
+[sequence] epoch=11 step=3500 x=(16, 959, 480) positives=470 loss=0.03874 hierarchy=0.00007 grad=0.0913
+[sequence] epoch=11 step=3600 x=(16, 2986, 480) positives=952 loss=0.07253 hierarchy=0.00008 grad=0.1734
+[sequence] epoch=11 step=3700 x=(16, 2085, 480) positives=562 loss=0.04477 hierarchy=0.00007 grad=0.1064
+[sequence] epoch=11 step=3800 x=(16, 4761, 480) positives=421 loss=0.04744 hierarchy=0.00007 grad=0.0862
+[sequence] epoch=11 step=3900 x=(16, 2372, 480) positives=664 loss=0.05550 hierarchy=0.00006 grad=0.1246
+[sequence] epoch=11 step=4000 x=(16, 891, 480) positives=825 loss=0.06438 hierarchy=0.00006 grad=0.1759
+[sequence] epoch=11 step=4100 x=(16, 4265, 480) positives=470 loss=0.04416 hierarchy=0.00005 grad=0.1153
+[sequence] epoch=11 step=4200 x=(16, 882, 480) positives=649 loss=0.05270 hierarchy=0.00007 grad=0.1390
+[sequence] epoch=11 step=4300 x=(16, 1564, 480) positives=511 loss=0.04551 hierarchy=0.00004 grad=0.0755
+[sequence] epoch=11 step=4400 x=(16, 2351, 480) positives=918 loss=0.07522 hierarchy=0.00007 grad=0.1840
+[sequence] epoch=11 step=4500 x=(16, 883, 480) positives=496 loss=0.04570 hierarchy=0.00009 grad=0.0989
+[sequence] epoch=11 step=4600 x=(16, 1537, 480) positives=571 loss=0.03834 hierarchy=0.00008 grad=0.0941
+[sequence] epoch=11 step=4700 x=(16, 3489, 480) positives=521 loss=0.04818 hierarchy=0.00005 grad=0.1066
+[sequence] epoch=11 step=4800 x=(16, 1155, 480) positives=563 loss=0.03054 hierarchy=0.00005 grad=0.0592
+[sequence] epoch=11 step=4900 x=(16, 2032, 480) positives=541 loss=0.04066 hierarchy=0.00006 grad=0.0942
+[sequence] epoch=11 step=5000 x=(16, 3419, 480) positives=555 loss=0.03977 hierarchy=0.00004 grad=0.0811
+[sequence] epoch=11 step=5100 x=(16, 1854, 480) positives=536 loss=0.05925 hierarchy=0.00006 grad=0.1477
+[sequence] after {'epoch': 11, 'train_loss': 0.048844381418930036, 'data_loss': 0.048781887197059275, 'hierarchy_loss': 6.249421586525127e-05, 'validation_loss': 0.06709241851060305}
+[sequence] epoch=12 step=1 x=(16, 1515, 480) positives=797 loss=0.05480 hierarchy=0.00007 grad=0.0967
+[sequence] epoch=12 step=100 x=(16, 1146, 480) positives=389 loss=0.03315 hierarchy=0.00009 grad=0.0749
+[sequence] epoch=12 step=200 x=(16, 2895, 480) positives=697 loss=0.04919 hierarchy=0.00017 grad=0.1827
+[sequence] epoch=12 step=300 x=(16, 1035, 480) positives=503 loss=0.03805 hierarchy=0.00005 grad=0.1034
+[sequence] epoch=12 step=400 x=(16, 1002, 480) positives=729 loss=0.04958 hierarchy=0.00007 grad=0.0855
+[sequence] epoch=12 step=500 x=(16, 1390, 480) positives=689 loss=0.05790 hierarchy=0.00011 grad=0.0954
+[sequence] epoch=12 step=600 x=(16, 727, 480) positives=427 loss=0.03904 hierarchy=0.00005 grad=0.0728
+[sequence] epoch=12 step=700 x=(16, 1255, 480) positives=782 loss=0.06568 hierarchy=0.00009 grad=0.1818
+[sequence] epoch=12 step=800 x=(16, 3750, 480) positives=438 loss=0.03867 hierarchy=0.00004 grad=0.0706
+[sequence] epoch=12 step=900 x=(16, 1384, 480) positives=643 loss=0.05776 hierarchy=0.00004 grad=0.1175
+[sequence] epoch=12 step=1000 x=(16, 1843, 480) positives=629 loss=0.05231 hierarchy=0.00003 grad=0.1020
+[sequence] epoch=12 step=1100 x=(16, 1101, 480) positives=422 loss=0.03553 hierarchy=0.00006 grad=0.0754
+[sequence] epoch=12 step=1200 x=(16, 1648, 480) positives=801 loss=0.08126 hierarchy=0.00007 grad=0.2738
+[sequence] epoch=12 step=1300 x=(16, 2377, 480) positives=1067 loss=0.08926 hierarchy=0.00009 grad=0.2418
+[sequence] epoch=12 step=1400 x=(16, 1461, 480) positives=487 loss=0.03968 hierarchy=0.00005 grad=0.1398
+[sequence] epoch=12 step=1500 x=(16, 4382, 480) positives=800 loss=0.04614 hierarchy=0.00006 grad=0.1633
+[sequence] epoch=12 step=1600 x=(16, 1073, 480) positives=460 loss=0.03646 hierarchy=0.00007 grad=0.0812
+[sequence] epoch=12 step=1700 x=(16, 2536, 480) positives=796 loss=0.05605 hierarchy=0.00005 grad=0.1129
+[sequence] epoch=12 step=1800 x=(16, 827, 480) positives=430 loss=0.04754 hierarchy=0.00007 grad=0.1097
+[sequence] epoch=12 step=1900 x=(16, 2136, 480) positives=642 loss=0.05388 hierarchy=0.00005 grad=0.1105
+[sequence] epoch=12 step=2000 x=(16, 1132, 480) positives=533 loss=0.05516 hierarchy=0.00008 grad=0.1317
+[sequence] epoch=12 step=2100 x=(16, 2453, 480) positives=1241 loss=0.09326 hierarchy=0.00006 grad=0.2377
+[sequence] epoch=12 step=2200 x=(16, 2366, 480) positives=1034 loss=0.09424 hierarchy=0.00005 grad=0.4584
+[sequence] epoch=12 step=2300 x=(16, 5376, 480) positives=364 loss=0.03307 hierarchy=0.00007 grad=0.0762
+[sequence] epoch=12 step=2400 x=(16, 1582, 480) positives=530 loss=0.04641 hierarchy=0.00005 grad=0.2137
+[sequence] epoch=12 step=2500 x=(16, 2236, 480) positives=369 loss=0.02966 hierarchy=0.00004 grad=0.0812
+[sequence] epoch=12 step=2600 x=(16, 2578, 480) positives=959 loss=0.07500 hierarchy=0.00009 grad=0.2071
+[sequence] epoch=12 step=2700 x=(16, 1387, 480) positives=682 loss=0.04624 hierarchy=0.00010 grad=0.1049
+[sequence] epoch=12 step=2800 x=(16, 1669, 480) positives=821 loss=0.04963 hierarchy=0.00005 grad=0.0887
+[sequence] epoch=12 step=2900 x=(16, 1078, 480) positives=596 loss=0.05049 hierarchy=0.00004 grad=0.0805
+[sequence] epoch=12 step=3000 x=(16, 1261, 480) positives=321 loss=0.03325 hierarchy=0.00008 grad=0.0579
+[sequence] epoch=12 step=3100 x=(16, 2097, 480) positives=844 loss=0.06736 hierarchy=0.00005 grad=0.1866
+[sequence] epoch=12 step=3200 x=(16, 1176, 480) positives=585 loss=0.05203 hierarchy=0.00014 grad=0.0967
+[sequence] epoch=12 step=3300 x=(16, 1105, 480) positives=490 loss=0.06495 hierarchy=0.00007 grad=0.2686
+[sequence] epoch=12 step=3400 x=(16, 2064, 480) positives=759 loss=0.06911 hierarchy=0.00009 grad=0.1046
+[sequence] epoch=12 step=3500 x=(16, 1205, 480) positives=617 loss=0.05336 hierarchy=0.00006 grad=0.1801
+[sequence] epoch=12 step=3600 x=(16, 1963, 480) positives=637 loss=0.06070 hierarchy=0.00008 grad=0.1041
+[sequence] epoch=12 step=3700 x=(16, 1120, 480) positives=758 loss=0.05527 hierarchy=0.00006 grad=0.0961
+[sequence] epoch=12 step=3800 x=(16, 1517, 480) positives=394 loss=0.03614 hierarchy=0.00005 grad=0.0863
+[sequence] epoch=12 step=3900 x=(16, 2017, 480) positives=620 loss=0.04703 hierarchy=0.00006 grad=0.1174
+[sequence] epoch=12 step=4000 x=(16, 3789, 480) positives=691 loss=0.05464 hierarchy=0.00008 grad=0.1193
+[sequence] epoch=12 step=4100 x=(16, 1765, 480) positives=808 loss=0.06219 hierarchy=0.00007 grad=0.1020
+[sequence] epoch=12 step=4200 x=(16, 35375, 480) positives=640 loss=0.04447 hierarchy=0.00005 grad=0.0736
+[sequence] epoch=12 step=4300 x=(16, 2323, 480) positives=357 loss=0.03475 hierarchy=0.00005 grad=0.0908
+[sequence] epoch=12 step=4400 x=(16, 2514, 480) positives=716 loss=0.04791 hierarchy=0.00011 grad=0.1187
+[sequence] epoch=12 step=4500 x=(16, 591, 480) positives=627 loss=0.05876 hierarchy=0.00008 grad=0.1124
+[sequence] epoch=12 step=4600 x=(16, 6874, 480) positives=639 loss=0.05078 hierarchy=0.00005 grad=0.1211
+[sequence] epoch=12 step=4700 x=(16, 966, 480) positives=575 loss=0.05472 hierarchy=0.00009 grad=0.1417
+[sequence] epoch=12 step=4800 x=(16, 1327, 480) positives=353 loss=0.03387 hierarchy=0.00006 grad=0.0956
+[sequence] epoch=12 step=4900 x=(16, 1383, 480) positives=668 loss=0.04168 hierarchy=0.00006 grad=0.0840
+[sequence] epoch=12 step=5000 x=(16, 1425, 480) positives=507 loss=0.04474 hierarchy=0.00009 grad=0.0712
+[sequence] epoch=12 step=5100 x=(16, 3840, 480) positives=1649 loss=0.08976 hierarchy=0.00008 grad=0.2562
+[sequence] after {'epoch': 12, 'train_loss': 0.047930477535261536, 'data_loss': 0.047864431080425485, 'hierarchy_loss': 6.60464652784356e-05, 'validation_loss': 0.06729228798088058}
+[03] build training-only reference; learn router on route cohort
+[homology] reference proteins=81,909, terms=28,836
+[homology] command=['diamond', 'makedb', '--in', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference.fasta', '-d', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference', '--threads', '16']
+diamond v2.2.9.189 (C) Max Planck Society for the Advancement of Science, Benjamin J. Buchfink, University of Tuebingen
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 16
+Scoring parameters: (Matrix=BLOSUM62 Lambda=0.267 K=0.041 Penalties=11/1)
+Database input file: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference.fasta
+Opening the database file...  [0s]
+Loading sequences...  [0.029s]
+Masking sequences...  [0.125s]
+Writing sequences...  [0.047s]
+Hashing sequences...  [0.009s]
+Loading sequences...  [0.001s]
+Writing trailer...  [0.037s]
+Closing the input file...  [0s]
+Closing the database file...  [0s]
+
+Database sequences  81909
+  Database letters  45021684
+     Database hash  ccf92d22c995c685ee6738fccfd3ce40
+        Total time  0.250000s
+[homology:route] search before queries=9,369
+[homology] command=['diamond', 'blastp', '-q', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/route.fasta', '-d', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference', '-o', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/route.hits.tsv', '--more-sensitive', '-e', '0.001', '--max-target-seqs', '50', '--threads', '16', '--outfmt', '6', 'qseqid', 'sseqid', 'pident', 'bitscore', 'qcovhsp', 'scovhsp']
+diamond v2.2.9.189 (C) Max Planck Society for the Advancement of Science, Benjamin J. Buchfink, University of Tuebingen
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 16
+Scoring parameters: (Matrix=BLOSUM62 Lambda=0.267 K=0.041 Penalties=11/1)
+Temporary directory: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/
+#Target sequences to report alignments for: 50
+Opening the database...  [0s]
+Database: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference (type: Diamond database, sequences: 81'909, letters: 45'021'684, build version: 189)
+Block size = 2'000'000'000
+Opening the input file...  [0s]
+Opening the output file...  [0s]
+Loading query sequences...  [0.006s]
+Loaded 5'204'720 bytes from disk at 799.808 MB/s
+Masking queries...  [0.017s]
+Masked letters:   tantan: 232'299  seg: 0  motif: 0
+Algorithm: Double-indexed
+Building query histograms...  [0.037s]
+Seeking in database...  [0s]
+Loading reference sequences...  [0.072s]
+Masking reference...  [0.123s]
+Masked letters:   tantan: 2'202'396  seg: 0  motif: 0
+Building position indexes...  [0.001s]
+Initializing temporary storage...  [0.001s]
+Building reference histograms...  [0.323s]
+Allocating buffers...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 1/4.
+Building reference seed array...  [0.035s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.016s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.036s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.016s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 2/4.
+Building reference seed array...  [0.034s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.025s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 1/4.
+Building reference seed array...  [0.034s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.027s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.026s]
+Deallocating memory...  [0s]
+Deallocating buffers...  [0.004s]
+Clearing query masking...  [0s]
+Computing alignments...  [9.542s]
+Deallocating reference...  [0.002s]
+Loading reference sequences...  [0s]
+Deallocating buffers...  [0s]
+Deallocating queries...  [0s]
+Loading query sequences...  [0s]
+Closing the input file...  [0s]
+Closing the output file...  [0s]
+Closing the database...  [0s]
+Cleaning up...  [0s]
+Total time = 15.506s
+Reported 191'525 pairwise alignments, 191'525 HSPs.
+8'203 queries aligned.
+[homology:route] search after hits=191,525, no_hit=1,166
+[homology:route] scores=(9369, 28836), no_hit=1166, aspect_missing=4853
+[sequence:route] before proteins=9,369
+[sequence:route] batch=1, rows=16/9,369
+[sequence:route] batch=100, rows=1,600/9,369
+[sequence:route] batch=200, rows=3,200/9,369
+[sequence:route] batch=300, rows=4,800/9,369
+[sequence:route] batch=400, rows=6,400/9,369
+[sequence:route] batch=500, rows=8,000/9,369
+[sequence:route] after shape=(9369, 28836), raw_violations=61640901, closed=0
+[cohort:route] label_pairs=(9369, 28836), positive_pairs=323,991, identity_bins={'no_hit': 1166, 'remote_0_30': 404, 'remote_30_50': 2346, 'intermediate_50_80': 3259, 'close_partial': 1172, 'close_covered': 1022}
+[homology:route_masked] scores=(9369, 28836), no_hit=1342, aspect_missing=5300
+[router] before examples=9,369, views=['natural', 'masked'], parameters=42
+[router] after {'epoch': 1, 'loss': 0.008266213863337915, 'updates': 586}
+[router] after {'epoch': 2, 'loss': 0.007356483217506787, 'updates': 586}
+[router] after {'epoch': 3, 'loss': 0.0072241047216077105, 'updates': 586}
+[router] after {'epoch': 4, 'loss': 0.0071563051072658125, 'updates': 586}
+[router] after {'epoch': 5, 'loss': 0.007159278471000594, 'updates': 586}
+[router] after {'epoch': 6, 'loss': 0.007112297623214843, 'updates': 586}
+[router] after {'epoch': 7, 'loss': 0.007091763570392981, 'updates': 586}
+[router] after {'epoch': 8, 'loss': 0.0071263859122387635, 'updates': 586}
+[router] after {'epoch': 9, 'loss': 0.007090523214804155, 'updates': 586}
+[router] after {'epoch': 10, 'loss': 0.007099358658957908, 'updates': 586}
+[router] after {'epoch': 11, 'loss': 0.007105001904000449, 'updates': 586}
+[router] after {'epoch': 12, 'loss': 0.00706116965639726, 'updates': 586}
+[baseline] global biological_process: [(0.44012667332023037, 0.0), (0.44622138325966476, 0.25), (0.4482336016882596, 0.5), (0.4236911847908888, 0.75), (0.327933650648248, 1.0)]; alpha=0.5
+[baseline] global cellular_component: [(0.5815255978125556, 0.0), (0.5855659360948683, 0.25), (0.5904406622351465, 0.5), (0.5901366293342665, 0.75), (0.5069747409619103, 1.0)]; alpha=0.5
+[baseline] global molecular_function: [(0.6400376870526976, 0.0), (0.646085400843447, 0.25), (0.6462350882801003, 0.5), (0.6394131862802263, 0.75), (0.5532904438808615, 1.0)]; alpha=0.5
+[04] fit monotone calibration and freeze thresholds on separate cohort
+[homology:calibrate] search before queries=9,750
+[homology] command=['diamond', 'blastp', '-q', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/calibrate.fasta', '-d', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference', '-o', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/calibrate.hits.tsv', '--more-sensitive', '-e', '0.001', '--max-target-seqs', '50', '--threads', '16', '--outfmt', '6', 'qseqid', 'sseqid', 'pident', 'bitscore', 'qcovhsp', 'scovhsp']
+diamond v2.2.9.189 (C) Max Planck Society for the Advancement of Science, Benjamin J. Buchfink, University of Tuebingen
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 16
+Scoring parameters: (Matrix=BLOSUM62 Lambda=0.267 K=0.041 Penalties=11/1)
+Temporary directory: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/
+#Target sequences to report alignments for: 50
+Opening the database...  [0s]
+Database: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference (type: Diamond database, sequences: 81'909, letters: 45'021'684, build version: 189)
+Block size = 2'000'000'000
+Opening the input file...  [0s]
+Opening the output file...  [0s]
+Loading query sequences...  [0.006s]
+Loaded 5'697'000 bytes from disk at 781.964 MB/s
+Masking queries...  [0.019s]
+Masked letters:   tantan: 277'713  seg: 0  motif: 0
+Algorithm: Double-indexed
+Building query histograms...  [0.04s]
+Seeking in database...  [0s]
+Loading reference sequences...  [0.074s]
+Masking reference...  [0.123s]
+Masked letters:   tantan: 2'202'396  seg: 0  motif: 0
+Building position indexes...  [0.001s]
+Initializing temporary storage...  [0s]
+Building reference histograms...  [0.332s]
+Allocating buffers...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 1/4.
+Building reference seed array...  [0.035s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.016s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.043s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.038s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.002s]
+Searching alignments...  [0.036s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 1/4.
+Building reference seed array...  [0.034s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.036s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.035s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.035s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.035s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.035s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.035s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 3/4.
+Building reference seed array...  [0.034s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.035s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.036s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 4/4.
+Building reference seed array...  [0.034s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Deallocating buffers...  [0.005s]
+Clearing query masking...  [0.001s]
+Computing alignments...  [14.792s]
+Deallocating reference...  [0.002s]
+Loading reference sequences...  [0s]
+Deallocating buffers...  [0s]
+Deallocating queries...  [0s]
+Loading query sequences...  [0s]
+Closing the input file...  [0s]
+Closing the output file...  [0s]
+Closing the database...  [0s]
+Cleaning up...  [0s]
+Total time = 21.074s
+Reported 200'509 pairwise alignments, 200'509 HSPs.
+8'505 queries aligned.
+[homology:calibrate] search after hits=200,509, no_hit=1,245
+[homology:calibrate] scores=(9750, 28836), no_hit=1245, aspect_missing=5143
+[sequence:calibrate] before proteins=9,750
+[sequence:calibrate] batch=1, rows=16/9,750
+[sequence:calibrate] batch=100, rows=1,600/9,750
+[sequence:calibrate] batch=200, rows=3,200/9,750
+[sequence:calibrate] batch=300, rows=4,800/9,750
+[sequence:calibrate] batch=400, rows=6,400/9,750
+[sequence:calibrate] batch=500, rows=8,000/9,750
+[sequence:calibrate] batch=600, rows=9,600/9,750
+[sequence:calibrate] after shape=(9750, 28836), raw_violations=63926576, closed=0
+[cohort:calibrate] label_pairs=(9750, 28836), positive_pairs=345,615, identity_bins={'no_hit': 1245, 'remote_0_30': 363, 'remote_30_50': 2429, 'intermediate_50_80': 3332, 'close_partial': 1360, 'close_covered': 1021}
+[router] after shape=(9750, 28836), gate_mean=0.1984, preclosure_violations=194842, closure_changes=178396
+[calibrate:frequency] thresholds={np.str_('biological_process'): 0.08, np.str_('cellular_component'): 0.13, np.str_('molecular_function'): 0.19}
+[calibrate:retrieval_raw] thresholds={np.str_('biological_process'): 0.27, np.str_('cellular_component'): 0.48000000000000004, np.str_('molecular_function'): 0.46}
+[calibration] biological_process: pairs=1,000,000, positives=1,927, slope=0.9705, intercept=-3.0180
+[calibration] cellular_component: pairs=1,000,000, positives=4,225, slope=1.0059, intercept=-2.9999
+[calibration] molecular_function: pairs=1,000,000, positives=1,147, slope=0.9264, intercept=-2.9071
+[calibrate:sequence] thresholds={np.str_('biological_process'): 0.22, np.str_('cellular_component'): 0.3, np.str_('molecular_function'): 0.34}
+[calibration] biological_process: pairs=1,000,000, positives=1,927, slope=0.3958, intercept=-2.3110
+[calibration] cellular_component: pairs=1,000,000, positives=4,225, slope=0.3994, intercept=-2.0467
+[calibration] molecular_function: pairs=1,000,000, positives=1,147, slope=0.5336, intercept=-1.8572
+[calibrate:fallback] thresholds={np.str_('biological_process'): 0.09, np.str_('cellular_component'): 0.14, np.str_('molecular_function'): 0.17}
+[calibration] biological_process: pairs=1,000,000, positives=1,927, slope=1.1254, intercept=-2.1123
+[calibration] cellular_component: pairs=1,000,000, positives=4,225, slope=1.0753, intercept=-2.1531
+[calibration] molecular_function: pairs=1,000,000, positives=1,147, slope=1.1445, intercept=-2.0073
+[calibrate:global] thresholds={np.str_('biological_process'): 0.13, np.str_('cellular_component'): 0.21000000000000002, np.str_('molecular_function'): 0.25}
+[calibration] biological_process: pairs=1,000,000, positives=1,927, slope=0.7749, intercept=-1.5285
+[calibration] cellular_component: pairs=1,000,000, positives=4,225, slope=0.7718, intercept=-1.5052
+[calibration] molecular_function: pairs=1,000,000, positives=1,147, slope=0.8151, intercept=-1.4264
+[calibrate:router] thresholds={np.str_('biological_process'): 0.12, np.str_('cellular_component'): 0.22, np.str_('molecular_function'): 0.24000000000000002}
+[05] development audit; compare candidate with conservative alternatives
+[homology:audit] search before queries=9,572
+[homology] command=['diamond', 'blastp', '-q', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/audit.fasta', '-d', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference', '-o', '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/audit.hits.tsv', '--more-sensitive', '-e', '0.001', '--max-target-seqs', '50', '--threads', '16', '--outfmt', '6', 'qseqid', 'sseqid', 'pident', 'bitscore', 'qcovhsp', 'scovhsp']
+diamond v2.2.9.189 (C) Max Planck Society for the Advancement of Science, Benjamin J. Buchfink, University of Tuebingen
+Documentation, support and updates available at http://www.diamondsearch.org
+Please cite: http://dx.doi.org/10.1038/s41592-021-01101-x Nature Methods (2021)
+
+#CPU threads: 16
+Scoring parameters: (Matrix=BLOSUM62 Lambda=0.267 K=0.041 Penalties=11/1)
+Temporary directory: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/
+#Target sequences to report alignments for: 50
+Opening the database...  [0s]
+Database: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/runs/mean-01/reference (type: Diamond database, sequences: 81'909, letters: 45'021'684, build version: 189)
+Block size = 2'000'000'000
+Opening the input file...  [0s]
+Opening the output file...  [0s]
+Loading query sequences...  [0.006s]
+Loaded 5'358'847 bytes from disk at 770.596 MB/s
+Masking queries...  [0.018s]
+Masked letters:   tantan: 246'987  seg: 0  motif: 0
+Algorithm: Double-indexed
+Building query histograms...  [0.038s]
+Seeking in database...  [0s]
+Loading reference sequences...  [0.074s]
+Masking reference...  [0.124s]
+Masked letters:   tantan: 2'202'396  seg: 0  motif: 0
+Building position indexes...  [0.001s]
+Initializing temporary storage...  [0.001s]
+Building reference histograms...  [0.323s]
+Allocating buffers...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 1/4.
+Building reference seed array...  [0.035s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.04s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.016s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.035s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.034s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 1/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 2/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 3/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 4/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 5/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 2/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 6/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 7/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 8/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 2/4.
+Building reference seed array...  [0.034s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 9/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 10/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 11/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 12/16, index chunk 4/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 13/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.031s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 14/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 1/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.032s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 3/4.
+Building reference seed array...  [0.033s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.014s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.033s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 15/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 1/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.03s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 2/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 3/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.029s]
+Deallocating memory...  [0s]
+Processing query block 1, reference block 1/1, shape 16/16, index chunk 4/4.
+Building reference seed array...  [0.032s]
+Building query seed array...  [0.004s]
+Computing hash join...  [0.015s]
+Masking low complexity seeds...  [0.001s]
+Searching alignments...  [0.028s]
+Deallocating memory...  [0s]
+Deallocating buffers...  [0.004s]
+Clearing query masking...  [0.001s]
+Computing alignments...  [6.98s]
+Deallocating reference...  [0.002s]
+Loading reference sequences...  [0s]
+Deallocating buffers...  [0s]
+Deallocating queries...  [0s]
+Loading query sequences...  [0s]
+Closing the input file...  [0s]
+Closing the output file...  [0s]
+Closing the database...  [0s]
+Cleaning up...  [0s]
+Total time = 13.087s
+Reported 198'762 pairwise alignments, 198'762 HSPs.
+8'390 queries aligned.
+[homology:audit] search after hits=198,762, no_hit=1,182
+[homology:audit] scores=(9572, 28836), no_hit=1182, aspect_missing=4915
+[sequence:audit] before proteins=9,572
+[sequence:audit] batch=1, rows=16/9,572
+[sequence:audit] batch=100, rows=1,600/9,572
+[sequence:audit] batch=200, rows=3,200/9,572
+[sequence:audit] batch=300, rows=4,800/9,572
+[sequence:audit] batch=400, rows=6,400/9,572
+[sequence:audit] batch=500, rows=8,000/9,572
+[sequence:audit] after shape=(9572, 28836), raw_violations=62831831, closed=0
+[cohort:audit] label_pairs=(9572, 28836), positive_pairs=355,980, identity_bins={'no_hit': 1182, 'remote_0_30': 389, 'remote_30_50': 2339, 'intermediate_50_80': 3278, 'close_partial': 1363, 'close_covered': 1021}
+[router] after shape=(9572, 28836), gate_mean=0.1911, preclosure_violations=199022, closure_changes=182135
+[audit] biological_process: selected=global, close=846, remote_hit=7123, missing=1603
+[audit] cellular_component: selected=global, close=825, remote_hit=7154, missing=1593
+[audit] molecular_function: selected=global, close=857, remote_hit=6996, missing=1719
+[evaluate:frequency] {np.str_('biological_process'): 0.2288, np.str_('cellular_component'): 0.3593, np.str_('molecular_function'): 0.3914}
+[evaluate:retrieval_raw] {np.str_('biological_process'): 0.4198, np.str_('cellular_component'): 0.5418, np.str_('molecular_function'): 0.6214}
+[evaluate:sequence] {np.str_('biological_process'): 0.3295, np.str_('cellular_component'): 0.5098, np.str_('molecular_function'): 0.5595}
+[evaluate:fallback] {np.str_('biological_process'): 0.437, np.str_('cellular_component'): 0.5823, np.str_('molecular_function'): 0.6386}
+[evaluate:global] {np.str_('biological_process'): 0.4489, np.str_('cellular_component'): 0.5875, np.str_('molecular_function'): 0.6436}
+[evaluate:router] {np.str_('biological_process'): 0.4411, np.str_('cellular_component'): 0.5828, np.str_('molecular_function'): 0.6406}
+[evaluate:ontologue] {np.str_('biological_process'): 0.4489, np.str_('cellular_component'): 0.5875, np.str_('molecular_function'): 0.6436}
+[06] locked run; decision={np.str_('biological_process'): 'global', np.str_('cellular_component'): 'global', np.str_('molecular_function'): 'global'}; no SOTA claim

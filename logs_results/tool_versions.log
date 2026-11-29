@@ -1,0 +1,27 @@
+=== diamond ===
+diamond version 2.2.9
+=== mmseqs ===
+ab57c0b9cd8893f1063e391c94cc845a3179bab1
+=== cafaeval ===
+usage: cafaeval [-h] [-out_dir OUT_DIR] [-ia IA] [-no_orphans]
+                [-norm {cafa,pred,gt}] [-prop {max,fill}] [-th_step TH_STEP]
+                [-max_terms MAX_TERMS] [-threads THREADS]
+                [-log_level {debug,info,warning,error,critical}]
+                obo_file pred_dir gt_file
+
+CAFA-evaluator. Calculate precision-recall curves and F-max / S-min
+
+positional arguments:
+  obo_file              Ontology file, OBO format
+  pred_dir              Predictions directory. Sub-folders are iterated
+                        recursively
+  gt_file               Ground truth file
+
+options:
+  -h, --help            show this help message and exit
+  -out_dir OUT_DIR      Output directory. By default it creates "results/" in
+                        the current directory
+  -ia IA                Information Accretion file (columns: <term>
+                        <information_accretion>)
+=== python pkgs ===
+transformers 4.57.6 datasets 4.8.5

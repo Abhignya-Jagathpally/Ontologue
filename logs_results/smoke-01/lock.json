@@ -1,0 +1,39 @@
+{
+  "mode": "fixture",
+  "development_fingerprint": "6fa8033c21d6b04f61f3980498f4ffe29fc3be2bbd79f97c1a1b933599ad8588",
+  "ontology_sha256": "f4963ac91115f43b92c14a967ae4c540a77bb993286b4d1fa8e69509f8868b55",
+  "ia_sha256": null,
+  "files": {
+    "config.yaml": "2b0095dfc3187f8abb18ce9b5a95701cf0c9189d91a26cd2e8e54a4c9fdc5f5a",
+    "splits.json": "08d5055c8bbc5d27b60e59b73ccea45478f9e41016708cb3be321b4005af3ffa",
+    "vocabulary.json": "ec8b6853c2f7e981ef95cc3f24e54f63e81c26ba2573a3066230917887f95fd2",
+    "sequence.pt": "326a2b26fb2947aaf9f8e0a40d3f0498dda7a3680ac62b26b54fa186fa889848",
+    "router.pt": "28e50f60c7abd2da3bf220deceb825502ed24aa9182c1934b81f8aea0b0be62d",
+    "policy.json": "daf7def0ed69e2807d9790dcf6d922c2d98ce235988fdb1a1813d33784dd6910",
+    "safety_audit.json": "fb26fc8877abe485d7d121a545a033efcde9602cf6c75e48e9be2c676259a868"
+  },
+  "software": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "torch": "2.15.0+cu132",
+    "numpy": "2.5.5"
+  },
+  "source": {
+    "main.py": "3f26e07335092c8a3037024f5138d65aa87b44c6e86e4cc4905a458ffb206041",
+    "ontologue/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ontologue/audit.py": "b399500b8b15c064cec41652732e083bb3ea6edfc625d7527f291b48829101d9",
+    "ontologue/benchmark.py": "9c85ea0838bacd22c70890d00e8be896c9e33550367efbdf57a07f122187a411",
+    "ontologue/calibration.py": "566b432d4a4dfc10012cb1b3d96463ed09a79b3ced4fe28bd04ddf72467d2218",
+    "ontologue/data.py": "ad295786c2bdfab7049a1f22a52e2f16b79a49a91719ccaedcb311726aa42549",
+    "ontologue/evidence.py": "dd00f39bc70701f1eee64684b71f727a7369669a05ab231285c02c807643b20a",
+    "ontologue/metrics.py": "177e539f7e86272475d8b02c8036d57908a4d3e12f9cfa8101a5115e7ad09457",
+    "ontologue/model.py": "2b6546d7d69f042404ed4168c743d6d036a9ccd97aa73a1ad8b5eed1157edac1",
+    "ontologue/ontology.py": "0cacb87473da959508714006736605846ca85f310a8bf25e88e0bad8bfeb7f18",
+    "ontologue/partition.py": "a24f7718b4fe6bdad1aa43791d7e4d6793e815935eebdf4388592789d957c2cb",
+    "ontologue/report.py": "2404fcef36e21561001d859237d564f8f22e1fdf3a5eac3d864dd164f141ab9c",
+    "ontologue/retrieval.py": "e83d86d7a5526c2d7e31dac1d9a73062b38033fbd86872516facddaffd2f1875",
+    "ontologue/routing.py": "b7ca0cd957cef0a456ea73a86183776f60d1b05d175955b241a72ff97a3b0631",
+    "ontologue/sequence.py": "e5a8c064b1916273ad8f502a331954a1187d8a5ae8019a7be0c29cd26da22eaf",
+    "ontologue/training.py": "b00339eaaca156e0a69a0e55325e4581daa4ac27c99ecdff3c786ea700d690dc",
+    "ontologue/util.py": "94b07387c47d2e523ee3d86620abd4890a58848976976503829ff4f7b2fd83ff"
+  }
+}

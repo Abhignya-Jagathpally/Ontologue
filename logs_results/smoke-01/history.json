@@ -1,0 +1,86 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.5016081988811493,
+    "data_loss": 0.49225121140480044,
+    "hierarchy_loss": 0.009356993923574919,
+    "validation_loss": 0.3895685225725174
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.3762319594621658,
+    "data_loss": 0.3762319594621658,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.3765151835978031
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.36021878123283385,
+    "data_loss": 0.36021878123283385,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.3540635295212269
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.3344513654708862,
+    "data_loss": 0.3344513654708862,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.3338148929178715
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.3031835317611694,
+    "data_loss": 0.3031835317611694,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.29007137566804886
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.2507621109485626,
+    "data_loss": 0.2507621109485626,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.24125045537948608
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.20117343813180924,
+    "data_loss": 0.20117343813180924,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.18902375176548958
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.15354436337947847,
+    "data_loss": 0.15354436337947847,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.1441603060811758
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.11113883331418037,
+    "data_loss": 0.11113883331418037,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.1079625440761447
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.08112153261899949,
+    "data_loss": 0.08112153261899949,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.08381789177656174
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.06003127545118332,
+    "data_loss": 0.06003127545118332,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.06548937363550067
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.04447355531156063,
+    "data_loss": 0.04447355531156063,
+    "hierarchy_loss": 0.0,
+    "validation_loss": 0.05300780013203621
+  }
+]

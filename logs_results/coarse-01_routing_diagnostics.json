@@ -1,0 +1,206 @@
+{
+  "biological_process": {
+    "no_hit": {
+      "rows": 1182,
+      "aspect_available": 0,
+      "mean_sequence_weight": 1.0,
+      "discordant_pairs": 0,
+      "observed_sequence_better_fraction": null,
+      "gate_mean_when_sequence_better": null,
+      "gate_mean_when_homology_better_or_tied": null,
+      "observed_positive_pairs_without_transfer": 14668,
+      "observed_positive_pairs_recovered_at_0_5": 1215
+    },
+    "remote_0_30": {
+      "rows": 389,
+      "aspect_available": 307,
+      "mean_sequence_weight": 0.24974340200424194,
+      "discordant_pairs": 237747,
+      "observed_sequence_better_fraction": 0.03126432720496999,
+      "gate_mean_when_sequence_better": 0.0480080284178257,
+      "gate_mean_when_homology_better_or_tied": 0.05063550919294357,
+      "observed_positive_pairs_without_transfer": 4539,
+      "observed_positive_pairs_recovered_at_0_5": 160
+    },
+    "remote_30_50": {
+      "rows": 2339,
+      "aspect_available": 2184,
+      "mean_sequence_weight": 0.10266033560037613,
+      "discordant_pairs": 1806012,
+      "observed_sequence_better_fraction": 0.030442211901139084,
+      "gate_mean_when_sequence_better": 0.037519972771406174,
+      "gate_mean_when_homology_better_or_tied": 0.038629401475191116,
+      "observed_positive_pairs_without_transfer": 19123,
+      "observed_positive_pairs_recovered_at_0_5": 158
+    },
+    "intermediate_50_80": {
+      "rows": 3278,
+      "aspect_available": 3177,
+      "mean_sequence_weight": 0.06740695983171463,
+      "discordant_pairs": 3155155,
+      "observed_sequence_better_fraction": 0.03073573247590055,
+      "gate_mean_when_sequence_better": 0.03657631576061249,
+      "gate_mean_when_homology_better_or_tied": 0.037753306329250336,
+      "observed_positive_pairs_without_transfer": 25657,
+      "observed_positive_pairs_recovered_at_0_5": 105
+    },
+    "close_partial": {
+      "rows": 1363,
+      "aspect_available": 1308,
+      "mean_sequence_weight": 0.07515908777713776,
+      "discordant_pairs": 1277586,
+      "observed_sequence_better_fraction": 0.0228462115270518,
+      "gate_mean_when_sequence_better": 0.03615320473909378,
+      "gate_mean_when_homology_better_or_tied": 0.036142539232969284,
+      "observed_positive_pairs_without_transfer": 8834,
+      "observed_positive_pairs_recovered_at_0_5": 59
+    },
+    "close_covered": {
+      "rows": 1021,
+      "aspect_available": 993,
+      "mean_sequence_weight": 0.06315510720014572,
+      "discordant_pairs": 1139762,
+      "observed_sequence_better_fraction": 0.03199088932601719,
+      "gate_mean_when_sequence_better": 0.03598323464393616,
+      "gate_mean_when_homology_better_or_tied": 0.036963723599910736,
+      "observed_positive_pairs_without_transfer": 9131,
+      "observed_positive_pairs_recovered_at_0_5": 9
+    }
+  },
+  "cellular_component": {
+    "no_hit": {
+      "rows": 1182,
+      "aspect_available": 0,
+      "mean_sequence_weight": 1.0,
+      "discordant_pairs": 0,
+      "observed_sequence_better_fraction": null,
+      "gate_mean_when_sequence_better": null,
+      "gate_mean_when_homology_better_or_tied": null,
+      "observed_positive_pairs_without_transfer": 8412,
+      "observed_positive_pairs_recovered_at_0_5": 3564
+    },
+    "remote_0_30": {
+      "rows": 389,
+      "aspect_available": 337,
+      "mean_sequence_weight": 0.20756842195987701,
+      "discordant_pairs": 55264,
+      "observed_sequence_better_fraction": 0.042848870874348584,
+      "gate_mean_when_sequence_better": 0.08522587269544601,
+      "gate_mean_when_homology_better_or_tied": 0.08772464096546173,
+      "observed_positive_pairs_without_transfer": 1091,
+      "observed_positive_pairs_recovered_at_0_5": 74
+    },
+    "remote_30_50": {
+      "rows": 2339,
+      "aspect_available": 2162,
+      "mean_sequence_weight": 0.13259154558181763,
+      "discordant_pairs": 288104,
+      "observed_sequence_better_fraction": 0.04400147169077833,
+      "gate_mean_when_sequence_better": 0.05875952169299126,
+      "gate_mean_when_homology_better_or_tied": 0.06443333625793457,
+      "observed_positive_pairs_without_transfer": 3981,
+      "observed_positive_pairs_recovered_at_0_5": 253
+    },
+    "intermediate_50_80": {
+      "rows": 3278,
+      "aspect_available": 3170,
+      "mean_sequence_weight": 0.0904000923037529,
+      "discordant_pairs": 425970,
+      "observed_sequence_better_fraction": 0.04310397445829518,
+      "gate_mean_when_sequence_better": 0.056767500936985016,
+      "gate_mean_when_homology_better_or_tied": 0.05924007669091225,
+      "observed_positive_pairs_without_transfer": 3985,
+      "observed_positive_pairs_recovered_at_0_5": 166
+    },
+    "close_partial": {
+      "rows": 1363,
+      "aspect_available": 1322,
+      "mean_sequence_weight": 0.0821642056107521,
+      "discordant_pairs": 241405,
+      "observed_sequence_better_fraction": 0.026540461050931007,
+      "gate_mean_when_sequence_better": 0.05374778434634209,
+      "gate_mean_when_homology_better_or_tied": 0.0527261458337307,
+      "observed_positive_pairs_without_transfer": 1323,
+      "observed_positive_pairs_recovered_at_0_5": 47
+    },
+    "close_covered": {
+      "rows": 1021,
+      "aspect_available": 988,
+      "mean_sequence_weight": 0.08943510800600052,
+      "discordant_pairs": 149013,
+      "observed_sequence_better_fraction": 0.04272781569393275,
+      "gate_mean_when_sequence_better": 0.058801136910915375,
+      "gate_mean_when_homology_better_or_tied": 0.059936173260211945,
+      "observed_positive_pairs_without_transfer": 1528,
+      "observed_positive_pairs_recovered_at_0_5": 32
+    }
+  },
+  "molecular_function": {
+    "no_hit": {
+      "rows": 1182,
+      "aspect_available": 0,
+      "mean_sequence_weight": 1.0,
+      "discordant_pairs": 0,
+      "observed_sequence_better_fraction": null,
+      "gate_mean_when_sequence_better": null,
+      "gate_mean_when_homology_better_or_tied": null,
+      "observed_positive_pairs_without_transfer": 2619,
+      "observed_positive_pairs_recovered_at_0_5": 943
+    },
+    "remote_0_30": {
+      "rows": 389,
+      "aspect_available": 296,
+      "mean_sequence_weight": 0.2696211040019989,
+      "discordant_pairs": 36858,
+      "observed_sequence_better_fraction": 0.026452873188995606,
+      "gate_mean_when_sequence_better": 0.03864290937781334,
+      "gate_mean_when_homology_better_or_tied": 0.04181182011961937,
+      "observed_positive_pairs_without_transfer": 495,
+      "observed_positive_pairs_recovered_at_0_5": 63
+    },
+    "remote_30_50": {
+      "rows": 2339,
+      "aspect_available": 2158,
+      "mean_sequence_weight": 0.10474149882793427,
+      "discordant_pairs": 261407,
+      "observed_sequence_better_fraction": 0.029008404518624215,
+      "gate_mean_when_sequence_better": 0.02760651521384716,
+      "gate_mean_when_homology_better_or_tied": 0.030542146414518356,
+      "observed_positive_pairs_without_transfer": 1950,
+      "observed_positive_pairs_recovered_at_0_5": 128
+    },
+    "intermediate_50_80": {
+      "rows": 3278,
+      "aspect_available": 3131,
+      "mean_sequence_weight": 0.07138323783874512,
+      "discordant_pairs": 382842,
+      "observed_sequence_better_fraction": 0.028570533013619195,
+      "gate_mean_when_sequence_better": 0.025866657495498657,
+      "gate_mean_when_homology_better_or_tied": 0.028274832293391228,
+      "observed_positive_pairs_without_transfer": 2435,
+      "observed_positive_pairs_recovered_at_0_5": 101
+    },
+    "close_partial": {
+      "rows": 1363,
+      "aspect_available": 1289,
+      "mean_sequence_weight": 0.0807425007224083,
+      "discordant_pairs": 140702,
+      "observed_sequence_better_fraction": 0.02140694517490867,
+      "gate_mean_when_sequence_better": 0.027597032487392426,
+      "gate_mean_when_homology_better_or_tied": 0.028270132839679718,
+      "observed_positive_pairs_without_transfer": 824,
+      "observed_positive_pairs_recovered_at_0_5": 24
+    },
+    "close_covered": {
+      "rows": 1021,
+      "aspect_available": 979,
+      "mean_sequence_weight": 0.06643882393836975,
+      "discordant_pairs": 140351,
+      "observed_sequence_better_fraction": 0.02820072532436534,
+      "gate_mean_when_sequence_better": 0.02556084655225277,
+      "gate_mean_when_homology_better_or_tied": 0.026580296456813812,
+      "observed_positive_pairs_without_transfer": 824,
+      "observed_positive_pairs_recovered_at_0_5": 28
+    }
+  }
+}

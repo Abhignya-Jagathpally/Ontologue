@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+source "/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/venv/bin/activate"
+export PATH="/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/bin/mmseqs/bin:/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/bin/diamond:$PATH"
+export ONTOLOGUE_DATA="/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/data"
+export HF_HOME=/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/hf_cache
+export HF_HUB_CACHE="$HF_HOME"
+export HUGGINGFACE_HUB_CACHE="$HF_HOME"
+export TRANSFORMERS_CACHE="$HF_HOME"
+export ANNOTATION_CUTOFF=2023-02-28
+export TOKENIZERS_PARALLELISM=false
+source "/home/aj0486@students.ad.unt.edu/Ontologue/Ontologue/revisions.sh"
+export CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-0}

@@ -1,0 +1,86 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.08601929850364308,
+    "data_loss": 0.08597661523377027,
+    "hierarchy_loss": 4.268332358059989e-05,
+    "validation_loss": 0.075373875901039
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.07054636789120078,
+    "data_loss": 0.07052515292341145,
+    "hierarchy_loss": 2.121493422308461e-05,
+    "validation_loss": 0.07124344558523071
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.06494017760187763,
+    "data_loss": 0.0649139252664293,
+    "hierarchy_loss": 2.6252335251736547e-05,
+    "validation_loss": 0.06857959651777133
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.061255081412142455,
+    "data_loss": 0.06122383189661221,
+    "hierarchy_loss": 3.124955384450305e-05,
+    "validation_loss": 0.06765015667044216
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.05853409822401916,
+    "data_loss": 0.05849765205307184,
+    "hierarchy_loss": 3.644616718204318e-05,
+    "validation_loss": 0.06706333997117066
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.05615799336188127,
+    "data_loss": 0.056117001219805826,
+    "hierarchy_loss": 4.099215391162989e-05,
+    "validation_loss": 0.06654217614700843
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.054255914173230835,
+    "data_loss": 0.0542099923148305,
+    "hierarchy_loss": 4.592184601488786e-05,
+    "validation_loss": 0.06662279071781503
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.05259599305398621,
+    "data_loss": 0.05254573612262476,
+    "hierarchy_loss": 5.025691454722124e-05,
+    "validation_loss": 0.0664085707508467
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.05121054186969317,
+    "data_loss": 0.05115595053994245,
+    "hierarchy_loss": 5.45913222509797e-05,
+    "validation_loss": 0.0666086096654245
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.04995477334507472,
+    "data_loss": 0.04989609109882777,
+    "hierarchy_loss": 5.8682255501062905e-05,
+    "validation_loss": 0.06667701924910875
+  },
+  {
+    "epoch": 11,
+    "train_loss": 0.048844381418930036,
+    "data_loss": 0.048781887197059275,
+    "hierarchy_loss": 6.249421586525127e-05,
+    "validation_loss": 0.06709241851060305
+  },
+  {
+    "epoch": 12,
+    "train_loss": 0.047930477535261536,
+    "data_loss": 0.047864431080425485,
+    "hierarchy_loss": 6.60464652784356e-05,
+    "validation_loss": 0.06729228798088058
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "known_truth_pairs": 219485,
+  "out_of_vocabulary_pairs": 380,
+  "unmapped_raw_terms": 0,
+  "nonoverlap_rows": 7377
+}
