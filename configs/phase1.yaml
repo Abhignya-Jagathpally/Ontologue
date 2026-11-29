@@ -1,0 +1,141 @@
+# CONSOLIDATED config for the Ontologue Phase I pipeline.
+#
+# Replaces the old configs/base.yaml (smoke) / configs/full.yaml (real run)
+# pair with ONE file: shared defaults at the top level, plus a `scenarios`
+# block holding only the deltas each named scenario needs. Per explicit user
+# direction, a smoke test is a nested scenario value in this same YAML, not a
+# second whole file.
+#
+# Usage: pipeline.config.load_config("configs/phase1.yaml", scenario="smoke"|"full"|"full_lora")
+# deep-merges scenarios[<name>] over the top-level defaults below and returns
+# a flat dict shaped exactly like the old base.yaml/full.yaml.
+#
+# Heavy paths point at /mnt/storage (home disk is nearly full) -- see
+# research_workspace/design_notes/ for why.
+
+seed: 42
+device: auto
+
+data:
+  train_source: wanglab/gogpt-training-data      # HuggingFace dataset
+  test_source: wanglab/bioreason-pro-test-data    # HuggingFace dataset
+  extra_train_sources: [wanglab/bioreason-pro-sft-reasoning-data]
+  cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/hf_cache
+  data_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/data
+  embedding_cache_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/cache
+  split:
+    method: mmseqs2_identity_stratified   # reuse Ontologue-PK's proven method
+    identity_bins: [lt30, "30_50", "50_80", ge80, no_hit]   # matches pipeline/data_preprocessing.py's _bin_for_identity
+    allow_random_fallback: false   # smoke overrides this to true -- see scenarios.smoke below
+
+go:
+  obo_path: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/go/go-basic.obo
+
+encoder:
+  backbone: esm2
+  checkpoint: facebook/esm2_t12_35M_UR50D   # smallest rung of the capacity ladder first
+  frozen: true
+  peft: null   # set via scenarios.full_lora below, or any overlay that fills encoder.peft
+
+model:
+  head: instruction_text2text
+  decoder_checkpoint: google/flan-t5-small
+  bidirectional: true   # must support seq->GO and GO->seq
+
+train:
+  batch_size: 256   # real-run default; smoke overrides down to 8
+  epochs: 3
+  lr: 1.0e-4
+  encoder_lr: 1.0e-4
+  forward_head_lr: 5.0e-5
+  # Mini-batch size for the two training loops that run the ESM2 encoder
+  # itself with gradients enabled (pipeline/train.py's
+  # _train_joint_lora_mean_pool / _train_sparse_term_local_head, active
+  # whenever encoder.peft is set and raw sequences are available) --
+  # deliberately NOT train.batch_size (256, tuned for the cheap
+  # frozen-embedding linear-probe path). See
+  # research_workspace/design_notes/LORA_OOM_FIX.md: reusing
+  # train.batch_size=256 here held a real gradient-attached ESM2 forward
+  # pass's activations for 256 sequences at once (and, before that fix,
+  # accumulated across the ENTIRE training split with no backward ever
+  # freeing them) and OOM'd a 93GB H100. 16 is a conservative choice -- see
+  # pipeline/train.py's DEFAULT_LORA_MICRO_BATCH_SIZE comment for the
+  # back-of-envelope memory estimate at max_sequence_length=1022.
+  lora_micro_batch_size: 16
+  optimizer: adamw
+  imbalance:
+    method: class_balanced
+    cb_beta: 0.999
+
+eval:
+  metrics: [fmax, smin, aupr, auc, mcc]
+  baselines: [mean_pool, triv3, gogpt]   # mandatory -- see GUARDRAILS.md
+  cafaeval: true
+
+scenarios:
+  smoke:
+    # Fast plumbing check only (debug_max_rows caps both splits to 200 rows),
+    # NEVER a real result. For a real run, use the `full` scenario.
+    experiment_name: phase1_smoke
+    data:
+      debug_max_rows: 200   # smoke-test cap; removed for a real run
+      split:
+        allow_random_fallback: true
+    train:
+      batch_size: 8
+      epochs: 1
+      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_smoke
+
+  full:
+    # REAL-RUN scenario -- uses the full wanglab/gogpt-training-data
+    # (~120k rows) and wanglab/bioreason-pro-test-data (~8.6k rows) datasets,
+    # no debug_max_rows cap. This is the scenario whose numbers are allowed
+    # to be reported as results; `smoke` is a plumbing check only.
+    experiment_name: phase1_full
+    data:
+      debug_max_rows: null   # no cap -- use every real row
+    train:
+      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full
+
+  full_lora:
+    # Same real-run data as `full`, but with LoRA applied to the ESM2
+    # encoder (pipeline/esm_encoder.py's _apply_lora) instead of a fully
+    # frozen backbone.
+    experiment_name: phase1_full_lora
+    data:
+      debug_max_rows: null
+    encoder:
+      peft:
+        target_modules: [query, value]
+        r: 8
+        lora_alpha: 8
+    train:
+      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full_lora
+
+  lora_debug:
+    # Stress-test for the LoRA memory path at PRODUCTION-REALISTIC batch
+    # memory footprint, but capped to a small row count so it runs in
+    # minutes -- see research_workspace/design_notes/LORA_OOM_FIX.md.
+    # Unlike `smoke` (which also overrides train.batch_size down to 8 and
+    # therefore never exercised the real memory blowup that caused the
+    # Stage 4 CUDA OOM on `full_lora`), this scenario deliberately does NOT
+    # touch train.lora_micro_batch_size or encoder.max_sequence_length --
+    # it inherits the real top-level defaults (lora_micro_batch_size=16,
+    # max_sequence_length=1022) so the joint-LoRA/STLE training loops run
+    # at the exact per-batch memory footprint a real `full_lora` run will
+    # use. Only debug_max_rows is small (500 -- bigger than smoke's 200, so
+    # several full lora_micro_batch_size mini-batches actually run per
+    # epoch, a meaningful stress test, not just one).
+    experiment_name: phase1_lora_debug
+    data:
+      debug_max_rows: 500
+      split:
+        allow_random_fallback: true   # tiny row count -- same safety margin as smoke
+    encoder:
+      peft:
+        target_modules: [query, value]
+        r: 8
+        lora_alpha: 8
+    train:
+      epochs: 1
+      output_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_lora_debug

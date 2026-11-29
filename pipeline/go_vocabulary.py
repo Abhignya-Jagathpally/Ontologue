@@ -32,9 +32,12 @@ def _build_synthetic_go_graph() -> Dict[str, Any]:
     terms = set(_SYNTHETIC_PARENTS.keys())
     n_edges = sum(len(parents) for parents in _SYNTHETIC_PARENTS.values())
     print(f"[go_vocabulary] Synthetic hierarchy: {len(terms)} GO terms, {n_edges} parent edges")
+    names = {term_id: f"synthetic term {term_id}" for term_id in _SYNTHETIC_PARENTS}
     return {
         "terms": terms,
         "parents": {term: list(parents) for term, parents in _SYNTHETIC_PARENTS.items()},
+        "names": names,
+        "defs": {term_id: "" for term_id in _SYNTHETIC_PARENTS},
         "synthetic": True,
     }
 
@@ -43,11 +46,15 @@ def _build_graph_from_godag(godag: Any) -> Dict[str, Any]:
     """Flatten a goatools GODag object into our plain dict representation."""
     terms = set(godag.keys())
     parents: Dict[str, List[str]] = {}
+    names: Dict[str, str] = {}
+    defs: Dict[str, str] = {}
     for term_id, term in godag.items():
         parents[term_id] = [p.id for p in getattr(term, "parents", [])]
+        names[term_id] = getattr(term, "name", "") or ""
+        defs[term_id] = getattr(term, "defn", "") or ""
     n_edges = sum(len(p) for p in parents.values())
     print(f"[go_vocabulary] Loaded real GO DAG: {len(terms)} GO terms, {n_edges} parent edges")
-    return {"terms": terms, "parents": parents, "synthetic": False}
+    return {"terms": terms, "parents": parents, "names": names, "defs": defs, "synthetic": False}
 
 
 def load_go_graph(cfg: dict) -> dict:
