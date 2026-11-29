@@ -228,7 +228,7 @@ def train_namespace(cfg, bundle, hb, model_bundle, ns, *, device, embed_root) ->
                 "residue_dim": residue_dim, "pooled_dim": pooled_dim,
             }, best_path)
             print(f"[train] {ns} saved best -> {best_path}")
-    else:
+        else:
             stale += 1
             if stale >= patience:
                 print(f"[train] {ns} early stop at epoch {epoch}")
