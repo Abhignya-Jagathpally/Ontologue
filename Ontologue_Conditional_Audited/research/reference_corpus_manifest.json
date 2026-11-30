@@ -1,0 +1,17 @@
+{
+  "config": {
+    "coverage": 0.8,
+    "fraction": 0.08,
+    "identity": 0.3,
+    "minimum_partition": 1000,
+    "ontology": "/home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/go-basic_gogpt.obo",
+    "ontology_sha256": "0c0062efbb1b199a6a54e62c0c48ff0038d39173aecc7edfab66a20090d5ec2d",
+    "revision": "26c5b0c34a8a416b13f10dc8e2801192d2b9c941",
+    "seed": 17,
+    "threads": 16
+  },
+  "historical_manifest_sha256": "a18d2bd292b76e788699bb9abd9c5614c50e83a6b25781a0f10c6ec765036ebd",
+  "ontology_sha256": "0c0062efbb1b199a6a54e62c0c48ff0038d39173aecc7edfab66a20090d5ec2d",
+  "quality_sha256": "c04960cb8801132e9852d8f58eac12b1e97463c5111755f18998b85fcfe5e507",
+  "rows_sha256": "9b33ff504f6571ebc4f98ab394f3c409629f507b417963ba773bb672398ee678"
+}

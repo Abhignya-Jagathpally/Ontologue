@@ -1,0 +1,12 @@
+{
+  "benchmark": "wanglab/bioreason-pro-v2 proteins_extra/test",
+  "revision": "26c5b0c34a8a416b13f10dc8e2801192d2b9c941",
+  "n_proteins": 6112,
+  "gogpt_checkpoint": "ep75",
+  "gogpt_score_policy": "binary 1.000 on published term sets (no calibrated probabilities)",
+  "ontologue_winner": "bce-17",
+  "ontologue_pred_sha256": "51415d03291c692bc3b1cfd20e8c9b0175d6ae492ff11dbfc7576254d914071b",
+  "gogpt_pred_sha256": "0909c76b2331a7fa9413a4c99be6fec89b25a016c79b919773d9193460aa6642",
+  "gogpt_pred_rows": 287605,
+  "scope": "matched cohort descriptive comparison; temporal fairness NOT established; not SOTA"
+}

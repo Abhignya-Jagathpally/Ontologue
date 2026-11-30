@@ -1,0 +1,34 @@
+reference_run: ${ONTOLOGUE_REFERENCE_RUN}
+output: ${ONTOLOGUE_WORK}/conditional-01
+cache: ${ONTOLOGUE_WORK}/conditional-cache
+biological_manifest: null
+biology_mode: required
+minimum_channel_records: 20
+minimum_free_gib: 5
+device: cuda
+seed: 17
+seeds: [17, 29, 43]
+max_development_groups: null
+parity_queries: 64
+proposal_folds: 3
+text_encoder:
+  name: microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext
+  revision: ${ONTOLOGUE_TEXT_REVISION}
+residue_dim: 1280
+rank: 96
+adapter_rank: 16
+local_terms_per_aspect: 48
+candidate_chunk: 16
+profile_cache_size: 32
+batch: 4
+epochs: 6
+lr: 0.0003
+alpha: 2.0
+min_support: 2
+min_positions: 8
+export_top: 1500
+export_min: 0.01
+min_delta: 0.005
+bootstrap: 4000
+site_experiment: true
+site_weight: 0.001

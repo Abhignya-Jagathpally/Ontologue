@@ -1,0 +1,5 @@
+topic	pointer	status
+PU-GO	https://academic.oup.com/bioinformatics/article/40/Supplement_1/i401/7700893	used_as_anchor_architecture
+BioReason-Pro-2	https://github.com/NVIDIA-BioNeMo/BioReason-Pro-2	diagnostic_benchmark
+GOAlpha	https://github.com/ZhuLab-Fudan/GOAlpha	blocked_docker
+CAFA6	https://www.kaggle.com/competitions/cafa-6-protein-function-prediction	IA_not_bundled

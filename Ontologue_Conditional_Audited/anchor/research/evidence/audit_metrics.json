@@ -1,0 +1,65 @@
+{
+  "bce-17": {
+    "BP": {
+      "fixed_f": 0.35162878440945666,
+      "ia_fmax_descriptive": 0.351998196071715,
+      "n": 7804,
+      "threshold": 0.19
+    },
+    "CC": {
+      "fixed_f": 0.5608764668964158,
+      "ia_fmax_descriptive": 0.5619044799273929,
+      "n": 8232,
+      "threshold": 0.32
+    },
+    "MF": {
+      "fixed_f": 0.5913847360177864,
+      "ia_fmax_descriptive": 0.5913847360177864,
+      "n": 6859,
+      "threshold": 0.37
+    },
+    "mean_fixed_f": 0.5012966624412196
+  },
+  "frequency": {
+    "BP": {
+      "fixed_f": 0.23077892553378848,
+      "ia_fmax_descriptive": 0.23077892553378848,
+      "n": 7804,
+      "threshold": 0.12
+    },
+    "CC": {
+      "fixed_f": 0.3577898190191819,
+      "ia_fmax_descriptive": 0.3577898190191819,
+      "n": 8232,
+      "threshold": 0.18000000000000002
+    },
+    "MF": {
+      "fixed_f": 0.3928794727148285,
+      "ia_fmax_descriptive": 0.3928794727148285,
+      "n": 6859,
+      "threshold": 0.33
+    },
+    "mean_fixed_f": 0.327149405755933
+  },
+  "sharp-vote": {
+    "BP": {
+      "fixed_f": 0.3393265066198118,
+      "ia_fmax_descriptive": 0.3398661624954739,
+      "n": 7804,
+      "threshold": 0.32
+    },
+    "CC": {
+      "fixed_f": 0.4758560482001924,
+      "ia_fmax_descriptive": 0.4771170672039883,
+      "n": 8232,
+      "threshold": 0.42000000000000004
+    },
+    "MF": {
+      "fixed_f": 0.521698868951807,
+      "ia_fmax_descriptive": 0.5218107733779749,
+      "n": 6859,
+      "threshold": 0.32
+    },
+    "mean_fixed_f": 0.4456271412572704
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "bce-17": {
+    "BP": {
+      "exact_set_accuracy_fixed": 0.00012813941568426448,
+      "jaccard_fixed": 0.22306070150052254,
+      "macro_aupr_observed": 0.058370367818928626,
+      "macro_auroc_observed": 0.5940503560547232,
+      "mcc_fixed": 0.3599318781676997,
+      "micro_aupr_observed": 0.29030402791536714,
+      "micro_auroc_observed": 0.8852287253864615,
+      "n": 7804,
+      "pair_accuracy_fixed": 0.9982999617466628,
+      "terms": 27941,
+      "threshold": 0.19
+    },
+    "CC": {
+      "exact_set_accuracy_fixed": 0.07252186588921283,
+      "jaccard_fixed": 0.4910964321047706,
+      "macro_aupr_observed": 0.13766027552868768,
+      "macro_auroc_observed": 0.6550502047022473,
+      "mcc_fixed": 0.6140701157558281,
+      "micro_aupr_observed": 0.6524124720046258,
+      "micro_auroc_observed": 0.9541885324276815,
+      "n": 8232,
+      "pair_accuracy_fixed": 0.9978238096680674,
+      "terms": 4042,
+      "threshold": 0.32
+    },
+    "MF": {
+      "exact_set_accuracy_fixed": 0.15643679836710891,
+      "jaccard_fixed": 0.4791429684403939,
+      "macro_aupr_observed": 0.20323339881615896,
+      "macro_auroc_observed": 0.6732922593670566,
+      "mcc_fixed": 0.5684763468796835,
+      "micro_aupr_observed": 0.5400968030403827,
+      "micro_auroc_observed": 0.9157890751355688,
+      "n": 6859,
+      "pair_accuracy_fixed": 0.9994738501736878,
+      "terms": 11262,
+      "threshold": 0.37
+    }
+  },
+  "frequency": {
+    "BP": {
+      "exact_set_accuracy_fixed": 0.0,
+      "jaccard_fixed": 0.12717773894969994,
+      "macro_aupr_observed": 0.0032691125362667843,
+      "macro_auroc_observed": 0.5,
+      "mcc_fixed": 0.2369989874717957,
+      "micro_aupr_observed": 0.14824316113148203,
+      "micro_auroc_observed": 0.8445793006564078,
+      "n": 7804,
+      "pair_accuracy_fixed": 0.9976519498846612,
+      "terms": 27941,
+      "threshold": 0.12
+    },
+    "CC": {
+      "exact_set_accuracy_fixed": 0.0,
+      "jaccard_fixed": 0.3540378010769956,
+      "macro_aupr_observed": 0.007558012009102791,
+      "macro_auroc_observed": 0.5,
+      "mcc_fixed": 0.4954251625044874,
+      "micro_aupr_observed": 0.46532289917217384,
+      "micro_auroc_observed": 0.9179318005202476,
+      "n": 8232,
+      "pair_accuracy_fixed": 0.9971271943427827,
+      "terms": 4042,
+      "threshold": 0.18000000000000002
+    },
+    "MF": {
+      "exact_set_accuracy_fixed": 0.24274675608689314,
+      "jaccard_fixed": 0.3704209808198566,
+      "macro_aupr_observed": 0.0030964934155691035,
+      "macro_auroc_observed": 0.5,
+      "mcc_fixed": 0.35679818820141807,
+      "micro_aupr_observed": 0.23420032269716543,
+      "micro_auroc_observed": 0.8503642608133076,
+      "n": 6859,
+      "pair_accuracy_fixed": 0.9993921372660854,
+      "terms": 11262,
+      "threshold": 0.33
+    }
+  },
+  "sharp-vote": {
+    "BP": {
+      "exact_set_accuracy_fixed": 0.0761148129164531,
+      "jaccard_fixed": 0.22138276463216147,
+      "macro_aupr_observed": 0.0980533648379321,
+      "macro_auroc_observed": 0.5842281674179336,
+      "mcc_fixed": 0.33249157074023616,
+      "micro_aupr_observed": 0.19735706678827747,
+      "micro_auroc_observed": 0.7334179601318791,
+      "n": 7804,
+      "pair_accuracy_fixed": 0.9983149444413065,
+      "terms": 27941,
+      "threshold": 0.32
+    },
+    "CC": {
+      "exact_set_accuracy_fixed": 0.14042759961127307,
+      "jaccard_fixed": 0.38576422460438825,
+      "macro_aupr_observed": 0.13913842031430515,
+      "macro_auroc_observed": 0.6098106032002819,
+      "mcc_fixed": 0.5307266798339856,
+      "micro_aupr_observed": 0.40768395130314067,
+      "micro_auroc_observed": 0.7920286928571213,
+      "n": 8232,
+      "pair_accuracy_fixed": 0.9975581347262875,
+      "terms": 4042,
+      "threshold": 0.42000000000000004
+    },
+    "MF": {
+      "exact_set_accuracy_fixed": 0.1358798658696603,
+      "jaccard_fixed": 0.3715894658694417,
+      "macro_aupr_observed": 0.25968295259323443,
+      "macro_auroc_observed": 0.6906378255224392,
+      "mcc_fixed": 0.5187458966823335,
+      "micro_aupr_observed": 0.39529647190292155,
+      "micro_auroc_observed": 0.8140563741418123,
+      "n": 6859,
+      "pair_accuracy_fixed": 0.9993682396064794,
+      "terms": 11262,
+      "threshold": 0.32
+    }
+  }
+}

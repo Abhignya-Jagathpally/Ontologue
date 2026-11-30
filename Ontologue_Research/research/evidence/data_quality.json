@@ -1,0 +1,76 @@
+{
+  "annotation_provenance": {
+    "base_pairs": 4362269,
+    "direct_NOT_terms": 312,
+    "gaf_statistics": {
+      "accession_matched": 167685,
+      "context_or_isoform_or_type_excluded": 3332,
+      "eligible_rows": 163661
+    },
+    "note": "Evidence relations collapsed conservatively; annotation date is not necessarily experimental date.",
+    "restricted": false,
+    "sequence_exact_matches": 75063,
+    "status": "archived_GAF_crosscheck",
+    "verified_pairs": 238035
+  },
+  "base": {
+    "base.input": 120143,
+    "base.no_nonroot_label": 0,
+    "base.unique_accessions": 120143,
+    "base.unique_sequences": 117884,
+    "historical_test.input": 8630,
+    "historical_test.no_nonroot_label": 0,
+    "historical_test.unique_accessions": 8630,
+    "historical_test.unique_sequences": 8528
+  },
+  "evidence": {
+    "conservation": {
+      "denominator": 120143,
+      "matched": 0,
+      "status": "missing"
+    },
+    "sites": {
+      "denominator": 120143,
+      "matched": 2519,
+      "sha256": "a0ec21383ea7415f52d908b0d23fe143c7ac9bac8a6b6de29c2d5b42a660d018",
+      "source_rows": 2519,
+      "status": "present"
+    },
+    "structure": {
+      "denominator": 120143,
+      "matched": 0,
+      "status": "missing"
+    }
+  },
+  "evidence_by_partition": {
+    "audit": {
+      "conservation": 0,
+      "sites": 0,
+      "structure": 0
+    },
+    "train": {
+      "conservation": 0,
+      "sites": 2519,
+      "structure": 0
+    },
+    "validation": {
+      "conservation": 0,
+      "sites": 0,
+      "structure": 0
+    }
+  },
+  "historical_nonoverlap": 7377,
+  "historical_overlap_accessions": 673,
+  "historical_overlap_sequences": 1242,
+  "limitations": [
+    "See annotation_provenance for the distinction between supplied and archived-GAF verified labels.",
+    "Cluster assignment alone is not an exhaustive cross-split alignment audit.",
+    "Historical test is descriptive only.",
+    "Evidence is attached for audit/auxiliary supervision, never used as query input by the sequence model."
+  ],
+  "partitions": {
+    "audit": 11996,
+    "train": 95956,
+    "validation": 12191
+  }
+}

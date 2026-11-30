@@ -1,0 +1,15 @@
+runtime: ${ONTOLOGUE_RUNTIME}
+contemporary_run: ${ONTOLOGUE_WORK}/contemporary-01
+output: ${ONTOLOGUE_WORK}/refinement-01
+prepared: ${ONTOLOGUE_WORK}/contemporary-01/prepared
+features: ${ONTOLOGUE_WORK}/contemporary-01/features
+fit: ${ONTOLOGUE_WORK}/contemporary-01/fit
+policy_lock: ${ONTOLOGUE_WORK}/contemporary-01/policy_lock.json
+anchor_name: dgpro-max
+device: cuda
+seed: 17
+train_fit_proteins: 2048
+validation_eval_proteins: 4096
+min_term_count: 25
+feature_dim: 8
+minimum_free_gib: 5

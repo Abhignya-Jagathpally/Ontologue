@@ -1,0 +1,8 @@
+numpy
+scipy
+pandas
+PyYAML
+torch
+scikit-learn
+transformers
+huggingface_hub

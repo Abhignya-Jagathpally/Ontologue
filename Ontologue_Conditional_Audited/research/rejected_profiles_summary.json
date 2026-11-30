@@ -1,0 +1,6 @@
+{
+  "terms": 11989,
+  "feature_dim": 8,
+  "reliable_terms": 11986,
+  "min_term_count": 25
+}

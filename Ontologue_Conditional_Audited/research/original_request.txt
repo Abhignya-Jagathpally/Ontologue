@@ -1,0 +1,64 @@
+Critically evaluate [https://github.com/Abhignya-Jagathpally/Ontologue](https://github.com/Abhignya-Jagathpally/Ontologue) harnessing agents, to solve the protein function prediction with hierarchical GOs, making sure the code reflects the style similar to [https://github.com/ColinFX/Prot2Text-V2/tree/main](https://github.com/ColinFX/Prot2Text-V2/tree/main), the same way of classes being written and called, and with a main.py in the root directory, calling all the components of the pipeline connecting with the yaml, configs, jsons, and other nessecery as when in spark submit at shell script and controlling the logical flow, with appropriate print statements before and after change of data at every point, if you think you cannot write the code like it is in the repo(neat, clean, and organised), find relavent classes from other github repos and copy paste accordingly but strictly make sure of including print statements at every point and step. make sure its a thorough end to end useful study with a well engineered model supported by literature and logically implemented with critical out of box innovative thinking by PhD Computational biology researcher working on protein function prediction!
+
+making sure to generate a code repo as a PhD researcher in computaional biology space collaborating with researchers from mathematics and biology in a well structured and engineered format for the proposed model that has to look exactly andrej karpathy style coded, keeping the code clean neat structured following the best practices as mentioned multiple times by now, neatly organised into classes, methods, inheritance, polymorphism, encapsulation, abstraction, with out obvious AI slop code and comments like # noqa: E402, and optimally suitable names, that reflect the flow of the proposed model instead of just interlabelgo and such, making sure the model makes sense to the community not just a needle a in the haystack
+
+STRICTLY NO HALLUCINATION, making sure everything is factual and evidence based
+
+with some of the below and the following repos being the reference for the context&#x20;
+
+[https://github.com/Abhignya-Jagathpally/PFA](https://github.com/Abhignya-Jagathpally/PFA), and [https://github.com/Abhignya-Jagathpally/ProteinGO](https://github.com/Abhignya-Jagathpally/ProteinGO)
+
+'‘’\
+&#x20;this certainly is a vital caveat I want to debug deeply and correctly, investigating and addressing what exactly is happening, and try wrapping this project for good, with best performing results beating the SOTA models, making sure to parallelise and optimize the runs, and making sure the proposed model wins, with its novel logic, considering all the intricate details as into consideration for designing it as intended!
+
+making sure its easy to run atleast the next time
+
+Also consulting the design/ architectural expert to see if the proposed model could be further optimised without jeoprodising its performance and novelty, indeed making it more unique,approaching it logically and algorithmically, making sure the science sciences!
+
+maybe first by running a small sample, check and see by interpreting the results results printed from the print statementsof the code, and if its promising forsure then proceeding
+
+Ultimately making sure the proposed model beats SOTA, GO-GPT and all the other rest of the models, not just in fmax, but in accuracy, aupr, smin, and all the other required metrics
+
+ also like per residue attention, making sure the results are correctly interprepreted based on the exact logic of algorithm transpatently, comparing with SOTA including all the relavent mentioned in bib.txt
+
+and as mentioned in the goal.md making sure align with The Ultimate Guide to Fine-Tuning LLMs from Basics to Breakthroughs: An Exhaustive Review of Technologies, Research, Best Practices, Applied Research Challenges and Opportunities @ [https://arxiv.org/html/2408.13296v1](https://arxiv.org/html/2408.13296v1)\
+&#x20;\
+&#x20;also accounted for the previous proposed Ontologue pipelins and the PFA repo\
+&#x20;\
+&#x20;I donot want you to just simply add code, indeed replace it with logic not needed, so technically start with thorough planning and then proceed\
+&#x20;\
+&#x20;See the way I look at it is quite simple, just make sure to retain the logic from the previous HiGOv2, thats actually enabling its better performance, and investigate what could be worked on to push it to whats exected, its just the right amalgemation, give it a thought!!\
+&#x20;\
+&#x20;make sure not to make the repo into a AI slop!!\
+&#x20;\
+&#x20;see the reasing could be internal for our and code interpretation but that not the requirement for the pipiline as it is for the bioreason pro! I want to have a benchmark data that high quality in the worl of Protein function prediction, to understand the laguage, so since the go-gpt training data is latest and clean, planned on using it, along with some additional researched columns as specified in the @ectended_Data_Table.txt. Now speaking of the pipeline itself, since HiGO-R2 had good performance on certain aspects, investigate thoroughly and extract the logic, and map to whats discussed in @goal.md , while making sure to have a sound knowledge of all the previous runs and not to mention the \~30hr runs, to avoid stepping into pitfalls, in designing a novel pipeline paying the required attention to all the intricate details, factually based by having the knowledge learned from the papers read that are listed @ bib.txt, strictly without hallucinating and not missing the points, for a model that beats SOTA, start planning accordingly, harnessing agents as required making sure they are PhD cader researchers from computational biology as mentioned earlier, leveraging perfect architectural design with most value added deep learning techniques, that are evidence based, measurable, and interpretable. Do not reinvent the wheel, make sure its helpful to the community in advancing with properly engineering novelty, not just another needle in the haystack. And no kidding around be serious and professional, use multiple worktrees as needed, and keep the code clean and not a slop, following neat AI/ML engineer practices.\
+&#x20;\
+&#x20;if no SOTA claim, restart the /loop again starting with debugging where the losses are not adding up, planning on what could be the reason and how should it be most optimally addressed\
+&#x20;\
+&#x20;let me know if you need a HF token, to understand the algorithms on hugging face and github?\
+&#x20;\
+&#x20;so what all algorithms have you considered prior to proposing the novel logic for the current pipeline/model?\
+&#x20;\
+&#x20;and what all components from what algorithms have you actually used?\
+&#x20;\
+&#x20;I donot see any named algorithms in the Live metric path\
+&#x20;\
+&#x20;so that typically means the reason the performance scores are low is because you are only taking circles on what I have built, disrespectfully not considering the earlier proposed algorithms that are actually useful ! and just like I mentioned trying to reinvent the wheel, and wasting the time and resources. Okay atleast starting now, I want you to consider the prior proposed algorithms, that address the shortccoming of the cases that the model now is facing, doing a thorough research on the supporting literature and the algorithms parallelly, to understand what components of the algorithms, or the logic actually could be useful in the current scenario, and I mentioned that instead of just blindly considering the entirety of the internet, it would be helpful to narroe down the search to text to text and finetuning\
+&#x20;\
+&#x20;So heres another caveat, I want you to start by considering whats already there, just maybe priotize the ones that I listed(strictly only if they proove to be the ones best fit for the case and would actually add value) not to forget and miss the other rest of the other alorithms and papers from  ICML and ICLR and other sister venue papers Neurips and the rest from recent two years prioritized, then the last 5 years and not to miss significantly important foundational papers no matter when they where. publised and the works of pioneering authors in the filed of protein and computaional biology\
+&#x20;\
+&#x20;Also first start by framing the problem mathematically, then divide to the granularity as considered optimal, making sure  it makes sense scientifically backed by biology and also critically scrutinise the components already in the pipeline and inhouse, if any other algorithm is proven to be a better substitute go ahead! \
+&#x20;\
+&#x20;proceed but do not forget, the ultimate goal is a useful novel model for the community advancing the science, so the contributions gotta be novel, well triangulated emperical testing and metrics as in the goal.md. And as an agent I expect you to keep a track and match the patterns at multiple levels of local and global granularity. Playing a perfect role of an organic researcher\
+&#x20;\
+&#x20;okay so heres the thing only get back to me once everythings ready and run end to end\
+&#x20;\
+&#x20;how does the pipeline now look like and what all algorithms have you considered for proposing the novel logic for the current updated pipeline/model? does its performance beat the SOTA?\
+&#x20;\
+&#x20;but I asked to keep the loop going until the proposed model beats SOTA, restart it now please! with a direction towards 1) either find better optimal parts of algorithms by finding best fit cutting edge by replacing the current or logically optimise the inherited ones very carefully (which itself should result in one of the novel contributions)\
+&#x20;\
+&#x20;does the proposed pipeline beat SOTA? with HiGO-R2 in the pipeline and no spaceland(see the flatland preference was only to find a different perception to look at for a novel outof the box lead for a breakthrogh! ), whats the next then to dot the is and dash the ts? If I now finally have to propose a breakthrough based on goal.md, if I need to package the code similar to [https://huggingface.co/blog/AmelieSchreiber/esmbind](https://huggingface.co/blog/AmelieSchreiber/esmbind), and [https://github.com/microsoft/LoRA](https://github.com/microsoft/LoRA) , and [https://github.com/ColinFX/Prot2Text-V2/tree/main](https://github.com/ColinFX/Prot2Text-V2/tree/main) , in a version that says the proposed model is better than the SOTA, with not just the [https://huggingface.co/datasets/wanglab/gogpt-training-data](https://huggingface.co/datasets/wanglab/gogpt-training-data) and  [https://huggingface.co/datasets/wanglab/bioreason-pro-test-data](https://huggingface.co/datasets/wanglab/bioreason-pro-test-data) data; That reminds me whats the data considered apart from these, and yeah donot forget I clearly specified the work should be a PhD level, all the subpar work does not just count!\
+&#x20;\
+&#x20;no, rethink the plan for data, starting with readaing bib.txt, latest CAFA models(both top 10 models in the competition and published work)  closely following the instructions from goal.md, to consider  [https://huggingface.co/datasets/wanglab/gogpt-training-data](https://huggingface.co/datasets/wanglab/gogpt-training-data) as base table, then integrate/merge/join the columns listed with the sources in /home/aj0486@students.ad.unt.edu/Ontologue/ectended_Data_Table.txt based on the protein_id, or name. then proceed organically, inspecting the quantified values at each transformation, for a scientific conceptual gramework that is revolutionary, carefully desinging with a perfect amalgamation of both inhouse and published classes/packages/algorithms resulting in a perfectly simple novel algorithm, straight out of fundamentals, solving the problem both mathematically and computationally beating the SOTA, planning very systematically. If needed refer to the example @ [https://www.kaggle.com/competitions/cafa-6-protein-function-prediction/writeups/1st-place-solution-for-the-cafa-6-protein-function](https://www.kaggle.com/competitions/cafa-6-protein-function-prediction/writeups/1st-place-solution-for-the-cafa-6-protein-function) , when every component is well justified. Also if needed read the entire history here, to understand my requirement, and just focus on producing my version of [https://www.kaggle.com/competitions/cafa-6-protein-function-prediction/writeups/1st-place-solution-for-the-cafa-6-protein-function](https://www.kaggle.com/competitions/cafa-6-protein-function-prediction/writeups/1st-place-solution-for-the-cafa-6-protein-function) , strictly aligning to goal.md, following a closed loop of understanding, planning, executing, testing and validating. considering all the hours of work spent until as important gaurdrails, beating SOTA, with parallel and optimised code fundamentally understanding the language of protein through hirarchical GOs\
+&#x20;\
+&#x20;‘’'

@@ -1,0 +1,50 @@
+{
+  "coverage": 0.8,
+  "groups": 58952,
+  "identity": 0.3,
+  "limitation": "Heuristic search, not exhaustive homology proof; previously accessed external benchmark excluded only by ID and exact sequence.",
+  "rounds": [
+    {
+      "counts": {
+        "audit": 14783,
+        "train": 154734,
+        "validation": 15136
+      },
+      "groups_to_move": 382,
+      "hits": {
+        "audit-train": 1560,
+        "audit-validation": 107,
+        "validation-train": 17551
+      },
+      "round": 0
+    },
+    {
+      "counts": {
+        "audit": 11926,
+        "train": 161170,
+        "validation": 11557
+      },
+      "groups_to_move": 6,
+      "hits": {
+        "audit-train": 3,
+        "audit-validation": 0,
+        "validation-train": 7
+      },
+      "round": 1
+    },
+    {
+      "counts": {
+        "audit": 11912,
+        "train": 161197,
+        "validation": 11544
+      },
+      "groups_to_move": 0,
+      "hits": {
+        "audit-train": 0,
+        "audit-validation": 0,
+        "validation-train": 0
+      },
+      "round": 2
+    }
+  ]
+}

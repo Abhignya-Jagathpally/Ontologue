@@ -1,0 +1,41 @@
+requirement	implementation_status	evidence_or_limitation
+Original goal.md bib.txt extended table preserved	preserved_in_original_repo	No edits to GitHub; exact uploaded brief retained; not claiming exhaustive review
+Single root main.py YAML shell pipeline	implemented	main.py configs/conditional.yaml scripts/run.sh
+Native DGPRO ESM2 HiGO-R2 and raw embedding KNN	implemented_reuse	Verified 16 source hashes; actual H100 artifacts needed
+Contemporary GO-GPT BioReason-Pro corpus	implemented_reuse	161197 training references from successful run; 58155 empty-label records not adjudicated
+Training data quality provenance aliases dates domain family	partial	Historical locked corpus and cluster separation; incomplete provenance remediation
+Aligned residues and parent profiles	implemented_local_tests	BTOP exact mapping; matched identity coverage strata; no domain or taxonomy matching
+Full GO vocabulary independent scoring	implemented_local_tests	Finite logits for unsupported terms, local candidates without injecting truth
+Function-conditioned local adaptation	implemented_local_tests	Shared low-rank key modulation; not full encoder PEFT or demonstrated novelty
+Structure contacts distances	implemented_ingestion	Exact full-length PDB CA coordinate parser and sparse contact graph; archive acquisition and real coverage unverified
+MSA conservation	implemented_ingestion	Reference-only matched aligned FASTA parser; acquisition/MAFFT/MMseqs workflow not completed
+M-CSA BioLiP2 active and ligand sites	partial	Verified-position manifest importer and positive term-site attention supervision; native archive parsing and actual independent evidence absent
+Physicochemistry localization	partial	Hydropathy charge polarity and local hydropathy; no validated SignalP/TM predictor
+Molecular dynamics	incomplete	No case studies or simulations
+Pretrained GO language	partial	Biomedical text features and matched shuffled-text control; no native aligned ProtST/ProtNote checkpoint
+Conditional log-score comparison	implemented_local_tests	Held-out observed-label BCE difference, not true CMI
+Hierarchy consistency and frontier	implemented_local_tests	Native max closure, calibration-fitted cardinality control, not autoregressive frontier model
+Reverse retrieval	implemented_local_tests	GO rank of scored FASTA proteins; no generation or free text retrieval
+Independent interpretation	partial	Attention and term-linked site target objective; no independent site AUPRC or perturbation report
+Training development leakage	implemented_reuse	Disjoint historical training; fit/cal/screen group split; grouped OOF candidate generation; full corpus cross-fitting not implemented
+Negative controls	implemented_local_tests	Context unconditioned local-only shuffled text residues annotation sets; corrected text control preserves biological features; full biological matching incomplete
+Multi-seed replication	implemented_config	Three seeds configured; no real run completed
+All predictive metrics	partial	Native CAFA and extended metrics plus observed-label calibration, rare-term AUPR and identity/organism diagnostics; no independent biological/representation suite; diagnostics not part of strict gate
+External matched evaluation	implemented_unverified_runtime	Registered native scored files only, no native execution; eligibility attestation not proof
+Complete top10 CAFA6 and bib.txt native comparisons	incomplete	No exhaustive review/reproduction; GOAlpha remains blocked
+Temporal F1-650M acquisition learning	incomplete	Historical records retained; dated cohort builder implemented; prior-masked forecasting head and archived model training absent
+All fine-tuning survey cases	incomplete	No full/partial encoder tuning, LoRA QLoRA prefix prompt RLHF DPO RLAIF RAFT quantization pruning matrix
+Instruction tuning and generation	incomplete	No actual trained autoregressive functional language or de novo sequence generator
+No synthetic primary training	implemented	Only mathematical/software fixtures are synthetic
+Computational optimization	partial	Frozen caches, sparse contacts and profile caches, chunked local attention; no distributed scheduler orchestration
+Independent real full run and novelty	unestablished	CPU fixtures only; real DIAMOND cafaeval CUDA not available here
+All-metrics SOTA	unestablished	Never set true based on local tests or supplied metric summaries
+Phase II website	unchanged	No website modifications
+
+Grouped OOF proposal head	implemented_local_tests	Verified disjoint group folds and actual fit/predict fixture; full model OOF scale-up still absent
+Frozen report reconstruction	partial	Available historical/current sealed tables rebuild; original Look3 raw artifacts and novel-term forecast evaluator absent
+Fresh experimental post-Feb-2024 GOA cohort	implemented_ingestion	Pinned archive before/after stable sequence and alias/hash exclusions; organism/identity bins and MMseqs grouping require actual archives/native tools; no fresh real run
+Explicit contact/conservation auxiliary objectives	incomplete	Structural graph and MSA features used in model; original separate requested auxiliary objective cases not reproduced
+Original Git files byte verification	implemented_script	Git blob IDs verified from Contents API; exact local copies from original pinned commit via verify_originals.sh, raw downloads unavailable here
+F1-650M forecast/full-label prior masking 3 seeds	incomplete	Historical reports preserved; native prior-masked temporal training, gain >=0.005 gate on new cohort and organism comparison pending
+Full functional frontier deployment	implemented_local_tests	Calibration-fitted cardinality decoder sealed and restored for selected model; no autoregressive decoder or real inference run

@@ -1,0 +1,16 @@
+anchor/contemporary/__init__.py: OK
+anchor/contemporary/cache.py: OK
+anchor/contemporary/data.py: OK
+anchor/contemporary/model.py: OK
+anchor/contemporary/pipeline.py: OK
+anchor/contemporary/semantic.py: OK
+anchor/engine/competitive_stage.py: OK
+anchor/engine/ontologue/__init__.py: OK
+anchor/engine/ontologue/data.py: OK
+anchor/engine/ontologue/io.py: OK
+anchor/engine/ontologue/retrieval.py: OK
+anchor/main.py: OK
+anchor/ontologue_final/__init__.py: OK
+anchor/ontologue_final/benchmark.py: OK
+anchor/ontologue_final/pipeline.py: OK
+anchor/ontologue_final/policy.py: OK

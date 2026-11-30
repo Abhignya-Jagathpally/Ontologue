@@ -1,0 +1,110 @@
+test_cluster_shared_between_groups_not_independent (test_audit_fixes.EvidenceSupportTest.test_cluster_shared_between_groups_not_independent) ... ok
+test_position_level_support_abstains (test_audit_fixes.EvidenceSupportTest.test_position_level_support_abstains) ... ok
+test_residue_contribution_reconstructs_small_profile (test_audit_fixes.EvidenceSupportTest.test_residue_contribution_reconstructs_small_profile) ... ok
+test_unsorted_sparse_rejected (test_audit_fixes.EvidenceSupportTest.test_unsorted_sparse_rejected) ... ok
+test_actual_export_contract (test_audit_fixes.TracebackTest.test_actual_export_contract) ... ok
+test_ambiguous_residues_masked (test_audit_fixes.TracebackTest.test_ambiguous_residues_masked) ... ok
+test_corrupt_and_invalid_tracebacks (test_audit_fixes.TracebackTest.test_corrupt_and_invalid_tracebacks) ... ok
+test_file_to_profile_to_sparse_prediction (test_audit_fixes.TracebackTest.test_file_to_profile_to_sparse_prediction) ... ok
+test_insertions_and_deletions (test_audit_fixes.TracebackTest.test_insertions_and_deletions) ... ok
+test_offsets_and_substitution (test_audit_fixes.TracebackTest.test_offsets_and_substitution) ... ok
+test_truncated_traceback_rejected (test_audit_fixes.TracebackTest.test_truncated_traceback_rejected) ... ok
+test_candidate_selection_without_labels (test_conditional.ConditionalTests.test_candidate_selection_without_labels) ... ok
+test_full_vocab_no_homology (test_conditional.ConditionalTests.test_full_vocab_no_homology) ... ok
+test_local_gradient_and_mask (test_conditional.ConditionalTests.test_local_gradient_and_mask) ... ok
+test_local_replaces_both_directions (test_conditional.ConditionalTests.test_local_replaces_both_directions) ... ok
+test_structure_msa_and_site_firewall (test_conditional.ConditionalTests.test_structure_msa_and_site_firewall) ... ok
+test_train_predict_roundtrip (test_conditional.ConditionalTests.test_train_predict_roundtrip) ... [fit:global] examples=4 parameters=1,225 seed=7
+/mnt/data/Ontologue_Conditional_Audited/conditional/trainer.py:48: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if step%100==0: log(f'[fit:{mode}] epoch={epoch+1} batch={step+1} logits={tuple(logits.shape)} annotated_pairs={int(b["target"].sum())} loss={float(loss):.6f} grad={float(grad):.5g}')
+[fit:global] epoch=1 batch=1 logits=(2, 6) annotated_pairs=2 loss=0.994342 grad=0.48754
+[fit:global] {'epoch': 1, 'objective_mean': 0.9994996786117554, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:global] epoch=2 batch=1 logits=(2, 6) annotated_pairs=2 loss=1.003928 grad=0.43576
+[fit:global] {'epoch': 2, 'objective_mean': 0.9913634061813354, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:context] examples=4 parameters=1,225 seed=7
+[fit:context] epoch=1 batch=1 logits=(2, 6) annotated_pairs=2 loss=0.994342 grad=0.49823
+[fit:context] {'epoch': 1, 'objective_mean': 1.000077486038208, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:context] epoch=2 batch=1 logits=(2, 6) annotated_pairs=2 loss=1.004117 grad=0.48703
+[fit:context] {'epoch': 2, 'objective_mean': 0.9913989305496216, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:full] examples=4 parameters=1,225 seed=7
+[fit:full] epoch=1 batch=1 logits=(2, 6) annotated_pairs=2 loss=0.994342 grad=0.49867
+[fit:full] {'epoch': 1, 'objective_mean': 1.0000508427619934, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:full] epoch=2 batch=1 logits=(2, 6) annotated_pairs=2 loss=1.004085 grad=0.48593
+[fit:full] {'epoch': 2, 'objective_mean': 0.9913808107376099, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:shuffle-positions] examples=4 parameters=1,225 seed=7
+[fit:shuffle-positions] epoch=1 batch=1 logits=(2, 6) annotated_pairs=2 loss=0.994342 grad=0.49867
+[fit:shuffle-positions] {'epoch': 1, 'objective_mean': 1.0000508427619934, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:shuffle-positions] epoch=2 batch=1 logits=(2, 6) annotated_pairs=2 loss=1.004085 grad=0.48593
+[fit:shuffle-positions] {'epoch': 2, 'objective_mean': 0.9913808107376099, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:shuffle-labels] examples=4 parameters=1,225 seed=7
+[fit:shuffle-labels] epoch=1 batch=1 logits=(2, 6) annotated_pairs=2 loss=0.994342 grad=0.49867
+[fit:shuffle-labels] {'epoch': 1, 'objective_mean': 1.0000508427619934, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:shuffle-labels] epoch=2 batch=1 logits=(2, 6) annotated_pairs=2 loss=1.004085 grad=0.48593
+[fit:shuffle-labels] {'epoch': 2, 'objective_mean': 0.9913808107376099, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:shuffle-text] examples=4 parameters=1,225 seed=7
+[fit:shuffle-text] epoch=1 batch=1 logits=(2, 6) annotated_pairs=2 loss=0.994342 grad=0.49867
+[fit:shuffle-text] {'epoch': 1, 'objective_mean': 1.0000508427619934, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:shuffle-text] epoch=2 batch=1 logits=(2, 6) annotated_pairs=2 loss=1.004085 grad=0.48593
+[fit:shuffle-text] {'epoch': 2, 'objective_mean': 0.9913808107376099, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:unconditioned] examples=4 parameters=1,225 seed=7
+[fit:unconditioned] epoch=1 batch=1 logits=(2, 6) annotated_pairs=2 loss=0.994342 grad=0.49799
+[fit:unconditioned] {'epoch': 1, 'objective_mean': 1.0000418424606323, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:unconditioned] epoch=2 batch=1 logits=(2, 6) annotated_pairs=2 loss=1.004095 grad=0.48313
+[fit:unconditioned] {'epoch': 2, 'objective_mean': 0.9913889765739441, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:local-only] examples=4 parameters=1,225 seed=7
+[fit:local-only] epoch=1 batch=1 logits=(2, 6) annotated_pairs=2 loss=0.994342 grad=0.49799
+[fit:local-only] {'epoch': 1, 'objective_mean': 1.0000418424606323, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:local-only] epoch=2 batch=1 logits=(2, 6) annotated_pairs=2 loss=1.004095 grad=0.48313
+[fit:local-only] {'epoch': 2, 'objective_mean': 0.9913889765739441, 'pairs': 8, 'supervised_site_pairs': 0}
+ok
+test_frontier (test_extensions.Extensions.test_frontier) ... ok
+test_site_unknown_mask (test_extensions.Extensions.test_site_unknown_mask) ... ok
+test_ensemble_before_topk (test_reaudit.AuditTests.test_ensemble_before_topk) ... ok
+test_fixed_anchor_and_separate_calibration (test_reaudit.AuditTests.test_fixed_anchor_and_separate_calibration) ... ok
+test_frontier_roundtrip_no_zero_fabrication (test_reaudit.AuditTests.test_frontier_roundtrip_no_zero_fabrication) ... ok
+test_frozen_history_report (test_reaudit.AuditTests.test_frozen_history_report) ... [report] reconstructed 3 frozen inputs
+ok
+test_group_crossfit_partitions (test_reaudit.AuditTests.test_group_crossfit_partitions) ... ok
+test_identity_boundaries_and_alias_closure (test_reaudit.AuditTests.test_identity_boundaries_and_alias_closure) ... ok
+test_real_oof_proposal_software_fixture (test_reaudit.AuditTests.test_real_oof_proposal_software_fixture) ... [fit:global] examples=4 parameters=459 seed=17
+[fit:global] epoch=1 batch=1 logits=(2, 3) annotated_pairs=3 loss=3.177022 grad=0.71871
+[fit:global] {'epoch': 1, 'objective_mean': 3.1754190921783447, 'pairs': 8, 'supervised_site_pairs': 0}
+[fit:global] examples=6 parameters=459 seed=17
+[fit:global] epoch=1 batch=1 logits=(2, 3) annotated_pairs=4 loss=4.231148 grad=0.93334
+[fit:global] {'epoch': 1, 'objective_mean': 3.1742672125498452, 'pairs': 12, 'supervised_site_pairs': 0}
+[fit:global] examples=6 parameters=459 seed=17
+[fit:global] epoch=1 batch=1 logits=(2, 3) annotated_pairs=4 loss=4.231148 grad=0.93334
+[fit:global] {'epoch': 1, 'objective_mean': 3.1742672125498452, 'pairs': 12, 'supervised_site_pairs': 0}
+[fit:global] examples=8 parameters=459 seed=17
+[fit:global] epoch=1 batch=1 logits=(2, 3) annotated_pairs=4 loss=4.231148 grad=0.93334
+[fit:global] {'epoch': 1, 'objective_mean': 3.1724823117256165, 'pairs': 16, 'supervised_site_pairs': 0}
+[proposal crossfit] 3 folds, OOF rows=8, out-of-sample rows=4
+ok
+test_shuffled_text_retains_biology (test_reaudit.AuditTests.test_shuffled_text_retains_biology) ... ok
+test_sparse_observed_calibration_matches_dense (test_reaudit.AuditTests.test_sparse_observed_calibration_matches_dense) ... ok
+test_temporal_archive_fixture (test_reaudit.AuditTests.test_temporal_archive_fixture) ... [temporal] stable eligible sequences=2 exclusions={'previous_overlap': 3, 'new_or_changed_sequence': 1}
+[temporal] 1 proteins, 1 novel pairs
+ok
+test_text_control_matching (test_reaudit.AuditTests.test_text_control_matching) ... ok
+test_bad_endpoint (test_transfer.AlignmentTest.test_bad_endpoint) ... ok
+test_corrupt_sequence (test_transfer.AlignmentTest.test_corrupt_sequence) ... ok
+test_gapped_mapping (test_transfer.AlignmentTest.test_gapped_mapping) ... ok
+test_group_effective_support (test_transfer.ProfileTest.test_group_effective_support) ... ok
+test_hierarchy_failure (test_transfer.ProfileTest.test_hierarchy_failure) ... ok
+test_negative_relative_enrichment (test_transfer.ProfileTest.test_negative_relative_enrichment) ... ok
+test_no_common_stratum_abstain (test_transfer.ProfileTest.test_no_common_stratum_abstain) ... ok
+test_parent_background_required (test_transfer.ProfileTest.test_parent_background_required) ... ok
+test_positive_relative_enrichment (test_transfer.ProfileTest.test_positive_relative_enrichment) ... ok
+test_redundancy_abstain (test_transfer.ProfileTest.test_redundancy_abstain) ... ok
+test_shuffle_determinism (test_transfer.ProfileTest.test_shuffle_determinism) ... ok
+test_end_to_end_fixture (test_transfer.TransferTest.test_end_to_end_fixture) ... ok
+test_fallback_and_endpoints (test_transfer.TransferTest.test_fallback_and_endpoints) ... ok
+test_invalid (test_transfer.TransferTest.test_invalid) ... ok
+test_odds_bound (test_transfer.TransferTest.test_odds_bound) ... ok
+test_sparse_floor (test_transfer.TransferTest.test_sparse_floor) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 1.492s
+
+OK

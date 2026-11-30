@@ -1,0 +1,227 @@
+method	status	tier	reason	source
+BioReason-Pro	blocked	blocked	native full stack not matched-executed; ep75 binary already scored as gogpt-ep75	seed
+GOAlpha	blocked	blocked_docker	extract ready; apptainer exec fails	seed
+ProtBoost	blocked	blocked_missing_weights	Yandex 404	seed
+Advances	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Augmented	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+BIOREASON	not_scorable	oos	DNA-LLM reasoning; wrong input modality for this panel	seed
+CAFA	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Challenge	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+CLEAN	not_scorable	oos	EC number task, not GO Fmax panel	seed
+DIFFUSION	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+EigenFold	not_scorable	oos	structure diffusion; wrong task	seed
+EIGENFOLD	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Evaluating	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Fifth	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+GenBio	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+GENERATIVE	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+ICML	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Kaluza	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Language	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+MODELS	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Out-of-Distribution	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Paolis	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+PoET-2	not_scorable	oos	not a GO Fmax submitter without adapter	seed
+PREDICTION	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+ProGen2	not_scorable	oos	generative LM	seed
+ProLong-Bench	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+ProMiSE	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Prot2Text-V2	not_scorable	oos	free-text descriptions; no GO Fmax protocol	seed
+ProtBert	not_scorable	oos	encoder backbone; needs GO head	seed
+PROTEIN	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+ProteinVista	not_scorable	oos	structure/foundation; no GO panel protocol here	seed
+ProtGPT2	not_scorable	oos	generative LM; not GO multi-label scorer	seed
+ProtNote	not_scorable	oos	free-text notes	seed
+ProtST	not_scorable	oos	contrastive pretrain; not a GO submitter by itself	seed
+Ramola	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Retrieval	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+scvi-tools	not_scorable	oos	single-cell; wrong task	seed
+STRUCTURE	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+Structure	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+totalVI	not_scorable	oos	single-cell multimodal; wrong task	seed
+Workshop	not_scorable	oos	bib context: review/benchmark/structure/non-GO task	bib
+BLAST-best-hit	queued	tier1	best-hit transfer control; reuse DIAMOND refs if available	seed
+DIAMONDScore	scored	scored	cheap control from contemporary diamond hits	seed
+Naive	queued	tier1	term-frequency control on training priors	seed
+ProteInfer	scored	scored	5-CNN ensemble; IA-Fmax=0.504	seed
+Adapters	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Alignment	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Annotated	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Architectures	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Arold	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ATGO/ATGO	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Balancing	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Benchmarks	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Bioinformatics	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Biological	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+BioTranslator	queued	tier2	zero-shot text; survey	seed
+Boadu	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+BUILDING	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+C-HMCNN	queued	tier2	hierarchical multi-label; survey	seed
+Cao	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+CDD	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Char	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Cheng	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Chervov	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Classification	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Coherent	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Communications	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Contrastive	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+DeepGO	queued	tier2	legacy; survey deepgoplus path first	seed
+DeepGoO	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+DeepGOZero	queued	tier2	weights/repo survey required	seed
+DNA-LLM	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Domains	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+DPFunc	queued	tier2	survey weights	seed
+Dual-Channel	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+DualGOFiller	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Duek	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ENCODING	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Enhancing	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Evolutionary-scale	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Exploring	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Extrapolation	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+FAPM	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Fast	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Fine-tuning	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Fitness	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Foundation	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Freddolino	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Function	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Functions	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+GAT-GO	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Gene	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Generalist	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Generalization	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Genomics	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Giunchiglia	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+GOAnnotator	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+GOBeacon	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+GOBoost	queued	tier2	survey	seed
+GOCurator	queued	tier2	survey	seed
+GOLabeler	queued	tier2	classical; survey	seed
+Google	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+GoORetriever	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+GOProFormer	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Graph	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+GREATER	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Griiner	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Guzman-Vega	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+HEAL	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Heinzinger	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Hierarchical	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+HiFun	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+HMCNN	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Hoehndorf	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ICLR	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Improving	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Incentivizing	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Inner	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Insights	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Intelligence	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+InterLabelGO	scored	scored	label_leakage_risk; fair panel scored	bib
+INTO	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Into	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ISMB	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ITS	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Jang	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Khan	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Kulmanov	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Lane	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Latent	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Learning	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Lin	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Liu	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Lukasiewicz	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Machine	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Miller	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Model	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Models	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Multi-Label	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Multimodal	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+MZSGO	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+NAR	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Nature	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+NetGO	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+NetGO 2.0	queued	tier2	network method; may need PPI features out of scope	seed
+NetGO3.0	queued	tier2	network method; may need PPI features out of scope	seed
+Network	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Networks	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Neural	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+NeurIPS	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+New	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Ontology	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Orengo	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Pan	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+PANDA2	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Partially	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+PARTS	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+PFresGO	queued	tier2	survey weights	seed
+PhiGnet	queued	tier2	survey weights	seed
+Predicting	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Prediction	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ProDom	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ProtCLIP	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Protein	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Proteins	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Proteomics	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ProtFun	queued	tier2	survey	seed
+ProtGO	queued	tier2	multimodal GO; survey released weights	seed
+ProtNLM	queued	tier2	Google ProtNLM; survey access	seed
+ProTranslator	queued	tier2	zero-shot text; survey	seed
+ProtT3	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Reasoning	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+RECOMB	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Residual	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Roggli	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Rost	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+S2DA-GO	queued	tier2	survey	seed
+Sanderson	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+SaProt	queued	tier2	structure-aware PLM; needs structure channel	seed
+Schmirler	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Science	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Seq2Seq	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Sequence-to-Text	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Shen	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+STAR-GO	queued	tier2	survey	seed
+Steering	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Strodthoff	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Struct2GO	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Structure-Aware	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Studies	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Submission	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+SUBSTRUCTURE	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+SUM	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Suppl	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+TALE	queued	tier2	survey weights	seed
+TALE+	queued	tier2	survey weights	seed
+THAN	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Token-Wise	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+TransFew	queued	tier2	survey weights	seed
+Transformer	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Understanding	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+unified	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Wang	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Wenzel	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Workings	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Yan	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+You	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Yuet	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+Zhang	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+ZhuLab	queued	tier2	named in bib.txt; weights/protocol survey required	bib
+DeepGO-SE	scored	namespace_limited_MF	MF-only; BP/CC not on disk	seed
+DeepGOPlus	scored	scored	IA-Fmax=0.488	seed
+HiGO-R2	scored	scored	PFA predict_r2 serve stack if data/serve present	seed
+InterLabelGO+	scored	scored	label_leakage_risk; fair panel scored	seed
+SPROF-GO	scored	scored	fair panel cafaeval IA-Fmax=0.542	seed
+TraceGO	blocked	blocked_panel_mismatch	panel ID overlap insufficient	seed
+PU-GO	scored	note	architecture used inside dgpro neural head; not a separate external submitter here	seed
+dgpro	scored	tier0	neural GO head alone; Tier-0	seed
+dgpro-max	scored	tier0	contemporary-01 baseline; Tier-0 import	seed
+embedding	scored	tier0	ESM embedding kNN; Tier-0	seed
+GO-GPT	scored	tier0	alias of gogpt-ep75 on this panel	seed
+gogpt-ep75	scored	tier0	GO-GPT released ep75 binary; Tier-0	seed
+semantic	scored	tier0	definition semantic head; rejected by policy; Tier-0	seed
+semantic-shuffled	scored	tier0	shuffled-definition control; Tier-0	seed
+sharp	scored	tier0	homology transfer; Tier-0	seed
+NaiveFrequency	scored	scored	train prop_annotation frequencies	fair_compare

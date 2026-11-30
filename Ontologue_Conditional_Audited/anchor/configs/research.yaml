@@ -1,0 +1,31 @@
+# Existing historical artifacts remain untouched; new data and weights go to work.
+runtime: ${ONTOLOGUE_RUNTIME}
+output: ${ONTOLOGUE_WORK}/contemporary-01
+device: cuda
+# Use the locked historical IA if no CAFA6 IA file is configured. To match the
+# authors' weighting, supply the authorized CAFA6 IA.tsv path and change scope.
+ia: null
+ia_scope: historical_locked_IA
+minimum_free_gib: 20
+data:
+  revision: 26c5b0c34a8a416b13f10dc8e2801192d2b9c941
+  ontology: null
+  identity: 0.30
+  coverage: 0.80
+  seed: 17
+  fraction: 0.08
+  minimum_partition: 1000
+training:
+  methods: [dgpro, semantic, semantic-shuffled]
+  seeds: [17]
+  epochs: 12
+  batch: 128
+  lr: 0.0001
+  min_count: 1
+  semantic_width: 128
+  semantic_rank: 256
+  semantic_shrink: 50.0
+  min_delta: 0.005
+  bootstrap: 1000
+  official: true
+comparators: {}

@@ -1,0 +1,34 @@
+[
+  {
+    "epoch": 1,
+    "train_masked_bce": 1.7733702769037336
+  },
+  {
+    "epoch": 2,
+    "train_masked_bce": 1.7585052077192813
+  },
+  {
+    "epoch": 3,
+    "train_masked_bce": 1.7542189279920422
+  },
+  {
+    "epoch": 4,
+    "train_masked_bce": 1.7480901131639257
+  },
+  {
+    "epoch": 5,
+    "train_masked_bce": 1.8128825588501059
+  },
+  {
+    "epoch": 6,
+    "train_masked_bce": 1.781201963138301
+  },
+  {
+    "epoch": 7,
+    "train_masked_bce": 1.8445230645593256
+  },
+  {
+    "epoch": 8,
+    "train_masked_bce": 1.8240784059744328
+  }
+]

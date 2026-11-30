@@ -1,0 +1,5 @@
+official: true
+metrics: [fixed_ia_f, oracle_fmax, paired]
+independent_partition: audit
+export_predictions: true
+sota_claim_allowed: false

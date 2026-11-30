@@ -1,0 +1,55 @@
+{
+  "winner": "anchor",
+  "accepted_refinement": false,
+  "delta_mean_fixed_f": -0.04614722573464847,
+  "metrics_refined": {
+    "MF": {
+      "ia_fmax_descriptive": 0.6791433223568469,
+      "fixed_f": 0.6778964872943615,
+      "threshold": 0.61,
+      "n": 2894
+    },
+    "BP": {
+      "ia_fmax_descriptive": 0.5259816034816354,
+      "fixed_f": 0.4844580397535294,
+      "threshold": 0.54,
+      "n": 3055
+    },
+    "CC": {
+      "ia_fmax_descriptive": 0.6789251144874322,
+      "fixed_f": 0.6219427864724724,
+      "threshold": 0.6,
+      "n": 3233
+    },
+    "mean_fixed_f": 0.5947657711734543
+  },
+  "metrics_anchor": {
+    "MF": {
+      "ia_fmax_descriptive": 0.6959705031430408,
+      "fixed_f": 0.6953731031962525,
+      "threshold": 0.61,
+      "n": 2894
+    },
+    "BP": {
+      "ia_fmax_descriptive": 0.5472085291987502,
+      "fixed_f": 0.5461967303190147,
+      "threshold": 0.54,
+      "n": 3055
+    },
+    "CC": {
+      "ia_fmax_descriptive": 0.6811874888952725,
+      "fixed_f": 0.6811691572090411,
+      "threshold": 0.6,
+      "n": 3233
+    },
+    "mean_fixed_f": 0.6409129969081028
+  },
+  "thresholds": {
+    "BP": 0.54,
+    "CC": 0.6,
+    "MF": 0.61
+  },
+  "anchor_name": "dgpro-max",
+  "checkpoint": "/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/runs/refinement-01/fit/hierarchy_refinement.pt",
+  "scope": "development validation subsample; not independent confirmation"
+}

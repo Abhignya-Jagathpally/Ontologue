@@ -1,0 +1,11 @@
+demo_exit_code=1
+docker_blocker=permission_denied_on_docker.sock
+extract_location=/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_competitive_stage/closeout/goalpha/CAFA6_model
+utils_excluded=yes
+source_revision=5d4f035d5033522095bab9f1f7f0794a45b4d9b0
+Disk quotas for user aj0486@students.ad.unt.edu (uid 262536033): 
+     Filesystem   space   quota   limit   grace   files   quota   limit   grace
+/dev/mapper/ubuntu--vg-ubuntu--lv
+                   160G    182G    182G            809k       0       0        
+/dev/mapper/storage-storage
+                   471G    496G    496G            568k       0       0        

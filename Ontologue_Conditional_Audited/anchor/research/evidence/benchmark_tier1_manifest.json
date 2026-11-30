@@ -1,0 +1,15 @@
+{
+  "dataset": "wanglab/bioreason-pro-v2",
+  "config": "proteins_extra",
+  "split": "test",
+  "revision": "26c5b0c34a8a416b13f10dc8e2801192d2b9c941",
+  "n_proteins": 6112,
+  "n_truth_pairs": 136813,
+  "files": {
+    "queries.fasta": "8b5111a76b1a30029fbda1cb3a051ae41995b5a074f114cc75b14ce094e0e1b7",
+    "truth.tsv": "b855320385fced53a9b4fa6353af44f9b79bd60febd05c4c288d37eb36f5f263",
+    "proteins.jsonl": "85f4661d34f4dc33a96acbba2fd08d5853d983fb99a193cdba9a9d6e03317018",
+    "scored_aspects.tsv": "80e8595bdc8be68aa5ac1f309edddac900f2f501cb25c428ff1c02acb58e6187"
+  },
+  "scope": "BioReason-Pro 2 proteins_extra/test; not Ontologue historical audit"
+}

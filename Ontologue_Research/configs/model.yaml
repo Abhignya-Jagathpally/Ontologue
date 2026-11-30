@@ -1,0 +1,9 @@
+refinement:
+  max_odds: 4.0
+  feature_dim: 8
+encoder:
+  key: esm650
+dgpro:
+  source: contemporary_fit
+evolutionary_transfer:
+  source: sharp_component

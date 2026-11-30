@@ -1,0 +1,17 @@
+reference_run: ${ONTOLOGUE_REFERENCE_RUN}
+output: ${ONTOLOGUE_WORK}/function-transfer-01
+device: cuda
+minimum_free_gib: 5
+seed: 17
+# Null means all 11,544 existing development proteins; a group cap is an explicit pilot.
+max_development_groups: null
+parity_queries: 64
+alpha: 2.0
+min_support: 2
+min_positions: 8
+max_terms_per_aspect: 128
+betas: [0.0, 0.5, 1.0, 2.0]
+bound: 0.6931471805599453
+min_delta: 0.005
+embedding_controls: true
+bootstrap: 4000

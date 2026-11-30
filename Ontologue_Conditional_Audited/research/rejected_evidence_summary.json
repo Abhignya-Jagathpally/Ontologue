@@ -1,0 +1,7 @@
+{
+  "train_proteins": 2048,
+  "validation_proteins": 4096,
+  "terms": 11989,
+  "observed_train": 189373,
+  "observed_validation": 353799
+}

@@ -1,0 +1,12 @@
+test_all_shapes_bounds (test_final.PolicyTest.test_all_shapes_bounds) ... ok
+test_fallback (test_final.PolicyTest.test_fallback) ... ok
+test_gate (test_final.PolicyTest.test_gate) ... ok
+test_groups (test_final.PolicyTest.test_groups) ... ok
+test_max_all (test_final.PolicyTest.test_max_all) ... ok
+test_rare_preserves_neural (test_final.PolicyTest.test_rare_preserves_neural) ... ok
+test_tie (test_final.PolicyTest.test_tie) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+OK

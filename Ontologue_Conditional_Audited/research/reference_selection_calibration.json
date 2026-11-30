@@ -1,0 +1,170 @@
+{
+  "dgpro": {
+    "BP": {
+      "fixed_f": 0.4624465431359298,
+      "ia_fmax_descriptive": 0.4624465431359298,
+      "n": 4297,
+      "threshold": 0.31
+    },
+    "CC": {
+      "fixed_f": 0.635128711674126,
+      "ia_fmax_descriptive": 0.635128711674126,
+      "n": 4633,
+      "threshold": 0.38
+    },
+    "MF": {
+      "fixed_f": 0.6551532956673893,
+      "ia_fmax_descriptive": 0.6551532956673893,
+      "n": 4158,
+      "threshold": 0.4
+    },
+    "mean_fixed_f": 0.5842428501591483
+  },
+  "dgpro-max": {
+    "BP": {
+      "fixed_f": 0.5399308478359334,
+      "ia_fmax_descriptive": 0.5399308478359334,
+      "n": 4297,
+      "threshold": 0.54
+    },
+    "CC": {
+      "fixed_f": 0.6811482172527366,
+      "ia_fmax_descriptive": 0.6811482172527366,
+      "n": 4633,
+      "threshold": 0.6
+    },
+    "MF": {
+      "fixed_f": 0.7176914644730553,
+      "ia_fmax_descriptive": 0.7176914644730553,
+      "n": 4158,
+      "threshold": 0.61
+    },
+    "mean_fixed_f": 0.6462568431872417
+  },
+  "embedding": {
+    "BP": {
+      "fixed_f": 0.3999583061513483,
+      "ia_fmax_descriptive": 0.3999583061513483,
+      "n": 4297,
+      "threshold": 0.28
+    },
+    "CC": {
+      "fixed_f": 0.5707904825780057,
+      "ia_fmax_descriptive": 0.5707904825780057,
+      "n": 4633,
+      "threshold": 0.36000000000000004
+    },
+    "MF": {
+      "fixed_f": 0.5155944059592384,
+      "ia_fmax_descriptive": 0.5155944059592384,
+      "n": 4158,
+      "threshold": 0.33
+    },
+    "mean_fixed_f": 0.4954477315628642
+  },
+  "max-all": {
+    "BP": {
+      "fixed_f": 0.5367541963984369,
+      "ia_fmax_descriptive": 0.5367541963984369,
+      "n": 4297,
+      "threshold": 0.5800000000000001
+    },
+    "CC": {
+      "fixed_f": 0.6801240180228196,
+      "ia_fmax_descriptive": 0.6801240180228196,
+      "n": 4633,
+      "threshold": 0.59
+    },
+    "MF": {
+      "fixed_f": 0.7156115267523888,
+      "ia_fmax_descriptive": 0.7156115267523888,
+      "n": 4158,
+      "threshold": 0.66
+    },
+    "mean_fixed_f": 0.6441632470578817
+  },
+  "semantic": {
+    "BP": {
+      "fixed_f": 0.4481798029779561,
+      "ia_fmax_descriptive": 0.4481798029779561,
+      "n": 4297,
+      "threshold": 0.31
+    },
+    "CC": {
+      "fixed_f": 0.6215505555163412,
+      "ia_fmax_descriptive": 0.6215505555163412,
+      "n": 4633,
+      "threshold": 0.37
+    },
+    "MF": {
+      "fixed_f": 0.6413950909035568,
+      "ia_fmax_descriptive": 0.6413950909035568,
+      "n": 4158,
+      "threshold": 0.43
+    },
+    "mean_fixed_f": 0.5703751497992847
+  },
+  "semantic-max": {
+    "BP": {
+      "fixed_f": 0.5320189076418842,
+      "ia_fmax_descriptive": 0.5320189076418842,
+      "n": 4297,
+      "threshold": 0.55
+    },
+    "CC": {
+      "fixed_f": 0.6746339402812207,
+      "ia_fmax_descriptive": 0.6746339402812207,
+      "n": 4633,
+      "threshold": 0.59
+    },
+    "MF": {
+      "fixed_f": 0.7086947760751293,
+      "ia_fmax_descriptive": 0.7086947760751293,
+      "n": 4158,
+      "threshold": 0.61
+    },
+    "mean_fixed_f": 0.6384492079994114
+  },
+  "semantic-shuffled": {
+    "BP": {
+      "fixed_f": 0.44933823368092635,
+      "ia_fmax_descriptive": 0.44933823368092635,
+      "n": 4297,
+      "threshold": 0.29000000000000004
+    },
+    "CC": {
+      "fixed_f": 0.6166618705540035,
+      "ia_fmax_descriptive": 0.6166618705540035,
+      "n": 4633,
+      "threshold": 0.34
+    },
+    "MF": {
+      "fixed_f": 0.6365458576426108,
+      "ia_fmax_descriptive": 0.6365458576426108,
+      "n": 4158,
+      "threshold": 0.41000000000000003
+    },
+    "mean_fixed_f": 0.5675153206258469
+  },
+  "sharp": {
+    "BP": {
+      "fixed_f": 0.4974181247433803,
+      "ia_fmax_descriptive": 0.4974181247433803,
+      "n": 4297,
+      "threshold": 0.45
+    },
+    "CC": {
+      "fixed_f": 0.5833513767998479,
+      "ia_fmax_descriptive": 0.5833513767998479,
+      "n": 4633,
+      "threshold": 0.47000000000000003
+    },
+    "MF": {
+      "fixed_f": 0.6618449812544774,
+      "ia_fmax_descriptive": 0.6618449812544774,
+      "n": 4158,
+      "threshold": 0.43
+    },
+    "mean_fixed_f": 0.5808714942659019
+  }
+}

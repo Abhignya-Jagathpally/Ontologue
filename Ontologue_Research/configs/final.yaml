@@ -1,0 +1,14 @@
+# One canonical run. Existing data/weights stay on the storage filesystem.
+competitive_config: ${ONTOLOGUE_RUNTIME}/configs/competitive_local.yaml
+prepared: ${ONTOLOGUE_RUNTIME}/runs/data-site-stage
+fit: ${ONTOLOGUE_RUNTIME}/runs/competitive-esm650-01
+cache: ${ONTOLOGUE_RUNTIME}/runs/competitive-cache
+output: ${ONTOLOGUE_WORK}/final-01
+benchmark_cache: ${ONTOLOGUE_WORK}/bioreason2-tier12
+benchmark_revision: 26c5b0c34a8a416b13f10dc8e2801192d2b9c941
+expected_selection_lock_sha256: 3db4f7533e0491bd46a6dea4a01e00c94726562798aa4a36384223fe52a2b648
+device: cuda
+min_delta: 0.005
+# Additional native prediction TSVs can be registered here, with explicit thresholds
+# and file SHA256. They are evaluated only, never supplied to the learner.
+comparators: {}

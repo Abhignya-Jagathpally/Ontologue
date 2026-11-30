@@ -1,0 +1,123 @@
+{
+  "data": {
+    "coverage": 0.8,
+    "fraction": 0.08,
+    "identity": 0.3,
+    "minimum_partition": 1000,
+    "ontology": "/home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/go-basic_gogpt.obo",
+    "ontology_sha256": "0c0062efbb1b199a6a54e62c0c48ff0038d39173aecc7edfab66a20090d5ec2d",
+    "revision": "26c5b0c34a8a416b13f10dc8e2801192d2b9c941",
+    "seed": 17,
+    "threads": 16
+  },
+  "historical_manifest": "a18d2bd292b76e788699bb9abd9c5614c50e83a6b25781a0f10c6ec765036ebd",
+  "ia": "9612326576384847c02ab08a5e9ea0558766a6ce3ec076a1664f975344cf498f",
+  "settings": {
+    "comparators": {},
+    "data": {
+      "coverage": 0.8,
+      "fraction": 0.08,
+      "identity": 0.3,
+      "minimum_partition": 1000,
+      "ontology": null,
+      "revision": "26c5b0c34a8a416b13f10dc8e2801192d2b9c941",
+      "seed": 17
+    },
+    "device": "cuda",
+    "ia": null,
+    "ia_scope": "historical_locked_IA",
+    "minimum_free_gib": 20,
+    "output": "/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/runs/contemporary-01",
+    "runtime": "/home/aj0486@students.ad.unt.edu/Ontologue/Ontologue_Unified",
+    "training": {
+      "batch": 128,
+      "bootstrap": 1000,
+      "epochs": 12,
+      "lr": 0.0001,
+      "methods": [
+        "dgpro",
+        "semantic",
+        "semantic-shuffled"
+      ],
+      "min_count": 1,
+      "min_delta": 0.005,
+      "official": true,
+      "seeds": [
+        17
+      ],
+      "semantic_rank": 256,
+      "semantic_shrink": 50.0,
+      "semantic_width": 128
+    }
+  },
+  "source": {
+    "contemporary/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "contemporary/cache.py": "540d3d5b0dcb44857c57c61c4b32cd7e564fe1a8442d2f295d025e2f71c8d45d",
+    "contemporary/data.py": "c9fe19b56c36f381fd5a3d3ef76aa1242627c790073d0e642026968fec4ad5d4",
+    "contemporary/model.py": "e1feaed780a7e6258b176678fde2279258b10008a3dd5193997e50ad71e114e5",
+    "contemporary/pipeline.py": "01ec5e78e2ce70c4c8e5b143912947f808539e22b6895c9ed14536cba81767a0",
+    "contemporary/semantic.py": "7f1aea79c6bc721fb61922ae5ca9fd21f085a54b86685dcc610cbeab7cb57282",
+    "engine/competitive_stage.py": "fcf5acbb3f225919751ef68fbd8ebe2cef3fec7ae90ee5bcfc4e32ae5781c2c6",
+    "engine/ontologue/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "engine/ontologue/data.py": "a254a2322d5ccb07e0c90d4f1485341c0a1bbd67f39171d64dde7ddd279f2d03",
+    "engine/ontologue/io.py": "5ff1156ae8cd8456a984bfa935cc0c13eed29ba0b7cdb77c9655814f65e95e57",
+    "engine/ontologue/retrieval.py": "32ff6f535b90aea222750a5d2fe5a5a039f43ce7dfda71f5ca5ebf2ffca5f43b",
+    "main.py": "c0bd9688a5dffda8d5766a92928615836faf74d65f446e7bfa9b1f630d47662e",
+    "ontologue_final/__init__.py": "4bef0b57eda1628cd66fbc379a7c1126d84c6808fb69624d25105db71ea7561b",
+    "ontologue_final/benchmark.py": "464f16b8c25c00233613c0a1689ce3ecbbdc8c4d3e6030db5320c174ee83ce64",
+    "ontologue_final/pipeline.py": "69dca9e4d8c1605f08d1354b963412d275081b3b4acdf8e58ffe1a570cb024ef",
+    "ontologue_final/policy.py": "013fb9a94ed42be971af13815e05a381ea5dadc33c4682c8800feb18d588fed2"
+  },
+  "training": {
+    "batch": 128,
+    "bootstrap": 1000,
+    "encoders": {
+      "esm35": {
+        "key": "esm35",
+        "kind": "esm",
+        "name": "facebook/esm2_t12_35M_UR50D",
+        "revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8"
+      },
+      "esm650": {
+        "key": "esm650",
+        "kind": "esm",
+        "name": "facebook/esm2_t33_650M_UR50D",
+        "revision": "08e4846e537177426273712802403f7ba8261b6c"
+      },
+      "prott5": {
+        "key": "prott5",
+        "kind": "prott5",
+        "name": "Rostlab/prot_t5_xl_uniref50",
+        "revision": "973be27c52ee6474de9c945952a8008aeb2a1a73"
+      }
+    },
+    "epochs": 12,
+    "ia": "/home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/IA.txt",
+    "ia_sha256": "9612326576384847c02ab08a5e9ea0558766a6ce3ec076a1664f975344cf498f",
+    "lr": 0.0001,
+    "methods": [
+      "dgpro",
+      "semantic",
+      "semantic-shuffled"
+    ],
+    "min_count": 1,
+    "min_delta": 0.005,
+    "objectives": [
+      "bce",
+      "pu"
+    ],
+    "official": true,
+    "ontology_for_cli": "/home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/go-basic_gogpt.obo",
+    "pfa_repo": "/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_competitive_stage/vendor/PFA",
+    "prior": 0.0001,
+    "pu_repo": "/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_competitive_stage/vendor/PU-GO",
+    "seeds": [
+      17
+    ],
+    "semantic_rank": 256,
+    "semantic_shrink": 50.0,
+    "semantic_width": 128,
+    "threads": 16,
+    "token_budget": 4096
+  }
+}

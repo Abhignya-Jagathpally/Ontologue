@@ -1,0 +1,14 @@
+usage: main.py [-h] [--config CONFIG] [--mode {run,check,predict,fit}]
+               [--out OUT] [--policy POLICY] [--fasta FASTA] [--device DEVICE]
+
+Canonical Ontologue entry point; reuse verified historical artifacts by
+default.
+
+options:
+  -h, --help            show this help message and exit
+  --config CONFIG
+  --mode {run,check,predict,fit}
+  --out OUT             New output directory; never overwrites previous runs
+  --policy POLICY       Existing policy_lock.json; skip development selection
+  --fasta FASTA         Custom query FASTA for prediction only
+  --device DEVICE       Override device, respect scheduler GPU visibility

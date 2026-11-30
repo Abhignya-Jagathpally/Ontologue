@@ -1,0 +1,44 @@
+# Frozen fair panel = Ontologue_Research contemporary-01 external diagnostic.
+# Do not retune on this panel. Do not edit Ontologue_Research.
+
+panel_id: contemporary-01-bioreason2-historical-IA
+work_root: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_fair_compare
+code_root: /home/aj0486@students.ad.unt.edu/Ontologue/Ontologue_Fair_Compare
+
+# Source run (read-only)
+source_run: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/runs/contemporary-01
+
+queries: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/runs/contemporary-01/benchmark/queries.fasta
+queries_sha256: 8b5111a76b1a30029fbda1cb3a051ae41995b5a074f114cc75b14ce094e0e1b7
+
+truth: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/runs/contemporary-01/benchmark/truth.tsv
+truth_sha256: a26a1be345201d01ef81541f1dd07bc27389a5bd7fa9b6a4f25b4dd4eb980861
+
+ontology: /home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/go-basic_gogpt.obo
+ontology_sha256: 0c0062efbb1b199a6a54e62c0c48ff0038d39173aecc7edfab66a20090d5ec2d
+
+ia: /home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/IA.txt
+ia_sha256: 9612326576384847c02ab08a5e9ea0558766a6ce3ec076a1664f975344cf498f
+ia_scope: historical_locked_IA
+
+baseline_prediction: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/runs/contemporary-01/external/full/predictions/dgpro-max.tsv
+baseline_prediction_sha256: 8d757ff8a46a6d812f91b4d4866050efb32a0e09a01fb7e9329a0a36f8c2275d
+baseline_method: dgpro-max
+
+# Expected official means (mean over MF/BP/CC) from contemporary-01 for parity check
+baseline_expected:
+  Fmax: 0.696
+  IA_Fmax: 0.656
+  Smin: 7.975
+  IA_Smin: 11.099
+
+cafaeval_bin: /home/aj0486@students.ad.unt.edu/PFA/bin/cafaeval
+cafaeval:
+  norm: cafa
+  prop: max
+  no_orphans: true
+  th_step: 0.01
+  threads: 16
+
+tier0_predictions_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/runs/contemporary-01/external/full/predictions
+sota_established: false

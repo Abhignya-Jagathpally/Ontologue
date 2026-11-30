@@ -1,0 +1,25 @@
+# Phase II site — Ontologue_Research contemporary track (default).
+# Does not touch the hosted HiGO-R2 webapp (typically port 7860).
+
+track: contemporary
+device: cuda
+
+# Ontologue_Research source tree (code only; never edits PFA webapp).
+research_root: /home/aj0486@students.ad.unt.edu/Ontologue/Ontologue_Research
+
+# Locked contemporary run used by Ontologue_Research STATUS / SUMMARY.
+run_dir: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/runs/contemporary-01
+
+# Runtime that holds configs/competitive_local.yaml and historical prepared data.
+runtime: /home/aj0486@students.ad.unt.edu/Ontologue/Ontologue_Unified
+
+# Scratch for per-request embedding / DIAMOND workspaces.
+work_root: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/phase2_serve_work
+
+# --- Optional historical track (set track: historical and fill these) ---
+# track: historical
+# competitive_config: ${ONTOLOGUE_RUNTIME}/configs/competitive_local.yaml
+# prepared: ${ONTOLOGUE_RUNTIME}/runs/data-site-stage
+# fit: ${ONTOLOGUE_RUNTIME}/runs/competitive-esm650-01
+# cache: ${ONTOLOGUE_RUNTIME}/runs/competitive-cache
+# policy_lock: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_research/logs_results/final-01/policy_lock.json

@@ -1,0 +1,7 @@
+run	stage	winner	metric	value	notes
+contemporary-01	selection	dgpro-max	mean_fixed_f	see selection	semantic rejected
+contemporary-01	audit	dgpro-max	IA-Fmax	0.650	locked policy
+final-01	selection	mean-sharp	mean_fixed_f	historical	not SOTA
+refinement-01	pending	—	—	—	hierarchy refinement on locked anchor
+refinement-01	selection	anchor	mean_fixed_f	0.64091	refinement rejected delta=-0.046
+refinement-01	audit	anchor	mean_fixed_f	0.64556	delta_refined=-0.0475; SOTA false

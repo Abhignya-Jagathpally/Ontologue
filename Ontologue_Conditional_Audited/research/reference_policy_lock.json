@@ -1,0 +1,51 @@
+{
+  "accepted_semantic": false,
+  "model_lock_sha256": "5356eda81191a7dd63ca320808dbfb8f775bd8d6259d4975d031e79b7c19a231",
+  "run_lock_sha256": "b0617efdffd4f64c204ebed6a3146f8d3d2320f9d2ac3105e2e1c3c3a83523f1",
+  "scope": "group-split development only; no external truth or audit labels used",
+  "semantic_candidate": "semantic-max",
+  "strongest_control": "dgpro-max",
+  "thresholds": {
+    "dgpro": {
+      "BP": 0.31,
+      "CC": 0.38,
+      "MF": 0.4
+    },
+    "dgpro-max": {
+      "BP": 0.54,
+      "CC": 0.6,
+      "MF": 0.61
+    },
+    "embedding": {
+      "BP": 0.28,
+      "CC": 0.36000000000000004,
+      "MF": 0.33
+    },
+    "max-all": {
+      "BP": 0.5800000000000001,
+      "CC": 0.59,
+      "MF": 0.66
+    },
+    "semantic": {
+      "BP": 0.31,
+      "CC": 0.37,
+      "MF": 0.43
+    },
+    "semantic-max": {
+      "BP": 0.55,
+      "CC": 0.59,
+      "MF": 0.61
+    },
+    "semantic-shuffled": {
+      "BP": 0.29000000000000004,
+      "CC": 0.34,
+      "MF": 0.41000000000000003
+    },
+    "sharp": {
+      "BP": 0.45,
+      "CC": 0.47000000000000003,
+      "MF": 0.43
+    }
+  },
+  "winner": "dgpro-max"
+}

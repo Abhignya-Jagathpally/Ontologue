@@ -1,0 +1,21 @@
+repository	benchmark	method	metric	value	source	status
+PFA	clustered-CAFA6	DIAMOND+naive	mean_Fw	0.4614	PFA/REPORT.md	historical
+PFA	clustered-CAFA6	HiGO35M+gate	mean_Fw	0.5277	PFA/REPORT.md	historical
+PFA	GO-GPT-temporal	HiGO-R2	mean_Fw	0.7178	PFA/reports/HiGO-R2_design.md; ProteinGO/runs/phaseA/RESULTS.md	historical
+PFA	GO-GPT-temporal	sharp-vote	mean_Fw	0.7206	ProteinGO/runs/phaseA/RESULTS.md	historical
+ProteinGO	GO-GPT-temporal	TraceGO	mean_Fw	0.7129	ProteinGO/runs/phaseA/RESULTS.md	historical
+ProteinGO	GO-GPT-temporal	vote	mean_Fw	0.7173	ProteinGO/runs/phaseA/RESULTS.md	historical
+PFA	FR24-P	F1-650M-ensemble	mean_Fw	0.514	PFA/runs/fresh24_look3/report.md	historical
+PFA	FR24-P	SPROF-GO	mean_Fw	0.515	PFA/runs/fresh24_look3/report.md	historical
+PFA	FR24-P	served-Ontologue	mean_Fw	0.479	PFA/runs/fresh24_look3/report.md	historical
+ProteinGO	FR24-P	TraceGO	mean_Fw	0.4862	ProteinGO/runs/phaseA/RESULTS.md	historical
+ProteinGO	TV-v2	structure-vote	mean_Fw	0.7225474	ProteinGO/runs/analysis/c2/results.json	historical
+ProteinGO	TV-v2	base-vote	mean_Fw	0.7250352	ProteinGO/runs/analysis/c2/results.json	historical
+Ontologue-v2	GO-GPT-temporal	GOAlpha-inspired-LTR	mean_Fw	0.7066	Ontologue/ontologue-v2/research_workspace/design_notes/GOALPHA_CLAIM_STATUS.md	historical
+Ontologue-v2	Wave5	full-LoRA	OOM_before_training	NA	Ontologue/ontologue-v2/research_workspace/design_notes/WAVE5_RUN_REPORT.md	failed_execution
+Ontologue	competitive-development	DGPRO-BCE	mean_IA_Fmax	0.513261	development_metrics.json	observed
+Ontologue	competitive-development	sharp-vote	mean_IA_Fmax	0.440847	development_metrics.json	observed
+Ontologue	locked-audit	DGPRO-BCE	mean_fixed_IA_F	0.5013	audit_metrics.json	observed
+Ontologue	locked-audit	sharp-vote	mean_fixed_IA_F	0.4456	audit_metrics.json	observed
+Ontologue	BioReason2-tier1-historical-IA	DGPRO-BCE	mean_IA_Fmax	0.467667	external_gap.json	diagnostic
+GO-GPT-v2	BioReason2-tier1-historical-IA	ep75-binary	mean_IA_Fmax	0.552	external_gap.json	diagnostic

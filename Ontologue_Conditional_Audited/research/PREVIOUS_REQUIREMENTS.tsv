@@ -1,0 +1,31 @@
+requirement	implementation_status	evidence_or_blocker
+Single root main.py and YAML	implemented	main.py configs/transfer.yaml scripts/run.sh
+Original goal.md bib.txt ectended_Data_Table.txt unchanged	preserved_in_original_repo	separate package; no edits to master
+Native DGPRO BCE and HiGO-R2	implemented_reuse	anchor/ byte-identical source verified against historical run lock; workstation weights needed
+GO-GPT and BioReason-Pro contemporary data	implemented_historical	anchor/contemporary; prior real 184653 corpus and 161197 train
+Current data provenance and empty label remediation	incomplete	58155 discarded empty mapped labels; no source-level adjudication
+Family-disjoint data and overlap	implemented_reuse	prior 30%/80% MMseqs partitions and exact hash checks; not independent orthology/domain isolation
+Aligned residue correspondence	implemented_local_tests	evolution/alignment.py reconstructs gaps from BTOP and verifies source sequences; installed-binary preflight required
+Specific vs parent profiles	implemented_local_tests	evolution/profiles.py shared strata and group weights
+Specificity and reference reliability	implemented_partial	effective support and alignment coverage; no bootstrap profile stability or domain matching
+Conservation	partial	query-anchored HSP residue profiles; not independent MSA or ConSurf
+Structure contacts and distances	incomplete	previous EvidenceJoin validator preserved; real structural data not materialized or used
+Catalytic and ligand-binding sites	incomplete	prior archived Swiss-Prot data not term-linked or independent site benchmark
+Physicochemical or local structural evidence	incomplete	not part of tested operator
+Signal peptide and CC topology	incomplete	not implemented in new predictor
+Temporal annotation acquisition	incomplete	F1 historical registry and source pointer; no new eligible temporal fit
+Conditional local PLM metric and PEFT	incomplete	not part of tested operator
+Functional language and reverse retrieval	incomplete	original Phase I / TraceGO history; no new validated forward or reverse model
+Generation and binder design	incomplete	separate task requiring experiments
+Full/partial FT transfer instruction alignment LoRA adapters prefix prompt quantization pruning	incomplete	prior individual cases only; no complete matched study
+No synthetic primary training	implemented	fixture only for software tests; real validation uses existing corpus
+Strong comparator and shuffled controls	implemented_local_tests	conventional profile, unmatched parent profile, global-only, positions and label-set shuffle; no native ConFunc implementation
+Development fit/calibration/screen split	implemented	grouped three-way development split; previously accessed cohort, not confirmation
+Continuous ranking and fixed threshold evaluation	implemented_reuse	native PFA and cafaeval required at runtime
+All-metrics gate	partial	strict point superiority on reported metrics and adjusted mean IA-F CI across screen controls; external superiority not tested
+Functional frontier and calibration metrics	incomplete	no separately validated set decoder or calibrated biological probabilities
+Representation diagnostics and independent residue interpretation	incomplete	limited trace output only
+Multi-seed and fresh temporal evaluation	incomplete	single development split, no untouched confirmation
+Native GOAlpha BioReason-Pro2 GO-GPT scored and full bib coverage	incomplete	storage/container restriction, eligibility and checkpoint execution pending
+Full production inference and deployment	incomplete	new root runs development study only
+No unsupported SOTA claim	implemented	status.json always reports sota_established=false

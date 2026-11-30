@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/mnt/data/Ontologue_Conditional_Audited/main.py", line 65, in <module>
+    if __name__=='__main__': raise SystemExit(main())
+                                              ~~~~^^
+  File "/mnt/data/Ontologue_Conditional_Audited/main.py", line 61, in main
+    if args.mode=='check': study.check()
+                           ~~~~~~~~~~~^^
+  File "/mnt/data/Ontologue_Conditional_Audited/conditional/pipeline.py", line 35, in check
+    if not shutil.which(tool): raise RuntimeError(f'Missing required executable: {tool}')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Missing required executable: diamond
