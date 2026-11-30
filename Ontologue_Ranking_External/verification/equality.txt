@@ -1,0 +1,1 @@
+PASS: exact equality of all six methods, all three aspects, all metrics and all thresholds in synthetic checkpoint-only replay.

@@ -1,0 +1,71 @@
+format-version: 1.2
+! Fictional ontology for code tests ONLY
+
+[Term]
+id: GO:0003674
+name: fixture GO:0003674
+namespace: molecular_function
+
+[Term]
+id: GO:0008150
+name: fixture GO:0008150
+namespace: biological_process
+
+[Term]
+id: GO:0005575
+name: fixture GO:0005575
+namespace: cellular_component
+
+[Term]
+id: GO:9900001
+name: fixture GO:9900001
+namespace: molecular_function
+is_a: GO:0003674
+
+[Term]
+id: GO:9900002
+name: fixture GO:9900002
+namespace: molecular_function
+is_a: GO:9900001
+
+[Term]
+id: GO:9900003
+name: fixture GO:9900003
+namespace: molecular_function
+is_a: GO:9900001
+
+[Term]
+id: GO:9900011
+name: fixture GO:9900011
+namespace: biological_process
+is_a: GO:0008150
+
+[Term]
+id: GO:9900012
+name: fixture GO:9900012
+namespace: biological_process
+is_a: GO:9900011
+
+[Term]
+id: GO:9900013
+name: fixture GO:9900013
+namespace: biological_process
+is_a: GO:9900011
+
+[Term]
+id: GO:9900021
+name: fixture GO:9900021
+namespace: cellular_component
+is_a: GO:0005575
+
+[Term]
+id: GO:9900022
+name: fixture GO:9900022
+namespace: cellular_component
+is_a: GO:9900021
+
+[Term]
+id: GO:9900023
+name: fixture GO:9900023
+namespace: cellular_component
+is_a: GO:9900021

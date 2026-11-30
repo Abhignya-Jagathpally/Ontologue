@@ -1,0 +1,69 @@
+{
+  "annotation_provenance": {
+    "status": "unverified_supplied_labels"
+  },
+  "base": {
+    "base.input": 72,
+    "base.no_nonroot_label": 0,
+    "base.unique_accessions": 72,
+    "base.unique_sequences": 72,
+    "historical_test.input": 2,
+    "historical_test.no_nonroot_label": 0,
+    "historical_test.unique_accessions": 2,
+    "historical_test.unique_sequences": 2
+  },
+  "evidence": {
+    "conservation": {
+      "denominator": 72,
+      "matched": 72,
+      "sha256": "22fa47d94455b012f37c48324f20f8145be3232940a72275042d7f37ae4b8bd0",
+      "source_rows": 72,
+      "status": "present"
+    },
+    "sites": {
+      "denominator": 72,
+      "matched": 72,
+      "sha256": "edf701ba3c24867b8dae860b9b65de1072d7c4eecd26081792b491c77bc8ae6d",
+      "source_rows": 72,
+      "status": "present"
+    },
+    "structure": {
+      "denominator": 72,
+      "matched": 72,
+      "sha256": "816c6db1519baeeb31d693fc8d0f04abda021dc1a25a6c5c2b4aab3bf76a691d",
+      "source_rows": 72,
+      "status": "present"
+    }
+  },
+  "evidence_by_partition": {
+    "audit": {
+      "conservation": 12,
+      "sites": 12,
+      "structure": 12
+    },
+    "train": {
+      "conservation": 48,
+      "sites": 48,
+      "structure": 48
+    },
+    "validation": {
+      "conservation": 12,
+      "sites": 12,
+      "structure": 12
+    }
+  },
+  "historical_nonoverlap": 1,
+  "historical_overlap_accessions": 0,
+  "historical_overlap_sequences": 1,
+  "limitations": [
+    "See annotation_provenance for the distinction between supplied and archived-GAF verified labels.",
+    "Cluster assignment alone is not an exhaustive cross-split alignment audit.",
+    "Historical test is descriptive only.",
+    "Evidence is attached for audit/auxiliary supervision, never used as query input by the sequence model."
+  ],
+  "partitions": {
+    "audit": 12,
+    "train": 48,
+    "validation": 12
+  }
+}

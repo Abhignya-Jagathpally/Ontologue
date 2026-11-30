@@ -1,0 +1,32 @@
+{
+  "mode": "fixture",
+  "parent_lock_sha256": "bf9f86e1cc2e5e31ba3126568b21ad0b54613c8b53c54e6479434d18dfe5b03d",
+  "configuration": {
+    "seed": 17,
+    "torch_threads": 4,
+    "neighbours": 50,
+    "euclidean_neighbours": 5,
+    "temperature": 0.05,
+    "query_batch": 64,
+    "budgets": [
+      1,
+      2
+    ],
+    "bootstrap": 100,
+    "projection": {
+      "hidden": 128,
+      "dropout": 0.1,
+      "epochs": 5,
+      "batch_size": 128,
+      "lr": 0.001,
+      "weight_decay": 0.01,
+      "unknown_weight": 0.25,
+      "positive_cap": 8
+    }
+  },
+  "train": 240,
+  "early": 192,
+  "audit": 192,
+  "external_opened": false,
+  "status": "exploratory candidate retrieval; not official CAFA or SOTA"
+}

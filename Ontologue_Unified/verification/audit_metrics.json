@@ -1,0 +1,116 @@
+{
+  "HiGO-R2-sharp-vote": {
+    "biological_process": {
+      "internal_fmax": 1.0,
+      "internal_ia_fmax": 1.0,
+      "internal_smin": 0.0,
+      "macro_auc_in_vocab": 1.0,
+      "macro_aupr_in_vocab": 1.0,
+      "mcc_at_0.5": 1.0,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 1.0,
+      "oracle_threshold_descriptive": 0.01,
+      "truth_pairs_outside_vocab": 0
+    },
+    "cellular_component": {
+      "internal_fmax": 1.0,
+      "internal_ia_fmax": 1.0,
+      "internal_smin": 0.0,
+      "macro_auc_in_vocab": 1.0,
+      "macro_aupr_in_vocab": 1.0,
+      "mcc_at_0.5": 1.0,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 1.0,
+      "oracle_threshold_descriptive": 0.01,
+      "truth_pairs_outside_vocab": 0
+    },
+    "molecular_function": {
+      "internal_fmax": 1.0,
+      "internal_ia_fmax": 1.0,
+      "internal_smin": 0.0,
+      "macro_auc_in_vocab": 1.0,
+      "macro_aupr_in_vocab": 1.0,
+      "mcc_at_0.5": 1.0,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 1.0,
+      "oracle_threshold_descriptive": 0.01,
+      "truth_pairs_outside_vocab": 0
+    }
+  },
+  "fixture-local-biological-17": {
+    "biological_process": {
+      "internal_fmax": 0.6666666666666666,
+      "internal_ia_fmax": 0.6666666666666666,
+      "internal_smin": 0.6009252125773316,
+      "macro_auc_in_vocab": 0.37500000000000006,
+      "macro_aupr_in_vocab": 0.46865079365079365,
+      "mcc_at_0.5": 0.0,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 0.5,
+      "oracle_threshold_descriptive": 0.01,
+      "truth_pairs_outside_vocab": 0
+    },
+    "cellular_component": {
+      "internal_fmax": 0.680952380952381,
+      "internal_ia_fmax": 0.680952380952381,
+      "internal_smin": 0.6346477588219924,
+      "macro_auc_in_vocab": 0.5277777777777779,
+      "macro_aupr_in_vocab": 0.5634259259259259,
+      "mcc_at_0.5": -0.20851441405707474,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 0.4583333333333333,
+      "oracle_threshold_descriptive": 0.55,
+      "truth_pairs_outside_vocab": 0
+    },
+    "molecular_function": {
+      "internal_fmax": 0.680952380952381,
+      "internal_ia_fmax": 0.680952380952381,
+      "internal_smin": 0.6508541396588878,
+      "macro_auc_in_vocab": 0.5972222222222222,
+      "macro_aupr_in_vocab": 0.6852693602693603,
+      "mcc_at_0.5": 0.0,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 0.5,
+      "oracle_threshold_descriptive": 0.02,
+      "truth_pairs_outside_vocab": 0
+    }
+  },
+  "frequency": {
+    "biological_process": {
+      "internal_fmax": 0.6666666666666666,
+      "internal_ia_fmax": 0.6666666666666666,
+      "internal_smin": 1.0,
+      "macro_auc_in_vocab": 0.5,
+      "macro_aupr_in_vocab": 0.5,
+      "mcc_at_0.5": 0.0,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 0.5,
+      "oracle_threshold_descriptive": 0.01,
+      "truth_pairs_outside_vocab": 0
+    },
+    "cellular_component": {
+      "internal_fmax": 0.6666666666666666,
+      "internal_ia_fmax": 0.6666666666666666,
+      "internal_smin": 1.0,
+      "macro_auc_in_vocab": 0.5,
+      "macro_aupr_in_vocab": 0.5,
+      "mcc_at_0.5": 0.0,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 0.5,
+      "oracle_threshold_descriptive": 0.01,
+      "truth_pairs_outside_vocab": 0
+    },
+    "molecular_function": {
+      "internal_fmax": 0.6666666666666666,
+      "internal_ia_fmax": 0.6666666666666666,
+      "internal_smin": 1.0,
+      "macro_auc_in_vocab": 0.5,
+      "macro_aupr_in_vocab": 0.5,
+      "mcc_at_0.5": 0.0,
+      "n": 12,
+      "observed_label_accuracy_at_0.5": 0.5,
+      "oracle_threshold_descriptive": 0.01,
+      "truth_pairs_outside_vocab": 0
+    }
+  }
+}

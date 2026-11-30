@@ -1,0 +1,2078 @@
+{
+  "biological_process": {
+    "1": {
+      "homology": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.3307291666666667,
+          "mean_observed_precision": 0.6614583333333334,
+          "ia_weighted_micro_recall": 0.3307291666666667,
+          "unsupported_positive_recall": 0.0,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 0.6614583333333334
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.0,
+            "mean_observed_precision": 0.0,
+            "ia_weighted_micro_recall": 0.0,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 0.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "raw_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.40372670807453415,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.40372670807453415,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.40372670807453415,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.40372670807453415,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.40372670807453415,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.40372670807453415,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      }
+    },
+    "2": {
+      "homology": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5807291666666666,
+          "mean_observed_precision": 0.5807291666666666,
+          "ia_weighted_micro_recall": 0.5807291666666666,
+          "unsupported_positive_recall": 0.0,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 1.3229166666666667
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.0,
+            "mean_observed_precision": 0.0,
+            "ia_weighted_micro_recall": 0.0,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 0.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 0.5,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "raw_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9921875,
+          "mean_observed_precision": 0.9921875,
+          "ia_weighted_micro_recall": 0.9921875,
+          "unsupported_positive_recall": 0.9813664596273292,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9769230769230769,
+            "mean_observed_precision": 0.9769230769230769,
+            "ia_weighted_micro_recall": 0.9769230769230769,
+            "unsupported_positive_recall": 0.9769230769230769,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.984375,
+          "mean_observed_precision": 0.984375,
+          "ia_weighted_micro_recall": 0.984375,
+          "unsupported_positive_recall": 0.9875776397515528,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9714285714285714,
+            "mean_observed_precision": 0.9714285714285714,
+            "ia_weighted_micro_recall": 0.9714285714285714,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9846153846153847,
+            "mean_observed_precision": 0.9846153846153847,
+            "ia_weighted_micro_recall": 0.9846153846153847,
+            "unsupported_positive_recall": 0.9846153846153847,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9817708333333334,
+          "mean_observed_precision": 0.9817708333333334,
+          "ia_weighted_micro_recall": 0.9817708333333334,
+          "unsupported_positive_recall": 0.968944099378882,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9615384615384616,
+            "mean_observed_precision": 0.9615384615384616,
+            "ia_weighted_micro_recall": 0.9615384615384616,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9615384615384616,
+            "mean_observed_precision": 0.9615384615384616,
+            "ia_weighted_micro_recall": 0.9615384615384616,
+            "unsupported_positive_recall": 0.9615384615384616,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9609375,
+          "mean_observed_precision": 0.9609375,
+          "ia_weighted_micro_recall": 0.9609375,
+          "unsupported_positive_recall": 0.937888198757764,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9857142857142858,
+            "mean_observed_precision": 0.9857142857142858,
+            "ia_weighted_micro_recall": 0.9857142857142858,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9423076923076923,
+            "mean_observed_precision": 0.9423076923076923,
+            "ia_weighted_micro_recall": 0.9423076923076923,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9384615384615385,
+            "mean_observed_precision": 0.9384615384615385,
+            "ia_weighted_micro_recall": 0.9384615384615385,
+            "unsupported_positive_recall": 0.9384615384615385,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.967741935483871,
+            "mean_observed_precision": 0.967741935483871,
+            "ia_weighted_micro_recall": 0.967741935483871,
+            "unsupported_positive_recall": 0.9354838709677419,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9114583333333334,
+          "mean_observed_precision": 0.9114583333333334,
+          "ia_weighted_micro_recall": 0.9114583333333334,
+          "unsupported_positive_recall": 0.7888198757763976,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9769230769230769,
+            "mean_observed_precision": 0.9769230769230769,
+            "ia_weighted_micro_recall": 0.9769230769230769,
+            "unsupported_positive_recall": 0.9769230769230769,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 0.5,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9140625,
+          "mean_observed_precision": 0.9140625,
+          "ia_weighted_micro_recall": 0.9140625,
+          "unsupported_positive_recall": 0.7950310559006211,
+          "unsupported_positive_pairs": 161,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9846153846153847,
+            "mean_observed_precision": 0.9846153846153847,
+            "ia_weighted_micro_recall": 0.9846153846153847,
+            "unsupported_positive_recall": 0.9846153846153847,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 0.5,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      }
+    }
+  },
+  "cellular_component": {
+    "1": {
+      "homology": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.3307291666666667,
+          "mean_observed_precision": 0.6614583333333334,
+          "ia_weighted_micro_recall": 0.3307291666666667,
+          "unsupported_positive_recall": 0.0,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 0.6614583333333334
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.0,
+            "mean_observed_precision": 0.0,
+            "ia_weighted_micro_recall": 0.0,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 0.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "raw_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.5,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.5,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.5,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.5,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.5,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.5,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 1.0
+          }
+        }
+      }
+    },
+    "2": {
+      "homology": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.6614583333333334,
+          "mean_observed_precision": 0.6614583333333334,
+          "ia_weighted_micro_recall": 0.6614583333333334,
+          "unsupported_positive_recall": 0.0,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 1.3229166666666667
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.0,
+            "mean_observed_precision": 0.0,
+            "ia_weighted_micro_recall": 0.0,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 0.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "raw_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.984375,
+          "mean_observed_precision": 0.984375,
+          "ia_weighted_micro_recall": 0.984375,
+          "unsupported_positive_recall": 0.9846153846153847,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9928571428571429,
+            "mean_observed_precision": 0.9928571428571429,
+            "ia_weighted_micro_recall": 0.9928571428571429,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9807692307692307,
+            "mean_observed_precision": 0.9807692307692307,
+            "ia_weighted_micro_recall": 0.9807692307692307,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9846153846153847,
+            "mean_observed_precision": 0.9846153846153847,
+            "ia_weighted_micro_recall": 0.9846153846153847,
+            "unsupported_positive_recall": 0.9846153846153847,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.967741935483871,
+            "mean_observed_precision": 0.967741935483871,
+            "ia_weighted_micro_recall": 0.967741935483871,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9765625,
+          "mean_observed_precision": 0.9765625,
+          "ia_weighted_micro_recall": 0.9765625,
+          "unsupported_positive_recall": 0.9846153846153847,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9642857142857143,
+            "mean_observed_precision": 0.9642857142857143,
+            "ia_weighted_micro_recall": 0.9642857142857143,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9807692307692307,
+            "mean_observed_precision": 0.9807692307692307,
+            "ia_weighted_micro_recall": 0.9807692307692307,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9846153846153847,
+            "mean_observed_precision": 0.9846153846153847,
+            "ia_weighted_micro_recall": 0.9846153846153847,
+            "unsupported_positive_recall": 0.9846153846153847,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.9838709677419355,
+            "mean_observed_precision": 0.9838709677419355,
+            "ia_weighted_micro_recall": 0.9838709677419355,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.96875,
+          "mean_observed_precision": 0.96875,
+          "ia_weighted_micro_recall": 0.96875,
+          "unsupported_positive_recall": 0.9615384615384616,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9714285714285714,
+            "mean_observed_precision": 0.9714285714285714,
+            "ia_weighted_micro_recall": 0.9714285714285714,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9615384615384616,
+            "mean_observed_precision": 0.9615384615384616,
+            "ia_weighted_micro_recall": 0.9615384615384616,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9615384615384616,
+            "mean_observed_precision": 0.9615384615384616,
+            "ia_weighted_micro_recall": 0.9615384615384616,
+            "unsupported_positive_recall": 0.9615384615384616,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.9838709677419355,
+            "mean_observed_precision": 0.9838709677419355,
+            "ia_weighted_micro_recall": 0.9838709677419355,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9635416666666666,
+          "mean_observed_precision": 0.9635416666666666,
+          "ia_weighted_micro_recall": 0.9635416666666666,
+          "unsupported_positive_recall": 0.9461538461538461,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9857142857142858,
+            "mean_observed_precision": 0.9857142857142858,
+            "ia_weighted_micro_recall": 0.9857142857142858,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9423076923076923,
+            "mean_observed_precision": 0.9423076923076923,
+            "ia_weighted_micro_recall": 0.9423076923076923,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9461538461538461,
+            "mean_observed_precision": 0.9461538461538461,
+            "ia_weighted_micro_recall": 0.9461538461538461,
+            "unsupported_positive_recall": 0.9461538461538461,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.967741935483871,
+            "mean_observed_precision": 0.967741935483871,
+            "ia_weighted_micro_recall": 0.967741935483871,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9947916666666666,
+          "mean_observed_precision": 0.9947916666666666,
+          "ia_weighted_micro_recall": 0.9947916666666666,
+          "unsupported_positive_recall": 0.9846153846153847,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9846153846153847,
+            "mean_observed_precision": 0.9846153846153847,
+            "ia_weighted_micro_recall": 0.9846153846153847,
+            "unsupported_positive_recall": 0.9846153846153847,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9947916666666666,
+          "mean_observed_precision": 0.9947916666666666,
+          "ia_weighted_micro_recall": 0.9947916666666666,
+          "unsupported_positive_recall": 0.9846153846153847,
+          "unsupported_positive_pairs": 130,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9846153846153847,
+            "mean_observed_precision": 0.9846153846153847,
+            "ia_weighted_micro_recall": 0.9846153846153847,
+            "unsupported_positive_recall": 0.9846153846153847,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": null,
+            "unsupported_positive_pairs": 0,
+            "mean_candidate_count": 2.0
+          }
+        }
+      }
+    }
+  },
+  "molecular_function": {
+    "1": {
+      "homology": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.3307291666666667,
+          "mean_observed_precision": 0.6614583333333334,
+          "ia_weighted_micro_recall": 0.3307291666666667,
+          "unsupported_positive_recall": 0.0,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 0.6614583333333334
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.0,
+            "mean_observed_precision": 0.0,
+            "ia_weighted_micro_recall": 0.0,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 0.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "raw_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.31100478468899523,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.31100478468899523,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.31100478468899523,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.31100478468899523,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.31100478468899523,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.5,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 0.5,
+          "unsupported_positive_recall": 0.31100478468899523,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 1.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 1.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 1.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.5,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 1.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 1.0
+          }
+        }
+      }
+    },
+    "2": {
+      "homology": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.4557291666666667,
+          "mean_observed_precision": 0.4557291666666667,
+          "ia_weighted_micro_recall": 0.4557291666666667,
+          "unsupported_positive_recall": 0.0,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 1.3229166666666667
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.8428571428571429,
+            "mean_observed_precision": 0.8428571428571429,
+            "ia_weighted_micro_recall": 0.8428571428571429,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 0.5,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.0,
+            "mean_observed_precision": 0.0,
+            "ia_weighted_micro_recall": 0.0,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 0.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 0.5,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "raw_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 1.0,
+          "mean_observed_precision": 1.0,
+          "ia_weighted_micro_recall": 1.0,
+          "unsupported_positive_recall": 1.0,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.984375,
+          "mean_observed_precision": 0.984375,
+          "ia_weighted_micro_recall": 0.984375,
+          "unsupported_positive_recall": 0.9712918660287081,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9857142857142858,
+            "mean_observed_precision": 0.9857142857142858,
+            "ia_weighted_micro_recall": 0.9857142857142858,
+            "unsupported_positive_recall": 0.9090909090909091,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9807692307692307,
+            "mean_observed_precision": 0.9807692307692307,
+            "ia_weighted_micro_recall": 0.9807692307692307,
+            "unsupported_positive_recall": 0.9615384615384616,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9846153846153847,
+            "mean_observed_precision": 0.9846153846153847,
+            "ia_weighted_micro_recall": 0.9846153846153847,
+            "unsupported_positive_recall": 0.9846153846153847,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.9838709677419355,
+            "mean_observed_precision": 0.9838709677419355,
+            "ia_weighted_micro_recall": 0.9838709677419355,
+            "unsupported_positive_recall": 0.967741935483871,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9869791666666666,
+          "mean_observed_precision": 0.9869791666666666,
+          "ia_weighted_micro_recall": 0.9869791666666666,
+          "unsupported_positive_recall": 0.9760765550239234,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9928571428571429,
+            "mean_observed_precision": 0.9928571428571429,
+            "ia_weighted_micro_recall": 0.9928571428571429,
+            "unsupported_positive_recall": 0.9545454545454546,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9423076923076923,
+            "mean_observed_precision": 0.9423076923076923,
+            "ia_weighted_micro_recall": 0.9423076923076923,
+            "unsupported_positive_recall": 0.8846153846153846,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.9838709677419355,
+            "mean_observed_precision": 0.9838709677419355,
+            "ia_weighted_micro_recall": 0.9838709677419355,
+            "unsupported_positive_recall": 0.967741935483871,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.9739583333333334,
+          "mean_observed_precision": 0.9739583333333334,
+          "ia_weighted_micro_recall": 0.9739583333333334,
+          "unsupported_positive_recall": 0.9521531100478469,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.9857142857142858,
+            "mean_observed_precision": 0.9857142857142858,
+            "ia_weighted_micro_recall": 0.9857142857142858,
+            "unsupported_positive_recall": 0.9090909090909091,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.9038461538461539,
+            "mean_observed_precision": 0.9038461538461539,
+            "ia_weighted_micro_recall": 0.9038461538461539,
+            "unsupported_positive_recall": 0.8076923076923077,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9923076923076923,
+            "mean_observed_precision": 0.9923076923076923,
+            "ia_weighted_micro_recall": 0.9923076923076923,
+            "unsupported_positive_recall": 0.9923076923076923,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.967741935483871,
+            "mean_observed_precision": 0.967741935483871,
+            "ia_weighted_micro_recall": 0.967741935483871,
+            "unsupported_positive_recall": 0.9354838709677419,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.8125,
+          "mean_observed_precision": 0.8125,
+          "ia_weighted_micro_recall": 0.8125,
+          "unsupported_positive_recall": 0.6555023923444976,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.85,
+            "mean_observed_precision": 0.85,
+            "ia_weighted_micro_recall": 0.85,
+            "unsupported_positive_recall": 0.045454545454545456,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5192307692307693,
+            "mean_observed_precision": 0.5192307692307693,
+            "ia_weighted_micro_recall": 0.5192307692307693,
+            "unsupported_positive_recall": 0.038461538461538464,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 1.0,
+            "mean_observed_precision": 1.0,
+            "ia_weighted_micro_recall": 1.0,
+            "unsupported_positive_recall": 1.0,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5806451612903226,
+            "mean_observed_precision": 0.5806451612903226,
+            "ia_weighted_micro_recall": 0.5806451612903226,
+            "unsupported_positive_recall": 0.16129032258064516,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "proteins": 192,
+          "mean_observed_recall": 0.796875,
+          "mean_observed_precision": 0.796875,
+          "ia_weighted_micro_recall": 0.796875,
+          "unsupported_positive_recall": 0.6267942583732058,
+          "unsupported_positive_pairs": 209,
+          "mean_candidate_count": 2.0
+        },
+        "identity_bins": {
+          "close_covered": {
+            "proteins": 70,
+            "mean_observed_recall": 0.8428571428571429,
+            "mean_observed_precision": 0.8428571428571429,
+            "ia_weighted_micro_recall": 0.8428571428571429,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 22,
+            "mean_candidate_count": 2.0
+          },
+          "intermediate_50_80": {
+            "proteins": 26,
+            "mean_observed_recall": 0.5,
+            "mean_observed_precision": 0.5,
+            "ia_weighted_micro_recall": 0.5,
+            "unsupported_positive_recall": 0.0,
+            "unsupported_positive_pairs": 26,
+            "mean_candidate_count": 2.0
+          },
+          "no_hit": {
+            "proteins": 65,
+            "mean_observed_recall": 0.9846153846153847,
+            "mean_observed_precision": 0.9846153846153847,
+            "ia_weighted_micro_recall": 0.9846153846153847,
+            "unsupported_positive_recall": 0.9846153846153847,
+            "unsupported_positive_pairs": 130,
+            "mean_candidate_count": 2.0
+          },
+          "remote_30_50": {
+            "proteins": 31,
+            "mean_observed_recall": 0.5483870967741935,
+            "mean_observed_precision": 0.5483870967741935,
+            "ia_weighted_micro_recall": 0.5483870967741935,
+            "unsupported_positive_recall": 0.0967741935483871,
+            "unsupported_positive_pairs": 31,
+            "mean_candidate_count": 2.0
+          }
+        }
+      }
+    }
+  }
+}

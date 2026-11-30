@@ -1,0 +1,51 @@
+[ontology] 12 terms, 9 safe same-aspect edges
+[data] reading tests/proteins.jsonl, sha256=5d941e05a00d915c5842a5e2d43053b8db313478e4502bcc270f549490b1bfff
+[data:fixture] before cleaning rows=1,008
+[data:fixture] after cleaning rows=1,008, issues={}, lengths=96..96
+[cohort:train] proteins=240, groups=48
+[cohort:early] proteins=192, groups=96
+[cohort:route] proteins=192, groups=96
+[cohort:calibrate] proteins=192, groups=96
+[cohort:audit] proteins=192, groups=96
+[vocabulary] 9 train-supported terms, 6 edges
+[homology] reference proteins=240, terms=9
+test_attention_padding_gradient_and_explanation (test_pipeline.PipelineTests.test_attention_padding_gradient_and_explanation) ... ok
+test_cache_roundtrip (test_pipeline.PipelineTests.test_cache_roundtrip) ... [cache] before unique=5, residues=480, bytes=24,960
+[cache] encoded=3/5, residues=288
+[cache] after shape=(480, 26), dtype=float16
+[cache] reuse verified manifest: /tmp/tmpecxnonnu/cache, shape=(480, 26)
+ok
+test_closure_idempotence_and_multiple_aspects (test_pipeline.PipelineTests.test_closure_idempotence_and_multiple_aspects) ... ok
+test_fixture_exercises_multiple_regimes (test_pipeline.PipelineTests.test_fixture_exercises_multiple_regimes) ... [homology:test_regimes] search before queries=192
+[homology:test_regimes] search after hits=579, no_hit=65
+[homology:test_regimes] scores=(192, 9), no_hit=65, aspect_missing=195
+ok
+test_missing_aspect_loss_mask (test_pipeline.PipelineTests.test_missing_aspect_loss_mask) ... ok
+test_monotonic_calibration_and_perfect_metrics (test_pipeline.PipelineTests.test_monotonic_calibration_and_perfect_metrics) ... ok
+test_paired_bootstrap_and_nohit_fallback (test_pipeline.PipelineTests.test_paired_bootstrap_and_nohit_fallback) ... [homology:none] scores=(20, 9), no_hit=20, aspect_missing=60
+ok
+test_protein_gate_ablation_is_constant_within_aspect (test_pipeline.PipelineTests.test_protein_gate_ablation_is_constant_within_aspect) ... ok
+test_retrieval_vote_and_partial_aspects (test_pipeline.PipelineTests.test_retrieval_vote_and_partial_aspects) ... [homology] reference proteins=2, terms=9
+[homology:test] scores=(1, 9), no_hit=0, aspect_missing=1
+ok
+test_router_missing_protection_and_gradient (test_pipeline.PipelineTests.test_router_missing_protection_and_gradient) ... ok
+test_splits_and_restoration (test_pipeline.PipelineTests.test_splits_and_restoration) ... [cohort:train] proteins=240, groups=48
+[cohort:early] proteins=192, groups=96
+[cohort:route] proteins=192, groups=96
+[cohort:calibrate] proteins=192, groups=96
+[cohort:audit] proteins=192, groups=96
+[cohort:train] proteins=240, groups=48
+[cohort:early] proteins=192, groups=96
+[cohort:route] proteins=192, groups=96
+[cohort:calibrate] proteins=192, groups=96
+[cohort:audit] proteins=192, groups=96
+[cohort:train] proteins=240, groups=48
+[cohort:early] proteins=192, groups=96
+[cohort:route] proteins=192, groups=96
+[cohort:calibrate] proteins=192, groups=96
+ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.232s
+
+OK

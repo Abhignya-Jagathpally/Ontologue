@@ -1,0 +1,9 @@
+test_keep_homology (test_ranking.CandidateTests.test_keep_homology) ... ok
+test_no_candidates (test_ranking.CandidateTests.test_no_candidates) ... ok
+test_no_hit (test_ranking.CandidateTests.test_no_hit) ... ok
+test_tie_break (test_ranking.CandidateTests.test_tie_break) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

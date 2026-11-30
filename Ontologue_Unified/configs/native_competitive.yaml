@@ -1,0 +1,220 @@
+registry:
+  checkout_root: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_unified/upstream
+  repositories:
+    Ontologue-master:
+      url: https://github.com/Abhignya-Jagathpally/Ontologue.git
+      commit: d10583875806da49ef2cad9faeabf34b3589df2c
+    Ontologue-v2:
+      url: https://github.com/Abhignya-Jagathpally/Ontologue.git
+      commit: 89814b4549490137519e98753d92c1ee8ec89677
+    Ontologue-log:
+      url: https://github.com/Abhignya-Jagathpally/Ontologue.git
+      commit: cec506c61b1d3f30492206b700769f4c6bffa00c
+    PFA:
+      url: https://github.com/Abhignya-Jagathpally/PFA.git
+      commit: 402e7632f6627ae4a96eac759f3fde8484071f80
+    ProteinGO:
+      url: https://github.com/Abhignya-Jagathpally/ProteinGO.git
+      commit: 44d4b9a0cca4534a446adb794d88c620096b4e57
+data:
+  mode: real
+  cutoff: '2023-02-28'
+  ontology_release: '2023-01-01'
+  ontology: /home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/go-basic_gogpt.obo
+  ontology_sha256: 0c0062efbb1b199a6a54e62c0c48ff0038d39173aecc7edfab66a20090d5ec2d
+  base:
+    dataset: wanglab/gogpt-training-data
+    split: train
+    revision: 34a7905452d33f4f8599ac2dff1ec402437093e3
+  historical_test:
+    dataset: wanglab/bioreason-pro-test-data
+    split: test
+    revision: a18315a77d27dd4fe5a28b9b757695cff4ba4e3f
+  groups: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_unified/runs/clusters/groups.tsv
+  partitions: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_unified/runs/clusters/partitions.tsv
+  minimum_evidence_train:
+    structure: 0
+    conservation: 0
+    sites: 0
+  evidence:
+    structure:
+      path: null
+      source: null
+      release: null
+      sha256: null
+    conservation:
+      path: null
+      source: null
+      release: null
+      sha256: null
+    sites:
+      path: null
+      source: null
+      release: null
+      sha256: null
+  split:
+    identity: 0.3
+    coverage: 0.8
+    seed: 17
+    validation_fraction: 0.1
+    audit_fraction: 0.1
+    threads: 16
+    single_step: true
+  annotation_verification:
+    gaf: null
+    gaf_sha256: null
+    release: null
+    fasta: null
+    fasta_sha256: null
+    sequence_release: null
+    restrict_to_verified: false
+    allow_unverified_development: true
+  split_lock: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_unified/runs/clusters/split_lock.json
+pilot:
+  mode: real
+  device: cuda
+  threads: 8
+  seeds:
+  - 17
+  sample_seed: 17
+  max_rows:
+    train: 512
+    validation: 96
+    audit: 96
+  max_residues: 1022
+  min_term_count: 1
+  token_budget: 2048
+  max_batch: 8
+  term_chunk: 128
+  unknown_terms_per_batch: 256
+  unknown_weight: 0.15
+  hierarchy_weight: 0.1
+  width: 128
+  lr: 0.0003
+  epochs: 2
+  log_every: 25
+  ia: /home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/IA.txt
+  ia_sha256: 9612326576384847c02ab08a5e9ea0558766a6ce3ec076a1664f975344cf498f
+  sharp_retrieval: true
+  experiments:
+  - name: frozen-mean
+    encoder:
+      kind: frozen
+      name: facebook/esm2_t12_35M_UR50D
+      revision: 6fbf070e65b0b7291e7bbcd451118c216cff79d8
+      rank: 8
+    readout: mean
+    aux_weights:
+      structure: 0.0
+      conservation: 0.0
+      sites: 0.0
+    shuffle_evidence: false
+  - name: lora-mean
+    encoder:
+      kind: lora
+      name: facebook/esm2_t12_35M_UR50D
+      revision: 6fbf070e65b0b7291e7bbcd451118c216cff79d8
+      rank: 8
+    readout: mean
+    aux_weights:
+      structure: 0.0
+      conservation: 0.0
+      sites: 0.0
+    shuffle_evidence: false
+  - name: lora-local
+    encoder:
+      kind: lora
+      name: facebook/esm2_t12_35M_UR50D
+      revision: 6fbf070e65b0b7291e7bbcd451118c216cff79d8
+      rank: 8
+    readout: local
+    aux_weights:
+      structure: 0.0
+      conservation: 0.0
+      sites: 0.0
+    shuffle_evidence: false
+native:
+  HiGO-R2:
+    repository: PFA
+    pythonpath: src
+    args:
+    - -m
+    - cafa6.predict_r2
+    - --fasta
+    - /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_pilot_repair/runs/native_competitive/pilot_validation.fasta
+    - --out
+    - '{out}/predictions'
+    - --exclude-self
+  HiGO-R2-self-test:
+    repository: PFA
+    pythonpath: src
+    args:
+    - -m
+    - cafa6.predict_r2
+    - --self-test
+    - --out
+    - '{out}'
+evo:
+  data:
+    cutoff: '2025-01-01'
+    target_end: '2026-01-01'
+    reference_gaf_release: null
+    target_gaf_release: null
+    sequence_release: null
+    family_release: null
+    ontology_release: null
+    fasta: /path/to/archived/proteins.fasta
+    families: /path/to/accession_family.tsv
+    ontology: /path/to/archived/go-basic.obo
+    reference_gaf: /path/to/pre-cutoff.gaf.gz
+    target_gaf: /path/to/post-cutoff.gaf.gz
+  panel:
+    sites: null
+    site_release: null
+  evaluation:
+    seed: 17
+    C: 1.0
+    require_sites: true
+    min_per_class: 30
+    min_families: 20
+    bootstrap: 1000
+  goalpha:
+    repo: /path/to/GOAlpha
+    commit: null
+    model_dir: /path/to/CAFA6_model
+    model_archive: /path/to/CAFA6_model.tar.gz
+    hf_revision: null
+    archive_sha256: null
+    image: null
+    query_fasta: /path/to/query.fasta
+    output_dir: /path/to/new/goalpha-run
+    threads: 16
+    batch_size: 100
+    provenance_verified: false
+    components: []
+    prepared:
+      species_file: /path/to/species.txt
+      embedding_dir: null
+      structure_dir: null
+      interpro_out: null
+      text_file: null
+  audit:
+    fasta: /path/to/query.fasta
+    truth: /path/to/truth.tsv
+    ontology: /path/to/go-basic.obo
+    ia: /path/to/ia.tsv
+    threads: 16
+    official: true
+    methods:
+      goalpha:
+        path: /path/to/result.txt
+        sha256: null
+        rows: null
+        proteins_with_scores: null
+        provenance: unverified
+      homology:
+        path: /path/to/homology.tsv
+        sha256: null
+        rows: null
+        proteins_with_scores: null
+        provenance: unverified

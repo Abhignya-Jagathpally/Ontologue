@@ -1,0 +1,48 @@
+[start] prepare configuration=/tmp/tmp.bqeCo8YuNN/input/config.yaml output=/tmp/tmp.bqeCo8YuNN/prepared
+[base:base] {'base.input': 72, 'base.no_nonroot_label': 0, 'base.unique_accessions': 72, 'base.unique_sequences': 72}
+[base:historical_test] {'base.input': 72, 'base.no_nonroot_label': 0, 'base.unique_accessions': 72, 'base.unique_sequences': 72, 'historical_test.input': 2, 'historical_test.no_nonroot_label': 0, 'historical_test.unique_accessions': 2, 'historical_test.unique_sequences': 2}
+[overlap] historical=2, shared_accessions=0, strict_nonoverlap=1
+[join:structure] before proteins=72
+[join:structure] after {'source_rows': 72, 'matched': 72, 'denominator': 72, 'status': 'present', 'sha256': '816c6db1519baeeb31d693fc8d0f04abda021dc1a25a6c5c2b4aab3bf76a691d'}
+[join:conservation] before proteins=72
+[join:conservation] after {'source_rows': 72, 'matched': 72, 'denominator': 72, 'status': 'present', 'sha256': '22fa47d94455b012f37c48324f20f8145be3232940a72275042d7f37ae4b8bd0'}
+[join:sites] before proteins=72
+[join:sites] after {'source_rows': 72, 'matched': 72, 'denominator': 72, 'status': 'present', 'sha256': 'edf701ba3c24867b8dae860b9b65de1072d7c4eecd26081792b491c77bc8ae6d'}
+[data] partitions={'train': 48, 'validation': 12, 'audit': 12} evidence={'train': {'structure': 48, 'conservation': 48, 'sites': 48}, 'validation': {'structure': 12, 'conservation': 12, 'sites': 12}, 'audit': {'structure': 12, 'conservation': 12, 'sites': 12}}
+[complete] prepare
+[start] pilot configuration=/tmp/tmp.bqeCo8YuNN/input/config.yaml output=/tmp/tmp.bqeCo8YuNN/pilot
+[pilot:train] input=48 eligible=48 selected=48 excluded_length_or_empty=0
+[pilot:validation] input=12 eligible=12 selected=12 excluded_length_or_empty=0
+[pilot:audit] input=12 eligible=12 selected=12 excluded_length_or_empty=0
+[vocab] training-only terms=6 edges=0; device=cpu
+[sharp-KNN] before queries=12 references=48; after hit_queries=12 nonzero=36
+[model:fixture-mean-17] parameters=1,897 trainable=1,065
+[fixture-mean-17] epoch=1 batch=1 lengths=[26, 30, 28, 25, 27, 28, 26, 29] loss=0.692242 grad=0.1229 components={'go': 0.6922423839569092, 'hierarchy': 0.0, 'conservation': 0.0, 'sites': 0.0, 'structure': 0.0}
+[fixture-mean-17] {'epoch': 1, 'train_loss': 0.6935895085334778, 'validation_go_loss': 0.6936728358268738}
+[fixture-mean-17] epoch=2 batch=1 lengths=[27, 25, 29, 25, 26, 24, 27, 30] loss=0.695043 grad=0.1324 components={'go': 0.6950433254241943, 'hierarchy': 0.0, 'conservation': 0.0, 'sites': 0.0, 'structure': 0.0}
+[fixture-mean-17] {'epoch': 2, 'train_loss': 0.6931166478565761, 'validation_go_loss': 0.6936720311641693}
+[model:fixture-local-17] parameters=1,897 trainable=1,065
+[fixture-local-17] epoch=1 batch=1 lengths=[26, 30, 28, 25, 27, 28, 26, 29] loss=0.692015 grad=0.1222 components={'go': 0.6920148730278015, 'hierarchy': 0.0, 'conservation': 0.0, 'sites': 0.0, 'structure': 0.0}
+[fixture-local-17] {'epoch': 1, 'train_loss': 0.6935845954077584, 'validation_go_loss': 0.6936073303222656}
+[fixture-local-17] epoch=2 batch=1 lengths=[27, 25, 29, 25, 26, 24, 27, 30] loss=0.695251 grad=0.1332 components={'go': 0.6952514052391052, 'hierarchy': 0.0, 'conservation': 0.0, 'sites': 0.0, 'structure': 0.0}
+[fixture-local-17] {'epoch': 2, 'train_loss': 0.6930367350578308, 'validation_go_loss': 0.6936111152172089}
+[model:fixture-local-biological-17] parameters=1,897 trainable=1,065
+[fixture-local-biological-17] epoch=1 batch=1 lengths=[26, 30, 28, 25, 27, 28, 26, 29] loss=1.098423 grad=0.1439 components={'go': 0.6920148730278015, 'hierarchy': 0.0, 'structure': 0.7331961989402771, 'conservation': 0.034845344722270966, 'sites': 3.296035051345825}
+[fixture-local-biological-17] {'epoch': 1, 'train_loss': 1.0987591573170252, 'validation_go_loss': 0.6935928761959076}
+[fixture-local-biological-17] epoch=2 batch=1 lengths=[27, 25, 29, 25, 26, 24, 27, 30] loss=1.098850 grad=0.1465 components={'go': 0.6952944397926331, 'hierarchy': 0.0, 'structure': 0.7270479798316956, 'conservation': 0.03314635530114174, 'sites': 3.2753665447235107}
+[fixture-local-biological-17] {'epoch': 2, 'train_loss': 1.0964106661932809, 'validation_go_loss': 0.6935808956623077}
+[model:fixture-local-shuffled-17] parameters=1,897 trainable=1,065
+[fixture-local-shuffled-17] epoch=1 batch=1 lengths=[26, 30, 28, 25, 27, 28, 26, 29] loss=1.096335 grad=0.1383 components={'go': 0.6920148730278015, 'hierarchy': 0.0, 'structure': 0.7133941650390625, 'conservation': 0.03595107048749924, 'sites': 3.2938575744628906}
+[fixture-local-shuffled-17] {'epoch': 1, 'train_loss': 1.1000068187713623, 'validation_go_loss': 0.6935989856719971}
+[fixture-local-shuffled-17] epoch=2 batch=1 lengths=[27, 25, 29, 25, 26, 24, 27, 30] loss=1.095114 grad=0.1488 components={'go': 0.6952834725379944, 'hierarchy': 0.0, 'structure': 0.7088663578033447, 'conservation': 0.03296474367380142, 'sites': 3.2564754486083984}
+[fixture-local-shuffled-17] {'epoch': 2, 'train_loss': 1.098759310586112, 'validation_go_loss': 0.6935884654521942}
+[pilot] completed; no SOTA claim
+[complete] pilot
+[start] confirm configuration=/tmp/tmp.bqeCo8YuNN/input/config.yaml output=/tmp/tmp.bqeCo8YuNN/audit
+[pilot:train] input=48 eligible=48 selected=48 excluded_length_or_empty=0
+[pilot:validation] input=12 eligible=12 selected=12 excluded_length_or_empty=0
+[pilot:audit] input=12 eligible=12 selected=12 excluded_length_or_empty=0
+[vocab] training-only terms=6 edges=0; device=cpu
+[sharp-KNN] before queries=12 references=48; after hit_queries=12 nonzero=36
+[confirm] paired results={'HiGO-R2-sharp-vote': {'biological_process': {'delta_fixed_f': -0.26315789473684215, 'ci95': [-0.33333333333333337, -0.19999999999999996], 'groups': 6, 'model_fixed_f': 0.7368421052631579, 'baseline_fixed_f': 1.0}, 'cellular_component': {'delta_fixed_f': -0.33333333333333337, 'ci95': [-0.33333333333333337, -0.33333333333333337], 'groups': 6, 'model_fixed_f': 0.6666666666666666, 'baseline_fixed_f': 1.0}, 'molecular_function': {'delta_fixed_f': -0.33333333333333337, 'ci95': [-0.33333333333333337, -0.33333333333333337], 'groups': 6, 'model_fixed_f': 0.6666666666666666, 'baseline_fixed_f': 1.0}}, 'frequency': {'biological_process': {'delta_fixed_f': 0.07017543859649122, 'ci95': [0.0, 0.13333333333333341], 'groups': 6, 'model_fixed_f': 0.7368421052631579, 'baseline_fixed_f': 0.6666666666666666}, 'cellular_component': {'delta_fixed_f': 0.0, 'ci95': [0.0, 0.0], 'groups': 6, 'model_fixed_f': 0.6666666666666666, 'baseline_fixed_f': 0.6666666666666666}, 'molecular_function': {'delta_fixed_f': 0.0, 'ci95': [0.0, 0.0], 'groups': 6, 'model_fixed_f': 0.6666666666666666, 'baseline_fixed_f': 0.6666666666666666}}}; no SOTA claim
+[complete] confirm

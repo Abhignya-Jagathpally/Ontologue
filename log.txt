@@ -1,0 +1,388 @@
+
+[Ontologue] === Stage 1/9: Load config ===
+[config] Loading YAML config: configs/full.yaml
+[config] Sections loaded:
+  - seed: 42
+  - experiment_name: phase1_full
+  - device: auto
+  - data: keys=['train_source', 'test_source', 'cache_dir', 'data_dir', 'embedding_cache_dir', 'debug_max_rows', 'split']
+  - encoder: keys=['backbone', 'checkpoint', 'frozen', 'peft']
+  - model: keys=['head', 'decoder_checkpoint', 'bidirectional']
+  - train: keys=['batch_size', 'epochs', 'lr', 'optimizer', 'output_dir']
+  - eval: keys=['metrics', 'baselines', 'cafaeval']
+[main] output_dir=/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full
+
+[Ontologue] === Stage 2/9: Seed + device ===
+[main] Setting seed=42
+[main] Using device=cuda
+
+[Ontologue] === Stage 3/9: Load + preprocess data ===
+[data_loading 15:54:42 +     1s] loading train split from wanglab/gogpt-training-data (cache_dir=/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/hf_cache)
+[data_loading] train rows loaded: 120143
+[data_loading 15:54:43 +     2s] loading test split from wanglab/bioreason-pro-test-data (cache_dir=/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/hf_cache)
+[data_loading] test rows loaded: 8630
+[data_preprocessing] raw train rows: 120143
+[data_preprocessing] raw test rows: 8630
+[data_preprocessing] train: removed 2259 exact-duplicate sequences (120143 -> 117884)
+[data_preprocessing] test: removed 102 exact-duplicate sequences (8630 -> 8528)
+[data_preprocessing] train: dropped 0 rows with malformed/missing fields (117884 -> 117884)
+[data_preprocessing] test: dropped 0 rows with malformed/missing fields (8528 -> 8528)
+[data_preprocessing] WARNING: neither `mmseqs` nor `diamond` found on PATH -- falling back to a SIMPLE RANDOM/DEDUP split. This does NOT check homology leakage between train/val. Install MMseqs2 or DIAMOND for the rigorous identity-stratified split described in research_workspace/GUARDRAILS.md.
+[data_preprocessing] random fallback split: train=106096 val=11788 (val_fraction=0.1, seed=42)
+[data_preprocessing] identity-to-train bins not computed (no mmseqs2/diamond); all rows bucketed under 'no_hit'
+[data_preprocessing] final split sizes: train=106096 val=11788 test=8528
+[data_preprocessing] test identity-bin counts: {'lt30': 0, '30_50': 0, '50_80': 0, 'ge80': 0, 'no_hit': 8528}
+[data_preprocessing] val identity-bin counts (identity to final train): {'lt30': 0, '30_50': 0, '50_80': 0, 'ge80': 0, 'no_hit': 11788}
+[data_preprocessing] split method used: random_fallback
+[data_balance 15:54:55 +    14s] computing label frequency over 106096 train rows
+[data_balance] distinct GO terms observed in train: 30301
+[data_balance] balanced terms (positive rate in [30%, 70%]): 13
+[data_balance] imbalanced terms (outside that band): 30288
+[data_balance] most frequent terms: [('GO:0005575', 71741), ('GO:0110165', 70484), ('GO:0008150', 67987), ('GO:0003674', 60684), ('GO:0005622', 54478)]
+[data_balance] least frequent terms: [('GO:1905746', 1), ('GO:0010732', 1), ('GO:0010734', 1), ('GO:0140027', 1), ('GO:0048353', 1)]
+[data_balance] metric regime per goal.md: 13 balanced term(s) -> score with precision/recall; 30288 imbalanced term(s) -> score with sensitivity/specificity
+[data_balance] wrote balance report to /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/data_balance_report.json
+
+[Ontologue] === Stage 4/9: Build ESM2 encoder + extract/select features ===
+[esm_encoder 15:54:57 +    16s] building EsmEncoder
+[esm_encoder 15:54:57 +    16s] loading tokenizer + model from checkpoint=facebook/esm2_t12_35M_UR50D
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 8874.37it/s]
+[transformers] [1mEsmModel LOAD REPORT[0m from: facebook/esm2_t12_35M_UR50D
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[esm_encoder] model loaded: checkpoint=facebook/esm2_t12_35M_UR50D hidden_dim=480
+[esm_encoder] max_sequence_length=1022 (truncates outlier sequences, see module docstring)
+[esm_encoder] backbone frozen: trainable_params=0 total_params=33500401
+[esm_encoder] EsmEncoder(checkpoint=facebook/esm2_t12_35M_UR50D, hidden_dim=480, frozen=True, trainable_params=0, total_params=33500401)
+[feature_extraction 15:55:00 +    19s] extracting mean-pool features, batch_size=256, cache_dir=/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/cache
+[feature_extraction] train: loaded cached embeddings from /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/cache/train_4f9eb2f0c31ffd44.pt
+[feature_extraction] train: embeddings shape=(106096, 480) (from cache)
+[feature_extraction] val: loaded cached embeddings from /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/cache/val_908cd3034eb0cf1a.pt
+[feature_extraction] val: embeddings shape=(11788, 480) (from cache)
+[feature_extraction] test: loaded cached embeddings from /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/cache/test_02488d6ee5a2aaa3.pt
+[feature_extraction] test: embeddings shape=(8528, 480) (from cache)
+[feature_extraction] hidden_dim=480
+[feature_selection 15:55:13 +    32s] fitting static PCA on train embeddings: n_train=106096 hidden_dim=480
+[feature_selection] eigenvalue spectrum (explained variance ratio), first 20 components:
+[feature_selection]   PC1: evr=0.265408 cumulative=0.265408
+[feature_selection]   PC2: evr=0.083100 cumulative=0.348508
+[feature_selection]   PC3: evr=0.070807 cumulative=0.419315
+[feature_selection]   PC4: evr=0.042290 cumulative=0.461604
+[feature_selection]   PC5: evr=0.030397 cumulative=0.492001
+[feature_selection]   PC6: evr=0.029128 cumulative=0.521129
+[feature_selection]   PC7: evr=0.025337 cumulative=0.546466
+[feature_selection]   PC8: evr=0.020970 cumulative=0.567436
+[feature_selection]   PC9: evr=0.019891 cumulative=0.587327
+[feature_selection]   PC10: evr=0.018079 cumulative=0.605406
+[feature_selection]   PC11: evr=0.015518 cumulative=0.620924
+[feature_selection]   PC12: evr=0.014555 cumulative=0.635480
+[feature_selection]   PC13: evr=0.013810 cumulative=0.649289
+[feature_selection]   PC14: evr=0.013224 cumulative=0.662513
+[feature_selection]   PC15: evr=0.012025 cumulative=0.674538
+[feature_selection]   PC16: evr=0.011309 cumulative=0.685846
+[feature_selection]   PC17: evr=0.010317 cumulative=0.696163
+[feature_selection]   PC18: evr=0.009890 cumulative=0.706053
+[feature_selection]   PC19: evr=0.009196 cumulative=0.715249
+[feature_selection]   PC20: evr=0.008569 cumulative=0.723818
+[feature_selection] no override set -- selecting smallest k reaching 95% cumulative explained variance: n_components=139 (cumulative evr=0.950171)
+[feature_selection] train: dims 480 -> 139 (shape (106096, 139))
+[feature_selection] val: dims 480 -> 139 (shape (11788, 139))
+[feature_selection] test: dims 480 -> 139 (shape (8528, 139))
+
+[Ontologue] === Stage 5/9: Build model (+ PEFT / alignment / quantization / pruning per config) ===
+[model 15:55:14 +    33s] build_model: head='instruction_text2text', decoder_checkpoint='google/flan-t5-small'
+[model] encoder: EsmEncoder(checkpoint=facebook/esm2_t12_35M_UR50D, hidden_dim=480, frozen=True, trainable_params=0, total_params=33500401)
+[go_vocabulary] No reachable GO OBO file configured (obo_path=None), using synthetic hierarchy
+[go_vocabulary] Building synthetic placeholder GO hierarchy (no real OBO available)
+[go_vocabulary] Synthetic hierarchy: 7 GO terms, 7 parent edges
+[model] No cfg['model']['go_vocab_size'] set -- using GO graph term count (7) as a placeholder vocab_size; pipeline/train.py will rebuild MeanPoolBaseline with the real training-split vocabulary.
+[model] MeanPoolBaseline built: hidden_dim=480, vocab_size=7, params=3,367
+[model] Triv3Baseline built: k=3, top_terms=(empty -- call .fit(training_split_ranking) before use)
+[model] ForwardHead: loading decoder checkpoint 'google/flan-t5-small'
+Loading weights:   0%|          | 0/190 [00:00<?, ?it/s]Loading weights: 100%|██████████| 190/190 [00:00<00:00, 9913.27it/s]
+[transformers] The tied weights mapping and config for this model specifies to tie shared.weight to lm_head.weight, but both are present in the checkpoints with different values, so we will NOT tie them. You should update the config with `tie_word_embeddings=False` to silence this warning.
+[peft 15:55:15 +    34s] no decoder-side PEFT configured -- decoder left as-is (trainable=76,961,152 / total=76,961,152)
+[model] ForwardHead built: decoder=google/flan-t5-small, trainable=76,961,152 / total=76,961,152
+[model] ReverseRetriever built: index size=0 training proteins
+[model] build_model complete: mean_pool_baseline + triv3_baseline (mandatory per GUARDRAILS.md) + forward_head + reverse_retriever (novel bidirectional head), all returned together.
+
+[Ontologue] === Stage 6/9: Train ===
+[train 15:55:15 +    34s] run_training: 106096 training rows, hidden_dim=139
+[train 15:55:15 +    34s] built real term_vocab from training split: size=30301 (sorted alphabetically)
+[model] MeanPoolBaseline built: hidden_dim=139, vocab_size=30301, params=4,242,140
+[train 15:55:15 +    34s] rebuilt model['mean_pool_baseline'] with real vocab_size=30301; stored model['term_vocab'] for pipeline/evaluate.py
+[train 15:55:26 +    45s] train label density: mean 38.14 positives/row (vocab_size=30301)
+[train 15:55:27 +    46s] val label density (monitoring only): mean 38.01 positives/row
+[train 15:55:27 +    46s] training mean_pool_baseline: n=106096, batch_size=256, epochs=3, lr=0.0001, optimizer=adamw
+[train 15:55:29 +    48s] epoch 1/3 batch 103/415 loss=0.6896
+[train 15:55:29 +    48s] epoch 1/3 batch 206/415 loss=0.6845
+[train 15:55:29 +    48s] epoch 1/3 batch 309/415 loss=0.6794
+[train 15:55:29 +    48s] epoch 1/3 batch 412/415 loss=0.6744
+[train 15:55:29 +    48s] epoch 1/3 batch 415/415 loss=0.6743
+[train 15:55:29 +    48s] epoch 1/3 mean_pool_baseline mean loss=0.6845
+[train 15:55:29 +    48s] epoch 2/3 batch 103/415 loss=0.6691
+[train 15:55:29 +    48s] epoch 2/3 batch 206/415 loss=0.6642
+[train 15:55:29 +    48s] epoch 2/3 batch 309/415 loss=0.6591
+[train 15:55:29 +    48s] epoch 2/3 batch 412/415 loss=0.6543
+[train 15:55:29 +    48s] epoch 2/3 batch 415/415 loss=0.6541
+[train 15:55:29 +    48s] epoch 2/3 mean_pool_baseline mean loss=0.6641
+[train 15:55:29 +    49s] epoch 3/3 batch 103/415 loss=0.6494
+[train 15:55:30 +    49s] epoch 3/3 batch 206/415 loss=0.6445
+[train 15:55:30 +    49s] epoch 3/3 batch 309/415 loss=0.6396
+[train 15:55:30 +    49s] epoch 3/3 batch 412/415 loss=0.6350
+[train 15:55:30 +    49s] epoch 3/3 batch 415/415 loss=0.6348
+[train 15:55:30 +    49s] epoch 3/3 mean_pool_baseline mean loss=0.6444
+[train 15:55:30 +    49s] checkpointed mean_pool_baseline to /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/mean_pool_baseline.pt
+[model] Triv3Baseline fit: top-3 terms=['GO:0005575', 'GO:0110165', 'GO:0008150']
+[train 15:55:30 +    49s] fit triv3_baseline on real training-split term-frequency ranking
+[train] LIMITATION: ReverseRetriever.fit/.retrieve expect {'sequence': str, 'go_ids': [...]} records, but features['train'] only carries protein_ids + go_ids, not raw sequences. Fitting with protein_id standing in for 'sequence' -- .retrieve() will return protein_ids, not amino-acid strings. Honest reduced-information fit, not a fabricated sequence.
+[model] ReverseRetriever fit: index size=106096 training proteins
+[train 15:55:30 +    49s] fit reverse_retriever on 106096 real training records (protein_id-keyed)
+[train] LIMITATION: ForwardHead instruction text2text fine-tuning needs raw amino-acid sequence strings (format_seq_to_go_prompt embeds the sequence as text), but features['train'] only carries pooled embeddings + go_ids + protein_ids -- no raw sequences are threaded through feature_extraction.py/feature_selection.py yet. SKIPPING ForwardHead fine-tuning this wave rather than fabricating training on fake prompt text. forward_head remains the base decoder_checkpoint, unfit.
+[train] wrote /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/train_result.json
+[train 15:55:30 +    49s] run_training complete: {'term_vocab_size': 30301, 'mean_pool_baseline_final_loss': 0.6444091976407063, 'epochs_run': 3, 'n_train_rows': 106096, 'train_label_density': 38.13581085205078, 'triv3_fitted': True, 'reverse_retriever_fitted': True, 'forward_head_status': 'skipped_needs_raw_sequences', 'checkpoint_dir': '/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full'}
+
+[Ontologue] === Stage 7/9: Evaluate against mandatory baselines (mean-pool, TRIV-3) ===
+[evaluate 15:55:31 +    50s] Stage 7: evaluating all available models/baselines together (GUARDRAILS.md mandatory comparison)
+[evaluate] term_vocab size=30301, metrics=['fmax', 'smin', 'aupr', 'auc', 'mcc'], baselines=['mean_pool', 'triv3']
+[evaluate] binarize_go_ids: 256 ground-truth annotations fell outside term_vocab (ignored -- vocab_size=30301)
+
+[evaluate] -- scoring split='test': n=8528, vocab_size=30301 --
+[evaluate] mean_pool_baseline: scored -> matrix shape (8528, 30301)
+[evaluate] mean_pool_baseline: computing metrics ['fmax', 'smin', 'aupr', 'auc', 'mcc']
+[evaluate]   Fmax: 0.1220 at threshold=0.54 (per-protein precision/recall macro-average, CAFA convention)
+[evaluate]   Smin: UNWEIGHTED approximation (all term weights=1.0 -- no real Information Accretion file configured)
+[evaluate]   Smin: 26.3707 at threshold=0.57
+[evaluate]   AUPR: 7758/30301 terms scored, 22543 skipped (zero positive test examples)
+[evaluate]   AUC: 7758/30301 terms scored, 22543 skipped (zero positives or zero negatives)
+[evaluate]   MCC: 7758/30301 terms scored at threshold=0.5, 22543 skipped (zero positives or zero negatives)
+[evaluate] triv3_baseline: scored -> matrix shape (8528, 30301) (top_terms=['GO:0005575', 'GO:0110165', 'GO:0008150'])
+[evaluate] triv3_baseline: computing metrics ['fmax', 'smin', 'aupr', 'auc', 'mcc']
+[evaluate]   Fmax: 0.1597 at threshold=0.01 (per-protein precision/recall macro-average, CAFA convention)
+[evaluate]   Smin: UNWEIGHTED approximation (all term weights=1.0 -- no real Information Accretion file configured)
+[evaluate]   Smin: 25.2112 at threshold=0.01
+[evaluate]   AUPR: 7758/30301 terms scored, 22543 skipped (zero positive test examples)
+[evaluate]   AUC: 7758/30301 terms scored, 22543 skipped (zero positives or zero negatives)
+[evaluate]   MCC: 7758/30301 terms scored at threshold=0.5, 22543 skipped (zero positives or zero negatives)
+[evaluate] forward_head: SKIPPED (features['test'] has no raw 'sequences' field -- ForwardHead.generate_go_terms needs sequence text to build seq->GO prompts, and feature_extraction.py only carries forward embeddings/go_ids/protein_ids)
+[evaluate] reverse_retriever: SKIPPED (performs GO->sequence retrieval, not sequence->GO scoring -- not comparable via these term-prediction metrics; evaluate it separately, e.g. retrieval@k against held-out query GO sets)
+
+[evaluate] ==== TEST comparison table (mean_pool_baseline + TRIV-3 mandatory per GUARDRAILS.md) ====
+model                       fmax      smin      aupr       auc       mcc
+------------------------------------------------------------------------
+mean_pool_baseline        0.1220   26.3707    0.0074    0.5295    0.0054
+triv3_baseline            0.1597   25.2112    0.0034    0.5000    0.0000
+------------------------------------------------------------------------
+[evaluate] binarize_go_ids: 536 ground-truth annotations fell outside term_vocab (ignored -- vocab_size=30301)
+
+[evaluate] -- scoring split='val': n=11788, vocab_size=30301 --
+[evaluate] mean_pool_baseline: scored -> matrix shape (11788, 30301)
+[evaluate] mean_pool_baseline: computing metrics ['fmax', 'smin', 'aupr', 'auc', 'mcc']
+[evaluate]   Fmax: 0.1602 at threshold=0.54 (per-protein precision/recall macro-average, CAFA convention)
+[evaluate]   Smin: UNWEIGHTED approximation (all term weights=1.0 -- no real Information Accretion file configured)
+[evaluate]   Smin: 37.4229 at threshold=0.56
+[evaluate]   AUPR: 16876/30301 terms scored, 13425 skipped (zero positive test examples)
+[evaluate]   AUC: 16876/30301 terms scored, 13425 skipped (zero positives or zero negatives)
+[evaluate]   MCC: 16876/30301 terms scored at threshold=0.5, 13425 skipped (zero positives or zero negatives)
+[evaluate] triv3_baseline: scored -> matrix shape (11788, 30301) (top_terms=['GO:0005575', 'GO:0110165', 'GO:0008150'])
+[evaluate] triv3_baseline: computing metrics ['fmax', 'smin', 'aupr', 'auc', 'mcc']
+[evaluate]   Fmax: 0.1746 at threshold=0.01 (per-protein precision/recall macro-average, CAFA convention)
+[evaluate]   Smin: UNWEIGHTED approximation (all term weights=1.0 -- no real Information Accretion file configured)
+[evaluate]   Smin: 36.0398 at threshold=0.01
+[evaluate]   AUPR: 16876/30301 terms scored, 13425 skipped (zero positive test examples)
+[evaluate]   AUC: 16876/30301 terms scored, 13425 skipped (zero positives or zero negatives)
+[evaluate]   MCC: 16876/30301 terms scored at threshold=0.5, 13425 skipped (zero positives or zero negatives)
+[evaluate] forward_head: SKIPPED (features['val'] has no raw 'sequences' field -- ForwardHead.generate_go_terms needs sequence text to build seq->GO prompts, and feature_extraction.py only carries forward embeddings/go_ids/protein_ids)
+[evaluate] reverse_retriever: SKIPPED (performs GO->sequence retrieval, not sequence->GO scoring -- not comparable via these term-prediction metrics; evaluate it separately, e.g. retrieval@k against held-out query GO sets)
+
+[evaluate] ==== VAL comparison table (mean_pool_baseline + TRIV-3 mandatory per GUARDRAILS.md) ====
+model                       fmax      smin      aupr       auc       mcc
+------------------------------------------------------------------------
+mean_pool_baseline        0.1602   37.4229    0.0047    0.5177    0.0034
+triv3_baseline            0.1746   36.0398    0.0023    0.5000    0.0000
+------------------------------------------------------------------------
+[evaluate] cafaeval: SKIPPED -- no real GO OBO file configured/found (cfg['go']['obo_path']=None). This project currently only has pipeline/go_vocabulary.py's synthetic placeholder GO hierarchy, which is not a real OBO file cafaeval can parse. Falling back to the direct-Python metrics above only.
+[evaluate] wrote /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/eval_metrics.json
+
+[Ontologue] === Stage 8/9: Auxiliary science (signal peptide / clustering / eigen diagnostics) ===
+[auxiliary_heads 16:13:47 +  1146s] Stage 8a: signal-peptide / subcellular-localization auxiliary head
+[auxiliary_heads] Deliberately NOT building a contact-map or molecular-dynamics auxiliary head: both are recorded as 'no signal' in research_workspace/GUARDRAILS.md (contact maps as a feature, MD features), and Section 4 of 05_architecture_novelty.md recommends dropping structure-as-auxiliary-feature for Phase I. This is a deliberate decision, not an oversight.
+[auxiliary_heads] found model['encoder']: <class 'pipeline.esm_encoder.EsmEncoder'>
+[auxiliary_heads] No per-residue embeddings found in features['train'] (checked 'residue_embeddings', 'per_residue_embeddings', 'token_embeddings'). features['train']['embeddings'] is pooled per-protein, shape (n, hidden_dim), which is NOT sufficient to train a per-residue SignalPeptideHead.
+[auxiliary_heads] No subcellular_location / localization labels found in features['train'] (checked 'subcellular_location', 'localization_labels', 'raw_rows'). This field exists on the raw split rows from pipeline/data_preprocessing.py per DATA_SCHEMA_NOTES.md, but is not currently threaded through pipeline/feature_extraction.py / pipeline/feature_selection.py into `features`.
+[auxiliary_heads] features['hidden_dim']=139
+[auxiliary_heads] STUB RESULT: insufficient inputs yet: needs per-residue embeddings wired from feature_extraction and subcellular_location/signal-peptide labels wired from the raw split rows, in a later pass. residue_embeddings_available=False, localization_labels_available=False, encoder_available=True.
+[auxiliary_heads] returning {'status': 'insufficient_inputs', 'reason': 'insufficient inputs yet: needs per-residue embeddings wired from feature_extraction and subcellular_location/signal-peptide labels wired from the raw split rows, in a later pass. residue_embeddings_available=False, localization_labels_available=False, encoder_available=True.'}
+[clustering 16:13:47 +  1146s] Stage 8b: clustering/UMAP/PCA diagnostics (sanity checks only, not a model component)
+/home/aj0486@students.ad.unt.edu/Ontologue/venv/lib/python3.12/site-packages/umap/umap_.py:4160: FutureWarning: compatibility_layout was not set, so UMAP is using the legacy (0.5.x) nearest-neighbor, initialization and layout pipeline. In a future release the default will change to compatibility_layout=False, which uses recursive initialization and the Adam optimizer and produces different embeddings. Set compatibility_layout=True to keep the current behavior and silence this warning, or compatibility_layout=False (or optimizer='adam') to adopt the new behavior now.
+  self.fit(X, y, ensure_all_finite, **kwargs)
+/home/aj0486@students.ad.unt.edu/Ontologue/venv/lib/python3.12/site-packages/umap/umap_.py:3099: UserWarning: n_jobs value -1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+[clustering] train embeddings shape=(106096, 139), n_proteins=106096
+[clustering] (train) 30301 distinct GO ids seen across 106096 proteins
+[clustering] (train) reduced to 3 distinct single-label classes (incl. UNKNOWN if present)
+[clustering] choosing k=3 (distinct reduced labels=3, cap=50)
+[clustering] NMI(cluster_ids, go_derived_label)=0.0028
+[clustering] ARI(cluster_ids, go_derived_label)=0.0001
+[clustering] average silhouette width (ASW), sample_size=5000: 0.1158
+[clustering] saved umap 2D projection ((106096, 2)) to /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/clustering_projection_2d.npy
+[clustering] saved scatter plot to /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/clustering_projection_2d.png
+[clustering] (post-selection) PCA eigenvalue spectrum over 139 components:
+[clustering] (post-selection) top-5 explained_variance_ratio: [0.2793000042438507, 0.08749999850988388, 0.07450000196695328, 0.04450000077486038, 0.03200000151991844]
+[clustering] (post-selection) cumulative variance at k=5/10/20: 0.5178 / 0.6372 / 0.7618
+[clustering] (pre-selection, from feature_selection.py) n_components=139, top-5 explained_variance_ratio: [0.2654, 0.0831, 0.0708, 0.0423, 0.0304], cumulative variance at full retained k: 0.9502
+[clustering] selection_method='pca_static' -- comparing pre- vs post-selection spectra is a sanity check on whether selection preserved cluster structure, not evidence of a model improvement by itself
+[clustering] wrote diagnostics summary to /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/clustering_diagnostics.json
+[clustering] SUMMARY (diagnostic only, not fed back into training): {
+  "status": "diagnostics_only",
+  "n_proteins": 106096,
+  "embedding_dim": 139,
+  "n_distinct_go_labels": 3,
+  "k": 3,
+  "nmi": 0.0027560472760945467,
+  "ari": 8.296950382504009e-05,
+  "asw": 0.11579873412847519,
+  "projection_method": "umap",
+  "selection_method": "pca_static",
+  "pre_selection_pca": {
+    "n_components": 139,
+    "explained_variance_ratio": [
+      0.26540789008140564,
+      0.08309982717037201,
+      0.07080686092376709,
+      0.04228951409459114,
+      0.030397232621908188,
+      0.029127897694706917,
+      0.025337057188153267,
+      0.020969808101654053,
+      0.019891319796442986,
+      0.018078789114952087,
+      0.015518165193498135,
+      0.014555069617927074,
+      0.0138095049187541,
+      0.01322367787361145,
+      0.012024862691760063,
+      0.011308935470879078,
+      0.01031674537807703,
+      0.009889590553939342,
+      0.009195907972753048,
+      0.008569273166358471,
+      0.008171954192221165,
+      0.007289429660886526,
+      0.006762376055121422,
+      0.006561328191310167,
+      0.006389931309968233,
+      0.005859276279807091,
+      0.005740264430642128,
+      0.005441442131996155,
+      0.005374019034206867,
+      0.005238057114183903,
+      0.004838651977479458,
+      0.004752729088068008,
+      0.004577293060719967,
+      0.004363410174846649,
+      0.004281709436327219,
+      0.004121272824704647,
+      0.003983644302934408,
+      0.003699355758726597,
+      0.0035399324260652065,
+      0.0033361988607794046,
+      0.0032848853152245283,
+      0.0030483617447316647,
+      0.0030359658412635326,
+      0.002891713520511985,
+      0.0028301344718784094,
+      0.0027553820982575417,
+      0.0026412459556013346,
+      0.002532966434955597,
+      0.0024767802096903324,
+      0.0023699465673416853
+    ]
+  },
+  "post_selection_pca": {
+    "n_components": 139,
+    "explained_variance_ratio": [
+      0.2793324589729309,
+      0.08745664358139038,
+      0.07451949268579483,
+      0.04450685530900955,
+      0.03199117258191109,
+      0.030655240640044212,
+      0.026666097342967987,
+      0.022069362923502922,
+      0.020934291183948517,
+      0.0190267376601696,
+      0.016331832855939865,
+      0.015317621640861034,
+      0.014533250592648983,
+      0.013917247764766216,
+      0.012655341997742653,
+      0.01190190203487873,
+      0.010857732966542244,
+      0.010408098809421062,
+      0.009677992202341557,
+      0.009018526412546635,
+      0.00860043428838253,
+      0.00767156295478344,
+      0.007116943597793579,
+      0.006905355490744114,
+      0.006724972277879715,
+      0.006166496779769659,
+      0.006041219457983971,
+      0.005726722534745932,
+      0.005655772518366575,
+      0.005512692965567112,
+      0.005092419683933258,
+      0.005001923535019159,
+      0.004817287903279066,
+      0.00459219329059124,
+      0.004506211262196302,
+      0.004337497986853123,
+      0.004192539025098085,
+      0.0038933013565838337,
+      0.003725541988387704,
+      0.0035111038014292717,
+      0.0034571553114801645,
+      0.00320819322951138,
+      0.003195150289684534,
+      0.0030433388892561197,
+      0.0029785598162561655,
+      0.002899864222854376,
+      0.002779826521873474,
+      0.0026657222770154476,
+      0.0026066466234624386,
+      0.0024941919837146997
+    ]
+  }
+}
+
+[Ontologue] === Stage 9/9: Visualize + report ===
+[visualize 16:15:42 +  1261s] Stage 9: building metrics comparison chart(s) + RUN_SUMMARY.md
+[visualize] saved comparison chart for split='test' -> /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/metrics_comparison_test.png
+[visualize] saved comparison chart for split='val' -> /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/metrics_comparison_val.png
+[visualize] wrote run summary -> /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/RUN_SUMMARY.md
+[visualize] Stage 9 done: {
+  "status": "ok",
+  "splits_visualized": [
+    "test",
+    "val"
+  ],
+  "comparison_pngs": {
+    "test": "/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/metrics_comparison_test.png",
+    "val": "/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/metrics_comparison_val.png"
+  },
+  "run_summary_md": "/mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full/RUN_SUMMARY.md"
+}
+
+[main] Done. Artifacts in /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_phase1/runs/phase1_full

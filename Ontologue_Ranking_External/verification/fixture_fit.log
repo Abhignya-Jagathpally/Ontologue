@@ -1,0 +1,80 @@
+[environment] seed=17, CUDA=False
+[ontology] 12 terms, 9 safe same-aspect edges
+[data] reading tests/proteins.jsonl, sha256=5d941e05a00d915c5842a5e2d43053b8db313478e4502bcc270f549490b1bfff
+[data:dev] before cleaning rows=1,008
+[data:dev] after cleaning rows=1,008, issues={}, lengths=96..96
+[cohort:train] proteins=240, groups=48
+[cohort:early] proteins=192, groups=96
+[cohort:route] proteins=192, groups=96
+[cohort:calibrate] proteins=192, groups=96
+[cohort:audit] proteins=192, groups=96
+[vocabulary] 9 train-supported terms, 6 edges
+[metrics] unit weights; no official IA claim
+[cache] before unique=1,008, residues=96,768, bytes=5,031,936
+[cache] encoded=32/1,008, residues=3,072
+[cache] after shape=(96768, 26), dtype=float16
+[cache] verified 816 proteins; dimension=26
+[pool] before rows=240
+[pool] after shape=(240, 26)
+[labels] training=(240, 9), nnz=1440
+[homology] reference proteins=240, terms=9
+[01] fit candidate ranker on route cohort
+[pool] before rows=192
+[pool] after shape=(192, 26)
+[homology:route] search before queries=192
+[homology:route] search after hits=570, no_hit=64
+[homology:route] scores=(64, 9), no_hit=18, aspect_missing=54
+[route] 64/192 proteins; scores=(64, 9)
+[homology:route] scores=(64, 9), no_hit=25, aspect_missing=75
+[route] 128/192 proteins; scores=(64, 9)
+[homology:route] scores=(64, 9), no_hit=21, aspect_missing=63
+[route] 192/192 proteins; scores=(64, 9)
+[rank:biological_process] before groups=191, candidates=573, observed_positives=382
+[rank:biological_process] after trees=20
+[rank:cellular_component] before groups=188, candidates=564, observed_positives=376
+[rank:cellular_component] after trees=20
+[rank:molecular_function] before groups=155, candidates=465, observed_positives=310
+[rank:molecular_function] after trees=20
+[pool] before rows=192
+[pool] after shape=(192, 26)
+[homology:calibrate] search before queries=192
+[homology:calibrate] search after hits=551, no_hit=73
+[homology:calibrate] scores=(64, 9), no_hit=23, aspect_missing=69
+[calibrate] 64/192 proteins; scores=(64, 9)
+[homology:calibrate] scores=(64, 9), no_hit=23, aspect_missing=69
+[calibrate] 128/192 proteins; scores=(64, 9)
+[homology:calibrate] scores=(64, 9), no_hit=27, aspect_missing=81
+[calibrate] 192/192 proteins; scores=(64, 9)
+[02] fit monotone observed-label candidate calibration
+[calibration:biological_process] pairs=298 coefficients=(2.717207670747669, 0.6933639367978659)
+[calibration:cellular_component] pairs=297 coefficients=(2.3736795573922915, 0.9071474312210094)
+[calibration:molecular_function] pairs=283 coefficients=(2.838333307915585, 0.3613736947138678)
+[03] lock thresholds on disjoint calibration clusters
+[pool] before rows=192
+[pool] after shape=(192, 26)
+[homology:calibrate] search before queries=192
+[homology:calibrate] search after hits=551, no_hit=73
+[homology:calibrate] scores=(64, 9), no_hit=23, aspect_missing=69
+[calibrate] 64/192 proteins; scores=(64, 9)
+[homology:calibrate] scores=(64, 9), no_hit=23, aspect_missing=69
+[calibrate] 128/192 proteins; scores=(64, 9)
+[homology:calibrate] scores=(64, 9), no_hit=27, aspect_missing=81
+[calibrate] 192/192 proteins; scores=(64, 9)
+[04] exploratory audit (previously inspected, not fresh confirmation)
+[pool] before rows=192
+[pool] after shape=(192, 26)
+[homology:audit] search before queries=192
+[homology:audit] search after hits=579, no_hit=65
+[homology:audit] scores=(64, 9), no_hit=23, aspect_missing=69
+[audit] 64/192 proteins; scores=(64, 9)
+[homology:audit] scores=(64, 9), no_hit=21, aspect_missing=63
+[audit] 128/192 proteins; scores=(64, 9)
+[homology:audit] scores=(64, 9), no_hit=21, aspect_missing=63
+[audit] 192/192 proteins; scores=(64, 9)
+[metrics:biological_process] before rows=192, terms=3
+[metrics:biological_process] after [('homology', 0.6991), ('embedding', 0.9922), ('max', 0.9645), ('fallback', 0.9115), ('ranker', 0.9922), ('frequency', 0.8)]
+[metrics:cellular_component] before rows=192, terms=3
+[metrics:cellular_component] after [('homology', 0.7962), ('embedding', 0.9844), ('max', 0.9913), ('fallback', 0.9965), ('ranker', 0.9896), ('frequency', 0.8)]
+[metrics:molecular_function] before rows=192, terms=3
+[metrics:molecular_function] after [('homology', 0.5486), ('embedding', 0.9983), ('max', 0.9193), ('fallback', 0.7899), ('ranker', 1.0), ('frequency', 0.8)]
+[complete] /mnt/data/_ranker_replay_fit; no external test loaded

@@ -1,0 +1,21 @@
+mode: fixture
+seed: 17
+device: cpu
+torch_threads: 2
+cutoff: '2023-02-28'
+ontology: tests/fixture.obo
+ia: null
+data:
+  development: {path: tests/proteins.jsonl}
+  min_rows: 1000
+split: {method: fixture, manifest: tests/fixture_splits.json}
+retrieval: {method: fixture, threads: 2, evalue: 0.001, top_k: 50, identity_temperature: 0.05, fixture_min_identity: 0.35}
+encoder: {kind: fixture}
+cache: {batch_size: 32}
+model: {pool: attention, graph: true, hidden: 32, heads: 4, dropout: 0.05}
+training: {epochs: 12, patience: 4, batch_size: 24, lr: 0.004, weight_decay: 0.01, unknown_weight: 0.5, positive_weight_cap: 4, hierarchy_weight: 1.0, log_every: 100}
+router: {epochs: 18, batch_size: 32, lr: 0.03, weight_decay: 0.01, mask_identity: 0.8, masked_weight: 0.25, close_identity: 0.8, close_coverage: 0.8, protect_support: 0.95, protect_agreement: 0.1}
+calibration: {max_pairs: 100000}
+audit: {min_groups: 12, bootstrap: 250, close_margin: 0.02, min_gain: 0.0}
+evidence: []
+comparators: []

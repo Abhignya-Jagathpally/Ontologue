@@ -1,0 +1,178 @@
+{
+  "frequency": {
+    "biological_process": {
+      "development_weighted_fmax": 0.8,
+      "unweighted_fmax": 0.8,
+      "smin": 0.9091372900969897,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 0.8,
+      "macro_aupr": 0.5,
+      "macro_auroc": 0.5,
+      "micro_mcc": null,
+      "micro_label_accuracy": 0.6666666666666666,
+      "exact_set_accuracy": 0.0,
+      "evaluated_aupr_terms": 2
+    },
+    "cellular_component": {
+      "development_weighted_fmax": 0.8,
+      "unweighted_fmax": 0.8,
+      "smin": 0.9091372900969897,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 0.8,
+      "macro_aupr": 0.5,
+      "macro_auroc": 0.5,
+      "micro_mcc": null,
+      "micro_label_accuracy": 0.6666666666666666,
+      "exact_set_accuracy": 0.0,
+      "evaluated_aupr_terms": 2
+    },
+    "molecular_function": {
+      "development_weighted_fmax": 0.8,
+      "unweighted_fmax": 0.8,
+      "smin": 0.9091372900969897,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 0.8,
+      "macro_aupr": 0.5,
+      "macro_auroc": 0.5,
+      "micro_mcc": null,
+      "micro_label_accuracy": 0.6666666666666666,
+      "exact_set_accuracy": 0.0,
+      "evaluated_aupr_terms": 2
+    }
+  },
+  "retrieval": {
+    "biological_process": {
+      "development_weighted_fmax": 0.19354838709677416,
+      "unweighted_fmax": 0.19354838709677416,
+      "smin": 1.7857142857142858,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 0.19354838709677416,
+      "macro_aupr": 0.5297619047619048,
+      "macro_auroc": 0.5416666666666667,
+      "micro_mcc": 0.19611613513818404,
+      "micro_label_accuracy": 0.40476190476190477,
+      "exact_set_accuracy": 0.10714285714285714,
+      "evaluated_aupr_terms": 2
+    },
+    "cellular_component": {
+      "development_weighted_fmax": 0.19354838709677416,
+      "unweighted_fmax": 0.19354838709677416,
+      "smin": 1.7857142857142858,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 0.19354838709677416,
+      "macro_aupr": 0.5297619047619048,
+      "macro_auroc": 0.5416666666666667,
+      "micro_mcc": 0.19611613513818404,
+      "micro_label_accuracy": 0.40476190476190477,
+      "exact_set_accuracy": 0.10714285714285714,
+      "evaluated_aupr_terms": 2
+    },
+    "molecular_function": {
+      "development_weighted_fmax": 0.19354838709677416,
+      "unweighted_fmax": 0.19354838709677416,
+      "smin": 1.7857142857142858,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 0.19354838709677416,
+      "macro_aupr": 0.5297619047619048,
+      "macro_auroc": 0.5416666666666667,
+      "micro_mcc": 0.19611613513818404,
+      "micro_label_accuracy": 0.40476190476190477,
+      "exact_set_accuracy": 0.10714285714285714,
+      "evaluated_aupr_terms": 2
+    }
+  },
+  "learned": {
+    "biological_process": {
+      "development_weighted_fmax": 1.0,
+      "unweighted_fmax": 1.0,
+      "smin": 0.0,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 1.0,
+      "macro_aupr": 1.0,
+      "macro_auroc": 1.0,
+      "micro_mcc": 1.0,
+      "micro_label_accuracy": 1.0,
+      "exact_set_accuracy": 1.0,
+      "evaluated_aupr_terms": 2
+    },
+    "cellular_component": {
+      "development_weighted_fmax": 1.0,
+      "unweighted_fmax": 1.0,
+      "smin": 0.0,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 1.0,
+      "macro_aupr": 1.0,
+      "macro_auroc": 1.0,
+      "micro_mcc": 1.0,
+      "micro_label_accuracy": 1.0,
+      "exact_set_accuracy": 1.0,
+      "evaluated_aupr_terms": 2
+    },
+    "molecular_function": {
+      "development_weighted_fmax": 1.0,
+      "unweighted_fmax": 1.0,
+      "smin": 0.0,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 1.0,
+      "macro_aupr": 1.0,
+      "macro_auroc": 1.0,
+      "micro_mcc": 1.0,
+      "micro_label_accuracy": 1.0,
+      "exact_set_accuracy": 1.0,
+      "evaluated_aupr_terms": 2
+    }
+  },
+  "ontologue": {
+    "biological_process": {
+      "development_weighted_fmax": 1.0,
+      "unweighted_fmax": 1.0,
+      "smin": 0.0,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 1.0,
+      "macro_aupr": 1.0,
+      "macro_auroc": 1.0,
+      "micro_mcc": 1.0,
+      "micro_label_accuracy": 1.0,
+      "exact_set_accuracy": 1.0,
+      "evaluated_aupr_terms": 2
+    },
+    "cellular_component": {
+      "development_weighted_fmax": 1.0,
+      "unweighted_fmax": 1.0,
+      "smin": 0.0,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 1.0,
+      "macro_aupr": 1.0,
+      "macro_auroc": 1.0,
+      "micro_mcc": 1.0,
+      "micro_label_accuracy": 1.0,
+      "exact_set_accuracy": 1.0,
+      "evaluated_aupr_terms": 2
+    },
+    "molecular_function": {
+      "development_weighted_fmax": 1.0,
+      "unweighted_fmax": 1.0,
+      "smin": 0.0,
+      "best_threshold": 0.05,
+      "fixed_threshold": 0.05,
+      "fixed_f": 1.0,
+      "macro_aupr": 1.0,
+      "macro_auroc": 1.0,
+      "micro_mcc": 1.0,
+      "micro_label_accuracy": 1.0,
+      "exact_set_accuracy": 1.0,
+      "evaluated_aupr_terms": 2
+    }
+  }
+}

@@ -1,0 +1,11 @@
+seed: 17
+threads: 2
+neighbours: 50
+temperature: 0.05
+query_batch: 64
+embedding_candidates: 3
+trees: 20
+lr: 0.1
+leaves: 7
+min_child_samples: 2
+bootstrap: 100

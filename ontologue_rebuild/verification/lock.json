@@ -1,0 +1,37 @@
+{
+  "mode": "fixture",
+  "policy": {
+    "biological_process": 0.25,
+    "cellular_component": 0.25,
+    "molecular_function": 0.25
+  },
+  "thresholds": {
+    "frequency": {
+      "biological_process": 0.05,
+      "cellular_component": 0.05,
+      "molecular_function": 0.05
+    },
+    "retrieval": {
+      "biological_process": 0.05,
+      "cellular_component": 0.05,
+      "molecular_function": 0.05
+    },
+    "learned": {
+      "biological_process": 0.05,
+      "cellular_component": 0.05,
+      "molecular_function": 0.05
+    },
+    "ontologue": {
+      "biological_process": 0.05,
+      "cellular_component": 0.05,
+      "molecular_function": 0.05
+    }
+  },
+  "checkpoint_sha256": "45e1c48bcc1b335aa12fdece066740209bd242215ab0b935086c0bbf23667b7d",
+  "config_sha256": "cb88d65d67319d90191ff6373d056241f2ffdec66066c20dff135998d6803a3d",
+  "ontology_sha256": "f4963ac91115f43b92c14a967ae4c540a77bb993286b4d1fa8e69509f8868b55",
+  "ia_sha256": null,
+  "split_sha256": "ff9f124419dddad00e5785719007d701b2b2cf192b8d5fbf265242ce12195e34",
+  "vocab_sha256": "ec8b6853c2f7e981ef95cc3f24e54f63e81c26ba2573a3066230917887f95fd2",
+  "development_sha256": "a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891"
+}

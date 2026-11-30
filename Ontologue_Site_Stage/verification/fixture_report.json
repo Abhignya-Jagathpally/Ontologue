@@ -1,0 +1,55 @@
+{
+  "comparisons": {
+    "17": {
+      "aligned_minus_plain": 0.0,
+      "aligned_minus_shuffled": 0.0,
+      "passes_proposed_point_gate": false
+    }
+  },
+  "coverage": {
+    "eligible": 48,
+    "eligible_with_sites": 48,
+    "selected": 32,
+    "selected_with_active_sites": 32,
+    "selected_with_binding_sites": 32,
+    "selected_with_sites": 32,
+    "terms": 6,
+    "validation": 12
+  },
+  "enriched_manifest_sha256": "729e03b2a392894acbd92b9252553c6c402d214f207cb6af95de2b4094e249dc",
+  "helper_sha256": "5d6fe030d67697b94ed0bedaf4e646c4dc27971ef802366c760a7ee2c16986fc",
+  "limitations": [
+    "Supplied GO-GPT labels are retained, not all independently verified.",
+    "Site-enriched train sample changes training prevalence equally across arms.",
+    "Site localization is not proof of GO-specific causality.",
+    "Pilot thresholds are descriptive; audit and external benchmark remain separate."
+  ],
+  "mean_internal_ia_fmax": {
+    "frequency": 0.6666666666666666,
+    "lora-go-only-17": 0.6786786786786787,
+    "lora-site-aligned-17": 0.6786786786786787,
+    "lora-site-shuffled-17": 0.6786786786786787
+  },
+  "mode": "fixture",
+  "original_manifest_sha256": "729e03b2a392894acbd92b9252553c6c402d214f207cb6af95de2b4094e249dc",
+  "pilot_lock_sha256": "d399aeb93bbdc9387096933f348faf455cc409384e279e356eb4ee42c11625dd",
+  "scope": "development validation only; not SOTA, not a statistical confirmation",
+  "training_exposure": {
+    "aligned": {
+      "batches": 5,
+      "go_loss_on_supervised_batches_sum": 3.469264268875122,
+      "site_loss_sum": 16.59959840774536,
+      "supervised_batches": 5,
+      "supervised_examples": 32,
+      "weighted_site_loss_sum": 0.0829979920387268
+    },
+    "shuffled": {
+      "batches": 5,
+      "go_loss_on_supervised_batches_sum": 3.469266176223755,
+      "site_loss_sum": 16.55319619178772,
+      "supervised_batches": 5,
+      "supervised_examples": 32,
+      "weighted_site_loss_sum": 0.0827659809589386
+    }
+  }
+}

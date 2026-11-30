@@ -1,0 +1,13 @@
+test_cache_integrity (test_competitive.TestCompetitive.test_cache_integrity) ... [cache:train] (1, 2)
+ok
+test_components (test_competitive.TestCompetitive.test_components) ... ok
+test_fallback_per_namespace (test_competitive.TestCompetitive.test_fallback_per_namespace) ... ok
+test_hist_metrics (test_competitive.TestCompetitive.test_hist_metrics) ... ok
+test_native_head_contract_double (test_competitive.TestCompetitive.test_native_head_contract_double) ... ok
+test_sparse_labels (test_competitive.TestCompetitive.test_sparse_labels) ... ok
+test_windows (test_competitive.TestCompetitive.test_windows) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.010s
+
+OK

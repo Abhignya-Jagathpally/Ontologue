@@ -1,0 +1,121 @@
+[environment] seed=17, CUDA=False
+[ontology] 12 terms, 9 safe same-aspect edges
+[01] load development data only; external closed
+[data] reading tests/proteins.jsonl, sha256=5d941e05a00d915c5842a5e2d43053b8db313478e4502bcc270f549490b1bfff
+[data:dev] before cleaning rows=1,008
+[data:dev] after cleaning rows=1,008, issues={}, lengths=96..96
+[cohort:train] proteins=240, groups=48
+[cohort:early] proteins=192, groups=96
+[cohort:route] proteins=192, groups=96
+[cohort:calibrate] proteins=192, groups=96
+[cohort:audit] proteins=192, groups=96
+[vocabulary] 9 train-supported terms, 6 edges
+[metrics] unit weights; no official IA claim
+[02] cache frozen residues; fit sequence head using train and early cohorts
+[cache] before unique=1,008, residues=96,768, bytes=5,031,936
+[cache] encoded=32/1,008, residues=3,072
+[cache] after shape=(96768, 26), dtype=float16
+[sequence] before train=240, early=192, parameters=6,202
+[sequence] epoch=1 step=1 x=(24, 96, 26) positives=144 loss=0.86189 hierarchy=0.07270 grad=2.0322
+[sequence] after {'epoch': 1, 'train_loss': 0.5016082227230072, 'data_loss': 0.4922512352466583, 'hierarchy_loss': 0.009356994104746264, 'validation_loss': 0.3895685151219368}
+[sequence] epoch=2 step=1 x=(24, 96, 26) positives=144 loss=0.39845 hierarchy=0.00000 grad=0.3955
+[sequence] after {'epoch': 2, 'train_loss': 0.3762319773435593, 'data_loss': 0.3762319773435593, 'hierarchy_loss': 0.0, 'validation_loss': 0.376515194773674}
+[sequence] epoch=3 step=1 x=(24, 96, 26) positives=144 loss=0.37155 hierarchy=0.00000 grad=0.3090
+[sequence] after {'epoch': 3, 'train_loss': 0.3602187782526016, 'data_loss': 0.3602187782526016, 'hierarchy_loss': 0.0, 'validation_loss': 0.3540635257959366}
+[sequence] epoch=4 step=1 x=(24, 96, 26) positives=144 loss=0.34379 hierarchy=0.00000 grad=0.1535
+[sequence] after {'epoch': 4, 'train_loss': 0.334451362490654, 'data_loss': 0.334451362490654, 'hierarchy_loss': 0.0, 'validation_loss': 0.3338148966431618}
+[sequence] epoch=5 step=1 x=(24, 96, 26) positives=144 loss=0.31239 hierarchy=0.00000 grad=0.1938
+[sequence] after {'epoch': 5, 'train_loss': 0.3031835347414017, 'data_loss': 0.3031835347414017, 'hierarchy_loss': 0.0, 'validation_loss': 0.29007138684391975}
+[sequence] epoch=6 step=1 x=(24, 96, 26) positives=144 loss=0.27150 hierarchy=0.00000 grad=0.4073
+[sequence] after {'epoch': 6, 'train_loss': 0.2507621139287949, 'data_loss': 0.2507621139287949, 'hierarchy_loss': 0.0, 'validation_loss': 0.24125046283006668}
+[sequence] epoch=7 step=1 x=(24, 96, 26) positives=144 loss=0.23127 hierarchy=0.00000 grad=0.2635
+[sequence] after {'epoch': 7, 'train_loss': 0.20117344409227372, 'data_loss': 0.20117344409227372, 'hierarchy_loss': 0.0, 'validation_loss': 0.18902375735342503}
+[sequence] epoch=8 step=1 x=(24, 96, 26) positives=144 loss=0.17506 hierarchy=0.00000 grad=0.2929
+[sequence] after {'epoch': 8, 'train_loss': 0.1535443678498268, 'data_loss': 0.1535443678498268, 'hierarchy_loss': 0.0, 'validation_loss': 0.14416030794382095}
+[sequence] epoch=9 step=1 x=(24, 96, 26) positives=144 loss=0.12004 hierarchy=0.00000 grad=0.1494
+[sequence] after {'epoch': 9, 'train_loss': 0.11113883331418037, 'data_loss': 0.11113883331418037, 'hierarchy_loss': 0.0, 'validation_loss': 0.107962547801435}
+[sequence] epoch=10 step=1 x=(24, 96, 26) positives=144 loss=0.09334 hierarchy=0.00000 grad=0.1527
+[sequence] after {'epoch': 10, 'train_loss': 0.08112153112888336, 'data_loss': 0.08112153112888336, 'hierarchy_loss': 0.0, 'validation_loss': 0.08381790388375521}
+[sequence] epoch=11 step=1 x=(24, 96, 26) positives=144 loss=0.06234 hierarchy=0.00000 grad=0.1366
+[sequence] after {'epoch': 11, 'train_loss': 0.06003127619624138, 'data_loss': 0.06003127619624138, 'hierarchy_loss': 0.0, 'validation_loss': 0.06548938248306513}
+[sequence] epoch=12 step=1 x=(24, 96, 26) positives=144 loss=0.05804 hierarchy=0.00000 grad=0.1131
+[sequence] after {'epoch': 12, 'train_loss': 0.044473550841212274, 'data_loss': 0.044473550841212274, 'hierarchy_loss': 0.0, 'validation_loss': 0.05300779780372977}
+[03] build training-only reference; learn router on route cohort
+[homology] reference proteins=240, terms=9
+[homology:route] search before queries=192
+[homology:route] search after hits=570, no_hit=64
+[homology:route] scores=(192, 9), no_hit=64, aspect_missing=192
+[sequence:route] before proteins=192
+[sequence:route] batch=1, rows=24/192
+[sequence:route] after shape=(192, 9), raw_violations=0, closed=0
+[cohort:route] label_pairs=(192, 9), positive_pairs=1,152, identity_bins={'no_hit': 64, 'remote_0_30': 0, 'remote_30_50': 32, 'intermediate_50_80': 30, 'close_partial': 0, 'close_covered': 66}
+[homology:route_masked] scores=(192, 9), no_hit=112, aspect_missing=336
+[router] before examples=192, views=['natural', 'masked'], parameters=42
+[router] after {'epoch': 1, 'loss': 0.13883246605594954, 'updates': 6}
+[router] after {'epoch': 2, 'loss': 0.06960446760058403, 'updates': 6}
+[router] after {'epoch': 3, 'loss': 0.051773728181918464, 'updates': 6}
+[router] after {'epoch': 4, 'loss': 0.04615151882171631, 'updates': 6}
+[router] after {'epoch': 5, 'loss': 0.045705980931719146, 'updates': 6}
+[router] after {'epoch': 6, 'loss': 0.043977453683813415, 'updates': 6}
+[router] after {'epoch': 7, 'loss': 0.04195446645220121, 'updates': 6}
+[router] after {'epoch': 8, 'loss': 0.04357605613768101, 'updates': 6}
+[router] after {'epoch': 9, 'loss': 0.04292865221699079, 'updates': 6}
+[router] after {'epoch': 10, 'loss': 0.042413034165898957, 'updates': 6}
+[router] after {'epoch': 11, 'loss': 0.04236092480520407, 'updates': 6}
+[router] after {'epoch': 12, 'loss': 0.04209745799501737, 'updates': 6}
+[router] after {'epoch': 13, 'loss': 0.04227021833260854, 'updates': 6}
+[router] after {'epoch': 14, 'loss': 0.04221695537368456, 'updates': 6}
+[router] after {'epoch': 15, 'loss': 0.042083280781904854, 'updates': 6}
+[router] after {'epoch': 16, 'loss': 0.042125023901462555, 'updates': 6}
+[router] after {'epoch': 17, 'loss': 0.04298882745206356, 'updates': 6}
+[router] after {'epoch': 18, 'loss': 0.04357233612487713, 'updates': 6}
+[baseline] global biological_process: [(0.9157977883096367, 0.0), (0.9551020408163265, 0.25), (0.9695885509838998, 0.5), (0.9982608695652174, 0.75), (0.9982608695652174, 1.0)]; alpha=0.75
+[baseline] global cellular_component: [(0.999131190269331, 0.0), (0.999131190269331, 0.25), (0.999131190269331, 0.5), (0.9982608695652173, 0.75), (0.9982608695652173, 1.0)]; alpha=0.0
+[baseline] global molecular_function: [(0.7916666666666666, 0.0), (0.9223573433115061, 0.25), (0.9243697478991597, 0.5), (0.996961616601364, 0.75), (1.0, 1.0)]; alpha=1.0
+[04] fit monotone calibration and freeze thresholds on separate cohort
+[homology:calibrate] search before queries=192
+[homology:calibrate] search after hits=551, no_hit=73
+[homology:calibrate] scores=(192, 9), no_hit=73, aspect_missing=219
+[sequence:calibrate] before proteins=192
+[sequence:calibrate] batch=1, rows=24/192
+[sequence:calibrate] after shape=(192, 9), raw_violations=0, closed=0
+[cohort:calibrate] label_pairs=(192, 9), positive_pairs=1,152, identity_bins={'no_hit': 73, 'remote_0_30': 0, 'remote_30_50': 23, 'intermediate_50_80': 32, 'close_partial': 0, 'close_covered': 64}
+[router] after shape=(192, 9), gate_mean=0.6527, preclosure_violations=0, closure_changes=0
+[calibrate:frequency] thresholds={np.str_('biological_process'): 0.01, np.str_('cellular_component'): 0.01, np.str_('molecular_function'): 0.01}
+[calibrate:retrieval_raw] thresholds={np.str_('biological_process'): 0.01, np.str_('cellular_component'): 0.01, np.str_('molecular_function'): 0.01}
+[calibration] biological_process: pairs=576, positives=384, slope=3.0954, intercept=-1.9882
+[calibration] cellular_component: pairs=576, positives=384, slope=2.6325, intercept=-1.4833
+[calibration] molecular_function: pairs=576, positives=384, slope=3.5432, intercept=-1.7452
+[calibrate:sequence] thresholds={np.str_('biological_process'): 0.05, np.str_('cellular_component'): 0.31, np.str_('molecular_function'): 0.14}
+[calibration] biological_process: pairs=576, positives=384, slope=0.1683, intercept=0.2649
+[calibration] cellular_component: pairs=576, positives=384, slope=2.2322, intercept=-1.1994
+[calibration] molecular_function: pairs=576, positives=384, slope=0.0500, intercept=0.5371
+[calibrate:fallback] thresholds={np.str_('biological_process'): 0.55, np.str_('cellular_component'): 0.35000000000000003, np.str_('molecular_function'): 0.64}
+[calibration] biological_process: pairs=576, positives=384, slope=6.0552, intercept=-2.2285
+[calibration] cellular_component: pairs=576, positives=384, slope=2.2322, intercept=-1.1994
+[calibration] molecular_function: pairs=576, positives=384, slope=3.5432, intercept=-1.7452
+[calibrate:global] thresholds={np.str_('biological_process'): 0.32, np.str_('cellular_component'): 0.35000000000000003, np.str_('molecular_function'): 0.14}
+[calibration] biological_process: pairs=576, positives=384, slope=3.0879, intercept=-2.0029
+[calibration] cellular_component: pairs=576, positives=384, slope=2.2321, intercept=-1.1993
+[calibration] molecular_function: pairs=576, positives=384, slope=3.5544, intercept=-1.7474
+[calibrate:router] thresholds={np.str_('biological_process'): 0.05, np.str_('cellular_component'): 0.35000000000000003, np.str_('molecular_function'): 0.15000000000000002}
+[05] development audit; compare candidate with conservative alternatives
+[homology:audit] search before queries=192
+[homology:audit] search after hits=579, no_hit=65
+[homology:audit] scores=(192, 9), no_hit=65, aspect_missing=195
+[sequence:audit] before proteins=192
+[sequence:audit] batch=1, rows=24/192
+[sequence:audit] after shape=(192, 9), raw_violations=0, closed=0
+[cohort:audit] label_pairs=(192, 9), positive_pairs=1,152, identity_bins={'no_hit': 65, 'remote_0_30': 0, 'remote_30_50': 31, 'intermediate_50_80': 26, 'close_partial': 0, 'close_covered': 70}
+[router] after shape=(192, 9), gate_mean=0.6294, preclosure_violations=0, closure_changes=0
+[audit] biological_process: selected=global, close=70, remote_hit=57, missing=65
+[audit] cellular_component: selected=global, close=70, remote_hit=57, missing=65
+[audit] molecular_function: selected=global, close=70, remote_hit=57, missing=65
+[evaluate:frequency] {np.str_('biological_process'): 0.8, np.str_('cellular_component'): 0.8, np.str_('molecular_function'): 0.8}
+[evaluate:retrieval_raw] {np.str_('biological_process'): 0.6991, np.str_('cellular_component'): 0.7962, np.str_('molecular_function'): 0.5486}
+[evaluate:sequence] {np.str_('biological_process'): 0.9939, np.str_('cellular_component'): 0.9939, np.str_('molecular_function'): 0.9957}
+[evaluate:fallback] {np.str_('biological_process'): 0.9167, np.str_('cellular_component'): 1.0, np.str_('molecular_function'): 0.7917}
+[evaluate:global] {np.str_('biological_process'): 0.9939, np.str_('cellular_component'): 1.0, np.str_('molecular_function'): 0.9957}
+[evaluate:router] {np.str_('biological_process'): 0.9939, np.str_('cellular_component'): 1.0, np.str_('molecular_function'): 0.9957}
+[evaluate:ontologue] {np.str_('biological_process'): 0.9939, np.str_('cellular_component'): 1.0, np.str_('molecular_function'): 0.9957}
+[06] locked run; decision={np.str_('biological_process'): 'global', np.str_('cellular_component'): 'global', np.str_('molecular_function'): 'global'}; no SOTA claim

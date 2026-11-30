@@ -1,0 +1,4 @@
+[archive] verified hashes, exact FASTA accessions=1
+[config] /tmp/tmpiamnfi9e/site.yaml; train=4096, validation=512, minimum_sites=512, epochs=3, seeds=[17], site_weight=0.005
+PASS: archived and repaired real configuration shapes merge correctly with fixture paths
+PASS: corrupted FASTA rejected

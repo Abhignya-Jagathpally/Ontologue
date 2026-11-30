@@ -1,0 +1,18 @@
+[match] train: unchanged accessions, sequence hashes, GO labels and clusters
+[match] validation: unchanged accessions, sequence hashes, GO labels and clusters
+[pilot:train] input=48 eligible=48 selected=32 excluded_length_or_empty=0
+[pilot:validation] input=12 eligible=12 selected=12 excluded_length_or_empty=0
+[pilot:audit] input=12 eligible=12 selected=12 excluded_length_or_empty=0
+[vocab] training-only terms=6 edges=0; device=cpu
+[site selection] {'eligible': 48, 'eligible_with_sites': 48, 'selected': 32, 'selected_with_sites': 32, 'selected_with_active_sites': 32, 'selected_with_binding_sites': 32, 'validation': 12, 'terms': 6}
+[model:lora-go-only-17] parameters=1,897 trainable=1,065
+[lora-go-only-17] epoch=1 batch=1 lengths=[29, 26, 25, 30, 27, 24, 28] loss=0.692514 grad=0.0734 components={'go': 0.6925139427185059, 'hierarchy': 0.0, 'conservation': 0.0, 'sites': 0.0, 'structure': 0.0}
+[lora-go-only-17] {'epoch': 1, 'train_loss': 0.6938527345657348, 'validation_go_loss': 0.6936748027801514}
+[model:lora-site-aligned-17] parameters=1,897 trainable=1,065
+[lora-site-aligned-17] epoch=1 batch=1 lengths=[29, 26, 25, 30, 27, 24, 28] loss=0.708586 grad=0.0734 components={'go': 0.6925139427185059, 'hierarchy': 0.0, 'structure': 0.705333411693573, 'conservation': 0.03397990018129349, 'sites': 3.2143287658691406}
+[lora-site-aligned-17] {'epoch': 1, 'train_loss': 0.7104524374008179, 'validation_go_loss': 0.6936740279197693}
+[model:lora-site-shuffled-17] parameters=1,897 trainable=1,065
+[lora-site-shuffled-17] epoch=1 batch=1 lengths=[29, 26, 25, 30, 27, 24, 28] loss=0.708830 grad=0.0734 components={'go': 0.6925139427185059, 'hierarchy': 0.0, 'structure': 0.7095746994018555, 'conservation': 0.03470000997185707, 'sites': 3.2631802558898926}
+[lora-site-shuffled-17] {'epoch': 1, 'train_loss': 0.7104064345359802, 'validation_go_loss': 0.6936730742454529}
+[pilot] completed; no SOTA claim
+[site report] {'scope': 'development validation only; not SOTA, not a statistical confirmation', 'mode': 'fixture', 'coverage': {'eligible': 48, 'eligible_with_sites': 48, 'selected': 32, 'selected_with_sites': 32, 'selected_with_active_sites': 32, 'selected_with_binding_sites': 32, 'validation': 12, 'terms': 6}, 'training_exposure': {'aligned': {'batches': 5, 'supervised_batches': 5, 'supervised_examples': 32, 'site_loss_sum': 16.59959840774536, 'weighted_site_loss_sum': 0.0829979920387268, 'go_loss_on_supervised_batches_sum': 3.469264268875122}, 'shuffled': {'batches': 5, 'supervised_batches': 5, 'supervised_examples': 32, 'site_loss_sum': 16.55319619178772, 'weighted_site_loss_sum': 0.0827659809589386, 'go_loss_on_supervised_batches_sum': 3.469266176223755}}, 'mean_internal_ia_fmax': {'frequency': 0.6666666666666666, 'lora-go-only-17': 0.6786786786786787, 'lora-site-aligned-17': 0.6786786786786787, 'lora-site-shuffled-17': 0.6786786786786787}, 'comparisons': {'17': {'aligned_minus_plain': 0.0, 'aligned_minus_shuffled': 0.0, 'passes_proposed_point_gate': False}}, 'helper_sha256': '5d6fe030d67697b94ed0bedaf4e646c4dc27971ef802366c760a7ee2c16986fc', 'original_manifest_sha256': '729e03b2a392894acbd92b9252553c6c402d214f207cb6af95de2b4094e249dc', 'enriched_manifest_sha256': '729e03b2a392894acbd92b9252553c6c402d214f207cb6af95de2b4094e249dc', 'pilot_lock_sha256': 'd399aeb93bbdc9387096933f348faf455cc409384e279e356eb4ee42c11625dd', 'limitations': ['Supplied GO-GPT labels are retained, not all independently verified.', 'Site-enriched train sample changes training prevalence equally across arms.', 'Site localization is not proof of GO-specific causality.', 'Pilot thresholds are descriptive; audit and external benchmark remain separate.']}

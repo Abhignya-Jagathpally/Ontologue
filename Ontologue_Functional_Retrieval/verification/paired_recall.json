@@ -1,0 +1,740 @@
+{
+  "biological_process": {
+    "1": {
+      "raw_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      }
+    },
+    "2": {
+      "raw_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.4114583333333333,
+          "ci95": [
+            0.3603222035991531,
+            0.47292183825450745
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.8229166666666666,
+          "ci95": [
+            0.7785156249999999,
+            0.875
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.4036458333333333,
+          "ci95": [
+            0.3499614477503628,
+            0.4692415730337078
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.828125,
+          "ci95": [
+            0.78125,
+            0.8697916666666666
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.4010416666666667,
+          "ci95": [
+            0.35328433750882143,
+            0.4647217607973422
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.8125,
+          "ci95": [
+            0.7708333333333334,
+            0.8673177083333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.3802083333333333,
+          "ci95": [
+            0.33245048019207685,
+            0.440818117977528
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.7864583333333334,
+          "ci95": [
+            0.7368489583333333,
+            0.8385416666666666
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.3307291666666667,
+          "ci95": [
+            0.2647690850815851,
+            0.4079478776529338
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.6614583333333334,
+          "ci95": [
+            0.5729166666666666,
+            0.7579427083333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.3333333333333333,
+          "ci95": [
+            0.26666024129172716,
+            0.4075316011235955
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.6666666666666666,
+          "ci95": [
+            0.5753906249999999,
+            0.7502604166666665
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      }
+    }
+  },
+  "cellular_component": {
+    "1": {
+      "raw_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      }
+    },
+    "2": {
+      "raw_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.3229166666666667,
+          "ci95": [
+            0.2500076062535106,
+            0.4014371570420695
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.65625,
+          "ci95": [
+            0.55703125,
+            0.7475260416666666
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.3151041666666667,
+          "ci95": [
+            0.2499036193759071,
+            0.3965625
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.6614583333333334,
+          "ci95": [
+            0.5674479166666666,
+            0.75
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.3072916666666667,
+          "ci95": [
+            0.24221938775510204,
+            0.3848314606741573
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.6458333333333334,
+          "ci95": [
+            0.5285156249999999,
+            0.7291666666666666
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.3020833333333333,
+          "ci95": [
+            0.23445659844742414,
+            0.38291416252939636
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.6302083333333334,
+          "ci95": [
+            0.52578125,
+            0.721484375
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.3333333333333333,
+          "ci95": [
+            0.2694629073756432,
+            0.41147847530702897
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.6666666666666666,
+          "ci95": [
+            0.5674479166666666,
+            0.752734375
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.3333333333333333,
+          "ci95": [
+            0.26770568759071117,
+            0.4100037562059054
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.6666666666666666,
+          "ci95": [
+            0.57265625,
+            0.75
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      }
+    }
+  },
+  "molecular_function": {
+    "1": {
+      "raw_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.16927083333333334,
+          "ci95": [
+            0.1353505574614065,
+            0.20811095505617977
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.3385416666666667,
+          "ci95": [
+            0.2889322916666667,
+            0.3802083333333333
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      }
+    },
+    "2": {
+      "raw_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.5442708333333334,
+          "ci95": [
+            0.4998512419941146,
+            0.5959204337601254
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.8385416666666666,
+          "ci95": [
+            0.7889322916666667,
+            0.8802083333333334
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding": {
+        "all": {
+          "delta_mean_observed_recall": 0.5286458333333334,
+          "ci95": [
+            0.48210155116110304,
+            0.583842054263566
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.8229166666666666,
+          "ci95": [
+            0.7708333333333334,
+            0.8697916666666666
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "raw_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.53125,
+          "ci95": [
+            0.48901098246617114,
+            0.5838249063670412
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.8333333333333334,
+          "ci95": [
+            0.7837239583333333,
+            0.8802083333333334
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "projected_embedding_l2": {
+        "all": {
+          "delta_mean_observed_recall": 0.5182291666666666,
+          "ci95": [
+            0.4761769775036284,
+            0.5725145348837208
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.8229166666666666,
+          "ci95": [
+            0.7733072916666667,
+            0.875
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_raw_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.3567708333333333,
+          "ci95": [
+            0.2949315130624093,
+            0.4333228399845021
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.703125,
+          "ci95": [
+            0.6145833333333334,
+            0.7864583333333334
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      },
+      "homology_plus_projected_max": {
+        "all": {
+          "delta_mean_observed_recall": 0.3411458333333333,
+          "ci95": [
+            0.27433831236897277,
+            0.42062396179401995
+          ],
+          "clusters": 96,
+          "proteins": 192
+        },
+        "remote_or_no_hit": {
+          "delta_mean_observed_recall": 0.6822916666666666,
+          "ci95": [
+            0.5989583333333334,
+            0.768359375
+          ],
+          "clusters": 96,
+          "proteins": 96
+        }
+      }
+    }
+  }
+}

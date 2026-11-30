@@ -1,0 +1,12 @@
+test_attention_mask (test_core.CoreTests.test_attention_mask) ... ok
+test_batch_budget (test_core.CoreTests.test_batch_budget) ... ok
+test_msa_mapping (test_core.CoreTests.test_msa_mapping) ... ok
+test_sites (test_core.CoreTests.test_sites) ... ok
+test_structure_mapping (test_core.CoreTests.test_structure_mapping) ... ok
+test_vote (test_core.CoreTests.test_vote) ... [sharp-KNN] before queries=2 references=2; after hit_queries=1 nonzero=2
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.010s
+
+OK

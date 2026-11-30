@@ -1,0 +1,34 @@
+competitive:
+  pfa_repo: /path/to/pinned/PFA
+  pu_repo: /path/to/pinned/PU-GO
+  ia: /home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/IA.txt
+  ia_sha256: 9612326576384847c02ab08a5e9ea0558766a6ce3ec076a1664f975344cf498f
+  ontology_for_cli: /home/aj0486@students.ad.unt.edu/PFA/cafa6/runs/gogpt_cafa5/ref/go-basic_gogpt.obo
+  threads: 16
+  token_budget: 4096
+  batch: 128
+  epochs: 12
+  lr: 0.0001
+  min_count: 1
+  prior: 0.0001
+  min_delta: 0.005
+  bootstrap: 1000
+  objectives: [bce, pu]
+  seeds: [17]
+  official: true
+  encoders:
+    esm650:
+      key: esm650
+      kind: esm
+      name: facebook/esm2_t33_650M_UR50D
+      revision: 08e4846e537177426273712802403f7ba8261b6c
+    esm35:
+      key: esm35
+      kind: esm
+      name: facebook/esm2_t12_35M_UR50D
+      revision: 6fbf070e65b0b7291e7bbcd451118c216cff79d8
+    prott5:
+      key: prott5
+      kind: prott5
+      name: Rostlab/prot_t5_xl_uniref50
+      revision: 973be27c52ee6474de9c945952a8008aeb2a1a73

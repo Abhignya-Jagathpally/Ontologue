@@ -1,0 +1,51 @@
+test_closure (test_pipeline.TestPipeline.test_closure) ... /mnt/data/ontologue_rebuild/ontologue/ontology.py:25: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/data/ontologue_rebuild/tests/fixtures/go.obo' mode='r' encoding='utf-8'>
+  for line in open(path):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[ontology] 12 terms, 9 safe same-aspect edges
+[data] reading /mnt/data/ontologue_rebuild/tests/fixtures/proteins.jsonl, sha256=a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891
+[data:dev] before cleaning rows=180
+[data:dev] after cleaning rows=180, issues={}, lengths=35..35
+[vocabulary] 9 train-supported terms, 6 edges
+ok
+test_groups (test_pipeline.TestPipeline.test_groups) ... [ontology] 12 terms, 9 safe same-aspect edges
+[data] reading /mnt/data/ontologue_rebuild/tests/fixtures/proteins.jsonl, sha256=a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891
+[data:dev] before cleaning rows=180
+[data:dev] after cleaning rows=180, issues={}, lengths=35..35
+[vocabulary] 9 train-supported terms, 6 edges
+[split] before: 180 proteins
+[split] after: train=126, val=54, clusters=90
+ok
+test_loss_gradient_and_explanation (test_pipeline.TestPipeline.test_loss_gradient_and_explanation) ... /mnt/data/ontologue_rebuild/ontologue/ontology.py:25: ResourceWarning: unclosed file <_io.TextIOWrapper name='/mnt/data/ontologue_rebuild/tests/fixtures/go.obo' mode='r' encoding='utf-8'>
+  for line in open(path):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+[ontology] 12 terms, 9 safe same-aspect edges
+[data] reading /mnt/data/ontologue_rebuild/tests/fixtures/proteins.jsonl, sha256=a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891
+[data:dev] before cleaning rows=180
+[data:dev] after cleaning rows=180, issues={}, lengths=35..35
+[vocabulary] 9 train-supported terms, 6 edges
+ok
+test_perfect_metrics (test_pipeline.TestPipeline.test_perfect_metrics) ... [ontology] 12 terms, 9 safe same-aspect edges
+[data] reading /mnt/data/ontologue_rebuild/tests/fixtures/proteins.jsonl, sha256=a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891
+[data:dev] before cleaning rows=180
+[data:dev] after cleaning rows=180, issues={}, lengths=35..35
+[vocabulary] 9 train-supported terms, 6 edges
+ok
+test_protected_close (test_pipeline.TestPipeline.test_protected_close) ... [ontology] 12 terms, 9 safe same-aspect edges
+[data] reading /mnt/data/ontologue_rebuild/tests/fixtures/proteins.jsonl, sha256=a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891
+[data:dev] before cleaning rows=180
+[data:dev] after cleaning rows=180, issues={}, lengths=35..35
+[vocabulary] 9 train-supported terms, 6 edges
+ok
+test_retrieval_aspect_normalization (test_pipeline.TestPipeline.test_retrieval_aspect_normalization) ... [ontology] 12 terms, 9 safe same-aspect edges
+[data] reading /mnt/data/ontologue_rebuild/tests/fixtures/proteins.jsonl, sha256=a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891
+[data:dev] before cleaning rows=180
+[data:dev] after cleaning rows=180, issues={}, lengths=35..35
+[vocabulary] 9 train-supported terms, 6 edges
+[retrieval:test] before queries=1, references=4
+[retrieval:test] after shape=(1, 9), no_hit=0, max=1.0000, violations=0
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.028s
+
+OK

@@ -1,0 +1,32 @@
+{
+  "homology": {
+    "biological_process": 0.01,
+    "cellular_component": 0.01,
+    "molecular_function": 0.01
+  },
+  "embedding": {
+    "biological_process": 0.5,
+    "cellular_component": 0.47000000000000003,
+    "molecular_function": 0.34
+  },
+  "max": {
+    "biological_process": 0.5,
+    "cellular_component": 0.47000000000000003,
+    "molecular_function": 0.17
+  },
+  "fallback": {
+    "biological_process": 0.5,
+    "cellular_component": 0.47000000000000003,
+    "molecular_function": 0.17
+  },
+  "ranker": {
+    "biological_process": 0.05,
+    "cellular_component": 0.54,
+    "molecular_function": 0.01
+  },
+  "frequency": {
+    "biological_process": 0.01,
+    "cellular_component": 0.01,
+    "molecular_function": 0.01
+  }
+}

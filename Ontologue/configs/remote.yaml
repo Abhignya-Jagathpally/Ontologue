@@ -1,0 +1,77 @@
+mode: real
+seed: 17
+device: cuda
+torch_threads: 8
+cutoff: ${ANNOTATION_CUTOFF}
+ontology: ${ONTOLOGUE_DATA}/go-release.obo
+ia: ${ONTOLOGUE_DATA}/ia.tsv
+data:
+  development:
+    repo: wanglab/gogpt-training-data
+    split: train
+    revision: ${GOGPT_REVISION}
+  min_rows: 100000
+  external:
+    repo: wanglab/bioreason-pro-test-data
+    split: test
+    revision: ${BIOREASON_REVISION}
+  min_external_rows: 8000
+split:
+  method: mmseqs
+  identity: 0.3
+  coverage: 0.8
+  validation_fraction: 0.32
+  seed: 17
+  threads: 16
+retrieval:
+  method: diamond
+  threads: 16
+  evalue: 0.001
+  top_k: 50
+  identity_temperature: 0.05
+encoder:
+  kind: esm
+  checkpoint: facebook/esm2_t12_35M_UR50D
+  revision: ${ESM_REVISION}
+  window: 1000
+  window_batch: 8
+  lora: false
+cache:
+  batch_size: 16
+  shared_root: /mnt/storage/home/aj0486@students.ad.unt.edu/ontologue_evidence_routing/cache
+model:
+  pool: attention
+  graph: true
+  hidden: 256
+  heads: 8
+  dropout: 0.1
+training:
+  epochs: 15
+  patience: 4
+  batch_size: 16
+  lr: 0.0003
+  weight_decay: 0.01
+  unknown_weight: 0.25
+  positive_weight_cap: 8
+  hierarchy_weight: 1.0
+  log_every: 100
+router:
+  epochs: 12
+  batch_size: 16
+  lr: 0.005
+  weight_decay: 0.01
+  mask_identity: 0.8
+  masked_weight: 0.25
+  close_identity: 0.8
+  close_coverage: 0.8
+  protect_support: 0.95
+  protect_agreement: 0.1
+calibration:
+  max_pairs: 1000000
+audit:
+  min_groups: 50
+  bootstrap: 1000
+  close_margin: 0.02
+  min_gain: 0.0
+evidence: []
+comparators: []

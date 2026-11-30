@@ -1,0 +1,20 @@
+mode: fixture
+seed: 17
+device: cpu
+torch_threads: 2
+cutoff: '2023-02-28'
+ontology: tests/fixtures/go.obo
+ia: null
+data:
+  development: {path: tests/fixtures/proteins.jsonl}
+  min_rows: 120
+split: {method: fixture, identity: 0.3, coverage: 0.8, validation_fraction: 0.45, seed: 17, threads: 2}
+retrieval: {method: fixture, threads: 2}
+evidence: []
+model:
+  encoder: {kind: fixture}
+  pool: mean
+  hidden: 32
+  dropout: 0.0
+training: {epochs: 5, batch_size: 16, lr: 0.01, weight_decay: 0.01, unknown_weight: 0.5, positive_weight_cap: 4, log_every: 20}
+policy: {close_identity: 0.8, close_coverage: 0.8, min_remote: 3, min_gain: 0.01, mix_grid: [0.0, 0.25, 0.5, 1.0]}

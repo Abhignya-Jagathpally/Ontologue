@@ -1,0 +1,24 @@
+{
+  "mode": "fixture",
+  "parent_lock_sha256": "bf9f86e1cc2e5e31ba3126568b21ad0b54613c8b53c54e6479434d18dfe5b03d",
+  "configuration": {
+    "seed": 17,
+    "threads": 2,
+    "neighbours": 50,
+    "temperature": 0.05,
+    "query_batch": 64,
+    "embedding_candidates": 3,
+    "trees": 20,
+    "lr": 0.1,
+    "leaves": 7,
+    "min_child_samples": 2,
+    "bootstrap": 100
+  },
+  "train": 240,
+  "route": 192,
+  "calibration_fit": 100,
+  "threshold_selection": 92,
+  "audit": 192,
+  "external_opened": false,
+  "status": "exploratory candidate ranking, not SOTA"
+}

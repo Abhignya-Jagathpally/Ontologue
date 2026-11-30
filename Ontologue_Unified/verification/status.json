@@ -1,0 +1,12 @@
+{
+  "historical_test_opened_by_training": false,
+  "limitations": [
+    "Internal metrics not official CAFA; AUPR/AUC/accuracy/MCC limited to vocabulary.",
+    "Frequency baseline is not native TRIV-3; sharp-vote is a matched formula reimplementation, not full native HiGO-R2.",
+    "Long proteins excluded explicitly from pilot.",
+    "Auxiliary supervision only; no query annotations as inputs.",
+    "Audit and external evaluation require a separately locked selection."
+  ],
+  "scope": "validation-only pilot",
+  "sota_claim_allowed": false
+}

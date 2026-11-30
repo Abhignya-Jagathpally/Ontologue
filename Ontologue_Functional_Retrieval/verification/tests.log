@@ -1,0 +1,8 @@
+test_aspect_missing_does_not_dilute (test_retrieval.RetrievalTests.test_aspect_missing_does_not_dilute) ... ok
+test_cosine_order (test_retrieval.RetrievalTests.test_cosine_order) ... ok
+test_missing_positive_recovery (test_retrieval.RetrievalTests.test_missing_positive_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+OK

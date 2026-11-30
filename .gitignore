@@ -5,3 +5,13 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 # Heavy artifacts live on /mnt/storage, never here -- see research_workspace/design_notes/
+# Stage result dirs (often storage symlinks / large)
+**/logs_results/
+**/logs_results_*/
+**/runs/
+**/*.pt
+**/*.npy
+**/*.tar.gz
+**/vendor/
+**/upstream/
+**/.cache/

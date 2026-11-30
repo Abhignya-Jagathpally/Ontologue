@@ -1,0 +1,4780 @@
+{
+  "frequency": {
+    "all": {
+      "biological_process": {
+        "internal_weighted_fmax": 0.8,
+        "unweighted_fmax": 0.8,
+        "smin": 1.0,
+        "best_threshold": 0.01,
+        "fixed_threshold": 0.01,
+        "fixed_f": 0.8,
+        "macro_aupr": 0.5,
+        "macro_auroc": 0.5,
+        "micro_mcc": null,
+        "micro_label_accuracy": 0.6666666666666666,
+        "exact_set_accuracy": 0.0,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.1666666716337204,
+          "ece_15": 0.0,
+          "log_loss": 0.46209844946861267,
+          "micro_aupr": 0.8333333333333333,
+          "reliability": [
+            {
+              "count": 384,
+              "mean_score": 0.5,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 192,
+              "mean_score": 1.0,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "cellular_component": {
+        "internal_weighted_fmax": 0.8,
+        "unweighted_fmax": 0.8,
+        "smin": 1.0,
+        "best_threshold": 0.01,
+        "fixed_threshold": 0.01,
+        "fixed_f": 0.8,
+        "macro_aupr": 0.5,
+        "macro_auroc": 0.5,
+        "micro_mcc": null,
+        "micro_label_accuracy": 0.6666666666666666,
+        "exact_set_accuracy": 0.0,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.1666666716337204,
+          "ece_15": 0.0,
+          "log_loss": 0.46209844946861267,
+          "micro_aupr": 0.8333333333333333,
+          "reliability": [
+            {
+              "count": 384,
+              "mean_score": 0.5,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 192,
+              "mean_score": 1.0,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "molecular_function": {
+        "internal_weighted_fmax": 0.8,
+        "unweighted_fmax": 0.8,
+        "smin": 1.0,
+        "best_threshold": 0.01,
+        "fixed_threshold": 0.01,
+        "fixed_f": 0.8,
+        "macro_aupr": 0.5,
+        "macro_auroc": 0.5,
+        "micro_mcc": null,
+        "micro_label_accuracy": 0.6666666666666666,
+        "exact_set_accuracy": 0.0,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.1666666716337204,
+          "ece_15": 0.0,
+          "log_loss": 0.46209844946861267,
+          "micro_aupr": 0.8333333333333333,
+          "reliability": [
+            {
+              "count": 384,
+              "mean_score": 0.5,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 192,
+              "mean_score": 1.0,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      }
+    },
+    "remote_0_30": {
+      "n": 40,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.46209844946861267,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 80,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 40,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.46209844946861267,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 80,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 40,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.46209844946861267,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 80,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 40,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        }
+      }
+    },
+    "remote_30_50": {
+      "n": 56,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.46209844946861267,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 112,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 56,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.46209844946861267,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 112,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 56,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.46209844946861267,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 112,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 56,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        }
+      }
+    },
+    "intermediate_50_80": {
+      "n": 26,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.4620983302593231,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 52,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 26,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.4620983302593231,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 52,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 26,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.4620983302593231,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 52,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 26,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        }
+      }
+    },
+    "close_covered": {
+      "n": 70,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.7999999999999997,
+          "unweighted_fmax": 0.7999999999999997,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.7999999999999997,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.4620983898639679,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 140,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 70,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 0.7999999999999997,
+          "unweighted_fmax": 0.7999999999999997,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.7999999999999997,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.4620983898639679,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 140,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 70,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.7999999999999997,
+          "unweighted_fmax": 0.7999999999999997,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.7999999999999997,
+          "macro_aupr": 0.5,
+          "macro_auroc": 0.5,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1666666716337204,
+            "ece_15": 0.0,
+            "log_loss": 0.4620983898639679,
+            "micro_aupr": 0.8333333333333333,
+            "reliability": [
+              {
+                "count": 140,
+                "mean_score": 0.5,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 70,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        }
+      }
+    }
+  },
+  "retrieval_raw": {
+    "all": {
+      "biological_process": {
+        "internal_weighted_fmax": 0.9555757026291931,
+        "unweighted_fmax": 0.9555757026291931,
+        "smin": 0.2500542475866209,
+        "best_threshold": 0.05,
+        "fixed_threshold": 0.05,
+        "fixed_f": 0.9555757026291931,
+        "macro_aupr": 0.9486160466377233,
+        "macro_auroc": 0.9428695557727815,
+        "micro_mcc": 0.812716483861917,
+        "micro_label_accuracy": 0.9149305555555556,
+        "exact_set_accuracy": 0.7447916666666666,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.07015930116176605,
+          "ece_15": 0.0766589139440453,
+          "log_loss": 0.18040484189987183,
+          "micro_aupr": 0.9865197596287998,
+          "reliability": [
+            {
+              "count": 143,
+              "mean_score": 0.0006437513199903373,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 5,
+              "mean_score": 0.16383278369903564,
+              "observed_rate": 0.8
+            },
+            {
+              "count": 8,
+              "mean_score": 0.2179776132106781,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 10,
+              "mean_score": 0.30351823270320893,
+              "observed_rate": 0.9
+            },
+            {
+              "count": 12,
+              "mean_score": 0.3682056317726771,
+              "observed_rate": 0.9166666666666666
+            },
+            {
+              "count": 7,
+              "mean_score": 0.42823759998594013,
+              "observed_rate": 0.42857142857142855
+            },
+            {
+              "count": 14,
+              "mean_score": 0.5000000021287373,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 7,
+              "mean_score": 0.5717624936785016,
+              "observed_rate": 0.5714285714285714
+            },
+            {
+              "count": 12,
+              "mean_score": 0.6317944278319677,
+              "observed_rate": 0.08333333333333333
+            },
+            {
+              "count": 10,
+              "mean_score": 0.6964817941188812,
+              "observed_rate": 0.1
+            },
+            {
+              "count": 8,
+              "mean_score": 0.7820223942399025,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 5,
+              "mean_score": 0.8361671924591064,
+              "observed_rate": 0.2
+            },
+            {
+              "count": 335,
+              "mean_score": 0.999725157467287,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "cellular_component": {
+        "internal_weighted_fmax": 1.0,
+        "unweighted_fmax": 1.0,
+        "smin": 0.0,
+        "best_threshold": 0.3,
+        "fixed_threshold": 0.23,
+        "fixed_f": 0.999131190269331,
+        "macro_aupr": 1.0,
+        "macro_auroc": 1.0,
+        "micro_mcc": 0.9960962765756091,
+        "micro_label_accuracy": 0.9982638888888888,
+        "exact_set_accuracy": 0.9947916666666666,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.00035293801920488477,
+          "ece_15": 0.0020142997316082343,
+          "log_loss": 0.0022319192066788673,
+          "micro_aupr": 1.0,
+          "reliability": [
+            {
+              "count": 191,
+              "mean_score": 0.0014798579762423918,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.2974563539028168,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.7025437355041504,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 383,
+              "mean_score": 0.9992619552126752,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "molecular_function": {
+        "internal_weighted_fmax": 0.8312499999999999,
+        "unweighted_fmax": 0.8312499999999999,
+        "smin": 0.5590169943749475,
+        "best_threshold": 0.09,
+        "fixed_threshold": 0.01,
+        "fixed_f": 0.8302919708029197,
+        "macro_aupr": 0.7981423587121185,
+        "macro_auroc": 0.7531521739130436,
+        "micro_mcc": 0.4035165759034693,
+        "micro_label_accuracy": 0.7482638888888888,
+        "exact_set_accuracy": 0.4947916666666667,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.23626412451267242,
+          "ece_15": 0.24357955879838122,
+          "log_loss": 1.8499276638031006,
+          "micro_aupr": 0.9448031133939412,
+          "reliability": [
+            {
+              "count": 143,
+              "mean_score": 1.639944498270092e-05,
+              "observed_rate": 0.3356643356643357
+            },
+            {
+              "count": 1,
+              "mean_score": 0.0830027386546135,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 4,
+              "mean_score": 0.16740382090210915,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 8,
+              "mean_score": 0.22058687172830105,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 10,
+              "mean_score": 0.30653001368045807,
+              "observed_rate": 0.9
+            },
+            {
+              "count": 11,
+              "mean_score": 0.3665390095927499,
+              "observed_rate": 0.9090909090909091
+            },
+            {
+              "count": 8,
+              "mean_score": 0.4247749038040638,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 14,
+              "mean_score": 0.5000000042574746,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 8,
+              "mean_score": 0.5752251893281937,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 11,
+              "mean_score": 0.6334610473025929,
+              "observed_rate": 0.09090909090909091
+            },
+            {
+              "count": 10,
+              "mean_score": 0.6934700191020966,
+              "observed_rate": 0.1
+            },
+            {
+              "count": 8,
+              "mean_score": 0.779413141310215,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 4,
+              "mean_score": 0.83259616792202,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.9169972538948059,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 335,
+              "mean_score": 0.9999929586453224,
+              "observed_rate": 0.8567164179104477
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      }
+    },
+    "remote_0_30": {
+      "n": 40,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.15000000000000002,
+          "fixed_threshold": 0.05,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.0004211901978123933,
+            "ece_15": 0.00367698233264188,
+            "log_loss": 0.003910205792635679,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 0.0018222644829597229,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.14954863488674164,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8504512906074524,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.9991003516354139,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.3,
+          "fixed_threshold": 0.23,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.001581314718350768,
+            "ece_15": 0.007150256074965,
+            "log_loss": 0.008132994174957275,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 0.0033732597262431416,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.2974563539028168,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.7025437355041504,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.9983346711231184,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.09,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.00011482425179565325,
+            "ece_15": 0.001383412815630436,
+            "log_loss": 0.0014451720053330064,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 0.0,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.0830027386546135,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.9169972538948059,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.9999999486947362,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        }
+      }
+    },
+    "remote_30_50": {
+      "n": 56,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.03,
+          "fixed_threshold": 0.05,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.4940850226923772,
+          "macro_auroc": 0.32908163265306123,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.24024537205696106,
+            "ece_15": 0.2637644748181282,
+            "log_loss": 0.6157360076904297,
+            "micro_aupr": 0.8582427341059157,
+            "reliability": [
+              {
+                "count": 8,
+                "mean_score": 0.002620335901156068,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 4,
+                "mean_score": 0.16740382090210915,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 8,
+                "mean_score": 0.2179776132106781,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 10,
+                "mean_score": 0.30351823270320893,
+                "observed_rate": 0.9
+              },
+              {
+                "count": 12,
+                "mean_score": 0.3682056317726771,
+                "observed_rate": 0.9166666666666666
+              },
+              {
+                "count": 7,
+                "mean_score": 0.42823759998594013,
+                "observed_rate": 0.42857142857142855
+              },
+              {
+                "count": 14,
+                "mean_score": 0.5000000021287373,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 7,
+                "mean_score": 0.5717624936785016,
+                "observed_rate": 0.5714285714285714
+              },
+              {
+                "count": 12,
+                "mean_score": 0.6317944278319677,
+                "observed_rate": 0.08333333333333333
+              },
+              {
+                "count": 10,
+                "mean_score": 0.6964817941188812,
+                "observed_rate": 0.1
+              },
+              {
+                "count": 8,
+                "mean_score": 0.7820223942399025,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 4,
+                "mean_score": 0.83259616792202,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 64,
+                "mean_score": 0.9996724063530564,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.060000000000000005,
+          "fixed_threshold": 0.23,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 8.056260412558913e-05,
+            "ece_15": 0.0017984568119226467,
+            "log_loss": 0.0018410218181088567,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 56,
+                "mean_score": 0.0026976344109113726,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 112,
+                "mean_score": 0.9986511319875717,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.49597995707196685,
+          "macro_auroc": 0.3371647509578545,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.23859374225139618,
+            "ece_15": 0.26274123699182556,
+            "log_loss": 0.6116820573806763,
+            "micro_aupr": 0.8587112720844986,
+            "reliability": [
+              {
+                "count": 8,
+                "mean_score": 0.0,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 4,
+                "mean_score": 0.16740382090210915,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 8,
+                "mean_score": 0.22058687172830105,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 10,
+                "mean_score": 0.30653001368045807,
+                "observed_rate": 0.9
+              },
+              {
+                "count": 11,
+                "mean_score": 0.3665390095927499,
+                "observed_rate": 0.9090909090909091
+              },
+              {
+                "count": 8,
+                "mean_score": 0.4247749038040638,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 14,
+                "mean_score": 0.5000000042574746,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 8,
+                "mean_score": 0.5752251893281937,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 11,
+                "mean_score": 0.6334610473025929,
+                "observed_rate": 0.09090909090909091
+              },
+              {
+                "count": 10,
+                "mean_score": 0.6934700191020966,
+                "observed_rate": 0.1
+              },
+              {
+                "count": 8,
+                "mean_score": 0.779413141310215,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 4,
+                "mean_score": 0.83259616792202,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 64,
+                "mean_score": 0.9999999459832907,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        }
+      }
+    },
+    "intermediate_50_80": {
+      "n": 26,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.05,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 3.452684373215359e-13,
+            "ece_15": 1.6403514972551375e-07,
+            "log_loss": 1.0853501635210705e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 1.8720476628704301e-07,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 0.9999998475496585,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.23,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 8.613994066652975e-12,
+            "ece_15": 6.861985957001683e-07,
+            "log_loss": 1.5528385119978338e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 9.742497494558988e-07,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 0.9999994578269812,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.5,
+          "unweighted_fmax": 0.5,
+          "smin": 1.4142135623730951,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.5,
+          "macro_aupr": 0.3263864587959472,
+          "macro_auroc": 0.0,
+          "micro_mcc": -0.5,
+          "micro_label_accuracy": 0.3333333333333333,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.6665922403335571,
+            "ece_15": 0.6666293972235531,
+            "log_loss": 6.604310035705566,
+            "micro_aupr": 0.7988614498000169,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 5.587624767800802e-05,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 52,
+                "mean_score": 0.9999720339591687,
+                "observed_rate": 0.5
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        }
+      }
+    },
+    "close_covered": {
+      "n": 70,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.05,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 1.0815800295313482e-12,
+            "ece_15": 2.2226773537459805e-07,
+            "log_loss": 1.1330262168485206e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 2.938484288149214e-07,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 0.9999998135226114,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.23,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 4.067529123306761e-14,
+            "ece_15": 5.5469128921816136e-08,
+            "log_loss": 1.0159294561162824e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 4.123763273712809e-08,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 0.9999999374151229,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8428571428571429,
+          "unweighted_fmax": 0.8428571428571429,
+          "smin": 0.4444671196029727,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8428571428571429,
+          "macro_aupr": 0.9158163463502689,
+          "macro_auroc": 0.9019607843137255,
+          "micro_mcc": 0.5285714285714286,
+          "micro_label_accuracy": 0.7904761904761904,
+          "exact_set_accuracy": 0.6857142857142857,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.2095068097114563,
+            "ece_15": 0.209515288344279,
+            "log_loss": 2.1308863162994385,
+            "micro_aupr": 0.9771404316880647,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 1.2747688469971762e-05,
+                "observed_rate": 0.3142857142857143
+              },
+              {
+                "count": 140,
+                "mean_score": 0.9999935920749392,
+                "observed_rate": 0.8428571428571429
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        }
+      }
+    }
+  },
+  "sequence": {
+    "all": {
+      "biological_process": {
+        "internal_weighted_fmax": 0.8,
+        "unweighted_fmax": 0.8,
+        "smin": 0.7292038680986271,
+        "best_threshold": 0.01,
+        "fixed_threshold": 0.01,
+        "fixed_f": 0.8,
+        "macro_aupr": 0.6282271949433269,
+        "macro_auroc": 0.6294938633648312,
+        "micro_mcc": null,
+        "micro_label_accuracy": 0.6666666666666666,
+        "exact_set_accuracy": 0.0,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.16686181724071503,
+          "ece_15": 0.00033671450283792283,
+          "log_loss": 0.4624934196472168,
+          "micro_aupr": 0.9007933964250187,
+          "reliability": [
+            {
+              "count": 384,
+              "mean_score": 0.5004974339778224,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 192,
+              "mean_score": 0.9999847244471312,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "cellular_component": {
+        "internal_weighted_fmax": 0.8,
+        "unweighted_fmax": 0.8,
+        "smin": 0.6891748853298736,
+        "best_threshold": 0.01,
+        "fixed_threshold": 0.01,
+        "fixed_f": 0.8,
+        "macro_aupr": 0.6613936018743884,
+        "macro_auroc": 0.6628865979381444,
+        "micro_mcc": null,
+        "micro_label_accuracy": 0.6666666666666666,
+        "exact_set_accuracy": 0.0,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.1665038764476776,
+          "ece_15": 0.0003499615316589673,
+          "log_loss": 0.4618186950683594,
+          "micro_aupr": 0.899089739627591,
+          "reliability": [
+            {
+              "count": 384,
+              "mean_score": 0.5004557853875061,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 192,
+              "mean_score": 0.9998616861800352,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "molecular_function": {
+        "internal_weighted_fmax": 0.8,
+        "unweighted_fmax": 0.8,
+        "smin": 0.6802011548881045,
+        "best_threshold": 0.01,
+        "fixed_threshold": 0.01,
+        "fixed_f": 0.8,
+        "macro_aupr": 0.8092433559719039,
+        "macro_auroc": 0.8064402173913043,
+        "micro_mcc": null,
+        "micro_label_accuracy": 0.6666666666666666,
+        "exact_set_accuracy": 0.0,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.16645652055740356,
+          "ece_15": 0.00036752249838577374,
+          "log_loss": 0.4616800546646118,
+          "micro_aupr": 0.9252966803499367,
+          "reliability": [
+            {
+              "count": 384,
+              "mean_score": 0.500547033501789,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 192,
+              "mean_score": 0.9999914995084206,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      }
+    },
+    "remote_0_30": {
+      "n": 40,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 0.8131727983645296,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.6366479690357332,
+          "macro_auroc": 0.6406649616368285,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1679762452840805,
+            "ece_15": 0.0002776282529036204,
+            "log_loss": 0.4647229015827179,
+            "micro_aupr": 0.8873924241016184,
+            "reliability": [
+              {
+                "count": 80,
+                "mean_score": 0.5004088144749403,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 40,
+                "mean_score": 0.9999847441911698,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 0.7079901129253148,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.6615323751027142,
+          "macro_auroc": 0.6641604010025062,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16653785109519958,
+            "ece_15": 0.0003233390549818675,
+            "log_loss": 0.46188652515411377,
+            "micro_aupr": 0.8945798926014296,
+            "reliability": [
+              {
+                "count": 80,
+                "mean_score": 0.5004159148782492,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 40,
+                "mean_score": 0.9998618125915527,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 0.7458216945088149,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.8148489990230441,
+          "macro_auroc": 0.792838874680307,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16735458374023438,
+            "ece_15": 0.0003648564219474792,
+            "log_loss": 0.46347659826278687,
+            "micro_aupr": 0.9129708022744475,
+            "reliability": [
+              {
+                "count": 80,
+                "mean_score": 0.5005430407822132,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 40,
+                "mean_score": 0.999991512298584,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        }
+      }
+    },
+    "remote_30_50": {
+      "n": 56,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 0.7071067811865476,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.6499919571356736,
+          "macro_auroc": 0.6256377551020408,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16659291088581085,
+            "ece_15": 0.0003436810913540068,
+            "log_loss": 0.4619554877281189,
+            "micro_aupr": 0.9034479095792421,
+            "reliability": [
+              {
+                "count": 112,
+                "mean_score": 0.5005078837275505,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 56,
+                "mean_score": 0.999984724181039,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 0.6702972992544093,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.6777158853550187,
+          "macro_auroc": 0.6613520408163265,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16649429500102997,
+            "ece_15": 0.00035400493513970145,
+            "log_loss": 0.4617995321750641,
+            "micro_aupr": 0.8996050831045548,
+            "reliability": [
+              {
+                "count": 112,
+                "mean_score": 0.5004618521779776,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 56,
+                "mean_score": 0.999861689550536,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 0.6955122176482302,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.7996613486528763,
+          "macro_auroc": 0.7886334610472542,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16644659638404846,
+            "ece_15": 0.00037566306335585456,
+            "log_loss": 0.4616602063179016,
+            "micro_aupr": 0.9247862320820784,
+            "reliability": [
+              {
+                "count": 112,
+                "mean_score": 0.5005592445709875,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 56,
+                "mean_score": 0.9999914999519076,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        }
+      }
+    },
+    "intermediate_50_80": {
+      "n": 26,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 0.7614996105085896,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.6374743182517193,
+          "macro_auroc": 0.5863095238095237,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1672835648059845,
+            "ece_15": 0.0003931445953173515,
+            "log_loss": 0.46333709359169006,
+            "micro_aupr": 0.896221082267888,
+            "reliability": [
+              {
+                "count": 52,
+                "mean_score": 0.5005820668660678,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 26,
+                "mean_score": 0.9999846999461834,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 0.8204627403846153,
+          "unweighted_fmax": 0.8204627403846153,
+          "smin": 0.5174470787336043,
+          "best_threshold": 0.5,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.7548523732457155,
+          "macro_auroc": 0.65,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16617438197135925,
+            "ece_15": 0.00038508688792204246,
+            "log_loss": 0.46115973591804504,
+            "micro_aupr": 0.9212126293504888,
+            "reliability": [
+              {
+                "count": 52,
+                "mean_score": 0.5005083766121131,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 26,
+                "mean_score": 0.99986149256046,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 0.576923076923077,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.7887932055413258,
+          "macro_auroc": 0.7708333333333333,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1655476689338684,
+            "ece_15": 0.00036832881279480766,
+            "log_loss": 0.45986199378967285,
+            "micro_aupr": 0.9348542742432961,
+            "reliability": [
+              {
+                "count": 52,
+                "mean_score": 0.5005482383645498,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 26,
+                "mean_score": 0.9999914902907151,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        }
+      }
+    },
+    "close_covered": {
+      "n": 70,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.7999999999999997,
+          "unweighted_fmax": 0.7999999999999997,
+          "smin": 0.6869037302955033,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.7999999999999997,
+          "macro_aupr": 0.6295631972410907,
+          "macro_auroc": 0.6270424836601307,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16628345847129822,
+            "ece_15": 0.00034394505478086925,
+            "log_loss": 0.4613363444805145,
+            "micro_aupr": 0.9073256671371301,
+            "reliability": [
+              {
+                "count": 140,
+                "mean_score": 0.5005082788211959,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 70,
+                "mean_score": 0.9999847224780491,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 0.7999999999999997,
+          "unweighted_fmax": 0.7999999999999997,
+          "smin": 0.7576817489243496,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.7999999999999997,
+          "macro_aupr": 0.6389306978320924,
+          "macro_auroc": 0.653782894736842,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16661450266838074,
+            "ece_15": 0.000348893091792152,
+            "log_loss": 0.46203991770744324,
+            "micro_aupr": 0.8922722075900844,
+            "reliability": [
+              {
+                "count": 140,
+                "mean_score": 0.5004541812198503,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 70,
+                "mean_score": 0.9998616831643241,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.7999999999999997,
+          "unweighted_fmax": 0.7999999999999997,
+          "smin": 0.6694499722205703,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.01,
+          "fixed_f": 0.7999999999999997,
+          "macro_aupr": 0.82685814439257,
+          "macro_auroc": 0.8276143790849673,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16628886759281158,
+            "ece_15": 0.0003622340304510934,
+            "log_loss": 0.4613446295261383,
+            "micro_aupr": 0.928360934209081,
+            "reliability": [
+              {
+                "count": 140,
+                "mean_score": 0.5005390986800193,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 70,
+                "mean_score": 0.9999914952686855,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        }
+      }
+    }
+  },
+  "fallback": {
+    "all": {
+      "biological_process": {
+        "internal_weighted_fmax": 0.9555757026291931,
+        "unweighted_fmax": 0.9555757026291931,
+        "smin": 0.2500542475866209,
+        "best_threshold": 0.25,
+        "fixed_threshold": 0.24000000000000002,
+        "fixed_f": 0.9546279491833031,
+        "macro_aupr": 0.9486160466377233,
+        "macro_auroc": 0.9428695557727816,
+        "micro_mcc": 0.8089362645995861,
+        "micro_label_accuracy": 0.9131944444444444,
+        "exact_set_accuracy": 0.7395833333333334,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.05303555727005005,
+          "ece_15": 0.06599076138890167,
+          "log_loss": 0.14478452503681183,
+          "micro_aupr": 0.9865197596287998,
+          "reliability": [
+            {
+              "count": 140,
+              "mean_score": 0.005172885319084993,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.19188802689313889,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.24900542199611664,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 13,
+              "mean_score": 0.3753900390404921,
+              "observed_rate": 0.9230769230769231
+            },
+            {
+              "count": 21,
+              "mean_score": 0.443073387656893,
+              "observed_rate": 0.9047619047619048
+            },
+            {
+              "count": 24,
+              "mean_score": 0.5003479085862637,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 25,
+              "mean_score": 0.5643010592460632,
+              "observed_rate": 0.2
+            },
+            {
+              "count": 13,
+              "mean_score": 0.6307550989664518,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.6692001521587372,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 1,
+              "mean_score": 0.7639267444610596,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.8187938332557678,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 332,
+              "mean_score": 0.9952237159013748,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "cellular_component": {
+        "internal_weighted_fmax": 1.0,
+        "unweighted_fmax": 1.0,
+        "smin": 0.0,
+        "best_threshold": 0.12,
+        "fixed_threshold": 0.060000000000000005,
+        "fixed_f": 0.999131190269331,
+        "macro_aupr": 1.0,
+        "macro_auroc": 1.0,
+        "micro_mcc": 0.9960962765756091,
+        "micro_label_accuracy": 0.9982638888888888,
+        "exact_set_accuracy": 0.9947916666666666,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 4.8068573960335925e-05,
+          "ece_15": 0.000426858420335546,
+          "log_loss": 0.00045394094195216894,
+          "micro_aupr": 1.0,
+          "reliability": [
+            {
+              "count": 191,
+              "mean_score": 2.7763679566692515e-05,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.11760934442281723,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.8823467493057251,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 383,
+              "mean_score": 0.9999861488454336,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "molecular_function": {
+        "internal_weighted_fmax": 0.9080568720379146,
+        "unweighted_fmax": 0.9080568720379146,
+        "smin": 0.5052083333333334,
+        "best_threshold": 0.22,
+        "fixed_threshold": 0.22,
+        "fixed_f": 0.9080568720379146,
+        "macro_aupr": 0.7981423587121184,
+        "macro_auroc": 0.7531521739130436,
+        "micro_mcc": 0.6284985242706581,
+        "micro_label_accuracy": 0.8315972222222222,
+        "exact_set_accuracy": 0.4947916666666667,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.15861360728740692,
+          "ece_15": 0.2631675395855887,
+          "log_loss": 0.47461286187171936,
+          "micro_aupr": 0.9448031133939412,
+          "reliability": [
+            {
+              "count": 95,
+              "mean_score": 0.21374689042568207,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 48,
+              "mean_score": 0.2993545488764842,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.514466404914856,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 67,
+              "mean_score": 0.5726070137166265,
+              "observed_rate": 0.6865671641791045
+            },
+            {
+              "count": 30,
+              "mean_score": 0.6149410943190257,
+              "observed_rate": 0.1
+            },
+            {
+              "count": 48,
+              "mean_score": 0.8232381840546926,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 287,
+              "mean_score": 0.879672110080719,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      }
+    },
+    "remote_0_30": {
+      "n": 40,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.35000000000000003,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 0.9915966386554621,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9627197246824659,
+          "micro_label_accuracy": 0.9833333333333333,
+          "exact_set_accuracy": 0.95,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.0035035046748816967,
+            "ece_15": 0.0174027437538219,
+            "log_loss": 0.019587041810154915,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 37,
+                "mean_score": 0.005044349003583193,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.19298116862773895,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.24900542199611664,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.34658923745155334,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6691787242889404,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.7639267444610596,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8177477121353149,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 77,
+                "mean_score": 0.9952731728553772,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.12,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.00023068179143592715,
+            "ece_15": 0.0020044340116657216,
+            "log_loss": 0.0021306404378265142,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 6.754476225602272e-05,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.11760934442281723,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8823467493057251,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.9999666425246226,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.52,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.027591684833168983,
+            "ece_15": 0.15586573344965776,
+            "log_loss": 0.17213450372219086,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.514466404914856,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6526104211807251,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        }
+      }
+    },
+    "remote_30_50": {
+      "n": 56,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.2,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.4940850226923772,
+          "macro_auroc": 0.32908163265306123,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.17929086089134216,
+            "ece_15": 0.21339849539799616,
+            "log_loss": 0.4739024341106415,
+            "micro_aupr": 0.8582427341059156,
+            "reliability": [
+              {
+                "count": 7,
+                "mean_score": 0.005044349003583193,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.19079488515853882,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 12,
+                "mean_score": 0.37779010583957034,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 21,
+                "mean_score": 0.443073387656893,
+                "observed_rate": 0.9047619047619048
+              },
+              {
+                "count": 24,
+                "mean_score": 0.5003479085862637,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 25,
+                "mean_score": 0.5643010592460632,
+                "observed_rate": 0.2
+              },
+              {
+                "count": 13,
+                "mean_score": 0.6307550989664518,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6692215800285339,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8198399543762207,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 63,
+                "mean_score": 0.9952731728553772,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 3.3838638557881495e-08,
+            "ece_15": 3.1776004196353506e-05,
+            "log_loss": 3.27538546116557e-05,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 56,
+                "mean_score": 4.765387608665835e-05,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 112,
+                "mean_score": 0.9999761629317488,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.22,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.49597995707196685,
+          "macro_auroc": 0.3371647509578545,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16469915211200714,
+            "ece_15": 0.19548757480723516,
+            "log_loss": 0.4854724407196045,
+            "micro_aupr": 0.8587112720844987,
+            "reliability": [
+              {
+                "count": 8,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 67,
+                "mean_score": 0.5726070137166265,
+                "observed_rate": 0.6865671641791045
+              },
+              {
+                "count": 29,
+                "mean_score": 0.6136421520134498,
+                "observed_rate": 0.06896551724137931
+              },
+              {
+                "count": 64,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        }
+      }
+    },
+    "intermediate_50_80": {
+      "n": 26,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.4594321075710468e-05,
+            "ece_15": 0.004934482354049881,
+            "log_loss": 0.00494682090356946,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 0.005198798160283611,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 0.995197675549067,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 6.915533348401896e-25,
+            "ece_15": 9.971226860253089e-14,
+            "log_loss": 1.0088530189023004e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 2.9913680580759267e-13,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.3263864587959472,
+          "macro_auroc": 0.0,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.3918552100658417,
+            "ece_15": 0.5463456782775048,
+            "log_loss": 1.0157145261764526,
+            "micro_aupr": 0.7988614498000169,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 0.30240152317744035,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 26,
+                "mean_score": 0.8211106680906736,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 26,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        }
+      }
+    },
+    "close_covered": {
+      "n": 70,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.02,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.5128418201347813e-05,
+            "ece_15": 0.004958730882831983,
+            "log_loss": 0.004971338901668787,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 0.00524405480495521,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 0.9951839310782297,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.913007258558028e-29,
+            "ece_15": 2.9665542665765914e-15,
+            "log_loss": 1.0088529052154627e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 8.899662799729775e-15,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.9447236180904522,
+          "unweighted_fmax": 0.9447236180904522,
+          "smin": 0.3142857142857143,
+          "best_threshold": 0.22,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.9447236180904522,
+          "macro_aupr": 0.915816346350269,
+          "macro_auroc": 0.9019607843137255,
+          "micro_mcc": 0.769800358919501,
+          "micro_label_accuracy": 0.8952380952380953,
+          "exact_set_accuracy": 0.6857142857142857,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.14198222756385803,
+            "ece_15": 0.276754849865323,
+            "log_loss": 0.4377894103527069,
+            "micro_aupr": 0.9771404316880647,
+            "reliability": [
+              {
+                "count": 48,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 22,
+                "mean_score": 0.29575357924808154,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 22,
+                "mean_score": 0.8257525211030786,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 118,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        }
+      }
+    }
+  },
+  "global": {
+    "all": {
+      "biological_process": {
+        "internal_weighted_fmax": 0.9555757026291931,
+        "unweighted_fmax": 0.9555757026291931,
+        "smin": 0.2500542475866209,
+        "best_threshold": 0.25,
+        "fixed_threshold": 0.24000000000000002,
+        "fixed_f": 0.9546279491833031,
+        "macro_aupr": 0.9486160466377233,
+        "macro_auroc": 0.9428695557727816,
+        "micro_mcc": 0.8089362645995861,
+        "micro_label_accuracy": 0.9131944444444444,
+        "exact_set_accuracy": 0.7395833333333334,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.05303555727005005,
+          "ece_15": 0.06599076138890167,
+          "log_loss": 0.14478452503681183,
+          "micro_aupr": 0.9865197596287998,
+          "reliability": [
+            {
+              "count": 140,
+              "mean_score": 0.005172885319084993,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.19188802689313889,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.24900542199611664,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 13,
+              "mean_score": 0.3753900390404921,
+              "observed_rate": 0.9230769230769231
+            },
+            {
+              "count": 21,
+              "mean_score": 0.443073387656893,
+              "observed_rate": 0.9047619047619048
+            },
+            {
+              "count": 24,
+              "mean_score": 0.5003479085862637,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 25,
+              "mean_score": 0.5643010592460632,
+              "observed_rate": 0.2
+            },
+            {
+              "count": 13,
+              "mean_score": 0.6307550989664518,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.6692001521587372,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 1,
+              "mean_score": 0.7639267444610596,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.8187938332557678,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 332,
+              "mean_score": 0.9952237159013748,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "cellular_component": {
+        "internal_weighted_fmax": 1.0,
+        "unweighted_fmax": 1.0,
+        "smin": 0.0,
+        "best_threshold": 0.12,
+        "fixed_threshold": 0.060000000000000005,
+        "fixed_f": 0.999131190269331,
+        "macro_aupr": 1.0,
+        "macro_auroc": 1.0,
+        "micro_mcc": 0.9960962765756091,
+        "micro_label_accuracy": 0.9982638888888888,
+        "exact_set_accuracy": 0.9947916666666666,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 4.8068573960335925e-05,
+          "ece_15": 0.000426858420335546,
+          "log_loss": 0.00045394094195216894,
+          "micro_aupr": 1.0,
+          "reliability": [
+            {
+              "count": 191,
+              "mean_score": 2.7763679566692515e-05,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.11760934442281723,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.8823467493057251,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 383,
+              "mean_score": 0.9999861488454336,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "molecular_function": {
+        "internal_weighted_fmax": 0.9080568720379146,
+        "unweighted_fmax": 0.9080568720379146,
+        "smin": 0.5052083333333334,
+        "best_threshold": 0.22,
+        "fixed_threshold": 0.22,
+        "fixed_f": 0.9080568720379146,
+        "macro_aupr": 0.7981423587121184,
+        "macro_auroc": 0.7531521739130436,
+        "micro_mcc": 0.6284985242706581,
+        "micro_label_accuracy": 0.8315972222222222,
+        "exact_set_accuracy": 0.4947916666666667,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.15861360728740692,
+          "ece_15": 0.2631675395855887,
+          "log_loss": 0.47461286187171936,
+          "micro_aupr": 0.9448031133939412,
+          "reliability": [
+            {
+              "count": 95,
+              "mean_score": 0.21374689042568207,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 48,
+              "mean_score": 0.2993545488764842,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.514466404914856,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 67,
+              "mean_score": 0.5726070137166265,
+              "observed_rate": 0.6865671641791045
+            },
+            {
+              "count": 30,
+              "mean_score": 0.6149410943190257,
+              "observed_rate": 0.1
+            },
+            {
+              "count": 48,
+              "mean_score": 0.8232381840546926,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 287,
+              "mean_score": 0.879672110080719,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      }
+    },
+    "remote_0_30": {
+      "n": 40,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.35000000000000003,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 0.9915966386554621,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9627197246824659,
+          "micro_label_accuracy": 0.9833333333333333,
+          "exact_set_accuracy": 0.95,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.0035035046748816967,
+            "ece_15": 0.0174027437538219,
+            "log_loss": 0.019587041810154915,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 37,
+                "mean_score": 0.005044349003583193,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.19298116862773895,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.24900542199611664,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.34658923745155334,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6691787242889404,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.7639267444610596,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8177477121353149,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 77,
+                "mean_score": 0.9952731728553772,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.12,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.00023068179143592715,
+            "ece_15": 0.0020044340116657216,
+            "log_loss": 0.0021306404378265142,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 6.754476225602272e-05,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.11760934442281723,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8823467493057251,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.9999666425246226,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.52,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.027591684833168983,
+            "ece_15": 0.15586573344965776,
+            "log_loss": 0.17213450372219086,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.514466404914856,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6526104211807251,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        }
+      }
+    },
+    "remote_30_50": {
+      "n": 56,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.2,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.4940850226923772,
+          "macro_auroc": 0.32908163265306123,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.17929086089134216,
+            "ece_15": 0.21339849539799616,
+            "log_loss": 0.4739024341106415,
+            "micro_aupr": 0.8582427341059156,
+            "reliability": [
+              {
+                "count": 7,
+                "mean_score": 0.005044349003583193,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.19079488515853882,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 12,
+                "mean_score": 0.37779010583957034,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 21,
+                "mean_score": 0.443073387656893,
+                "observed_rate": 0.9047619047619048
+              },
+              {
+                "count": 24,
+                "mean_score": 0.5003479085862637,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 25,
+                "mean_score": 0.5643010592460632,
+                "observed_rate": 0.2
+              },
+              {
+                "count": 13,
+                "mean_score": 0.6307550989664518,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6692215800285339,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8198399543762207,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 63,
+                "mean_score": 0.9952731728553772,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 3.3838638557881495e-08,
+            "ece_15": 3.1776004196353506e-05,
+            "log_loss": 3.27538546116557e-05,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 56,
+                "mean_score": 4.765387608665835e-05,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 112,
+                "mean_score": 0.9999761629317488,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.22,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.49597995707196685,
+          "macro_auroc": 0.3371647509578545,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16469915211200714,
+            "ece_15": 0.19548757480723516,
+            "log_loss": 0.4854724407196045,
+            "micro_aupr": 0.8587112720844987,
+            "reliability": [
+              {
+                "count": 8,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 67,
+                "mean_score": 0.5726070137166265,
+                "observed_rate": 0.6865671641791045
+              },
+              {
+                "count": 29,
+                "mean_score": 0.6136421520134498,
+                "observed_rate": 0.06896551724137931
+              },
+              {
+                "count": 64,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        }
+      }
+    },
+    "intermediate_50_80": {
+      "n": 26,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.4594321075710468e-05,
+            "ece_15": 0.004934482354049881,
+            "log_loss": 0.00494682090356946,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 0.005198798160283611,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 0.995197675549067,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 6.915533348401896e-25,
+            "ece_15": 9.971226860253089e-14,
+            "log_loss": 1.0088530189023004e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 2.9913680580759267e-13,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.3263864587959472,
+          "macro_auroc": 0.0,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.3918552100658417,
+            "ece_15": 0.5463456782775048,
+            "log_loss": 1.0157145261764526,
+            "micro_aupr": 0.7988614498000169,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 0.30240152317744035,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 26,
+                "mean_score": 0.8211106680906736,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 26,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        }
+      }
+    },
+    "close_covered": {
+      "n": 70,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.02,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.5128418201347813e-05,
+            "ece_15": 0.004958730882831983,
+            "log_loss": 0.004971338901668787,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 0.00524405480495521,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 0.9951839310782297,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.913007258558028e-29,
+            "ece_15": 2.9665542665765914e-15,
+            "log_loss": 1.0088529052154627e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 8.899662799729775e-15,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.9447236180904522,
+          "unweighted_fmax": 0.9447236180904522,
+          "smin": 0.3142857142857143,
+          "best_threshold": 0.22,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.9447236180904522,
+          "macro_aupr": 0.915816346350269,
+          "macro_auroc": 0.9019607843137255,
+          "micro_mcc": 0.769800358919501,
+          "micro_label_accuracy": 0.8952380952380953,
+          "exact_set_accuracy": 0.6857142857142857,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.14198222756385803,
+            "ece_15": 0.276754849865323,
+            "log_loss": 0.4377894103527069,
+            "micro_aupr": 0.9771404316880647,
+            "reliability": [
+              {
+                "count": 48,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 22,
+                "mean_score": 0.29575357924808154,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 22,
+                "mean_score": 0.8257525211030786,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 118,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        }
+      }
+    }
+  },
+  "router": {
+    "all": {
+      "biological_process": {
+        "internal_weighted_fmax": 0.9555757026291931,
+        "unweighted_fmax": 0.9555757026291931,
+        "smin": 0.2500542475866209,
+        "best_threshold": 0.14,
+        "fixed_threshold": 0.13,
+        "fixed_f": 0.9546279491833031,
+        "macro_aupr": 0.948616046637723,
+        "macro_auroc": 0.9428695557727815,
+        "micro_mcc": 0.8089362645995861,
+        "micro_label_accuracy": 0.9131944444444444,
+        "exact_set_accuracy": 0.7395833333333334,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.05936947092413902,
+          "ece_15": 0.07744959238981311,
+          "log_loss": 0.1633780598640442,
+          "micro_aupr": 0.9865274871263269,
+          "reliability": [
+            {
+              "count": 140,
+              "mean_score": 0.02319843222254089,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.0895705595612526,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.13894157111644745,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 4,
+              "mean_score": 0.25589365884661674,
+              "observed_rate": 0.75
+            },
+            {
+              "count": 9,
+              "mean_score": 0.30270127455393475,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 13,
+              "mean_score": 0.3720789299561427,
+              "observed_rate": 0.8461538461538461
+            },
+            {
+              "count": 16,
+              "mean_score": 0.42643652483820915,
+              "observed_rate": 0.75
+            },
+            {
+              "count": 16,
+              "mean_score": 0.4922234173864126,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 19,
+              "mean_score": 0.5659581203209726,
+              "observed_rate": 0.21052631578947367
+            },
+            {
+              "count": 10,
+              "mean_score": 0.6275715708732605,
+              "observed_rate": 0.1
+            },
+            {
+              "count": 9,
+              "mean_score": 0.691724008984036,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.7346654534339905,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 1,
+              "mean_score": 0.8526913523674011,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.9063199460506439,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 332,
+              "mean_score": 0.9931622362998594,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "cellular_component": {
+        "internal_weighted_fmax": 1.0,
+        "unweighted_fmax": 1.0,
+        "smin": 0.0,
+        "best_threshold": 0.12,
+        "fixed_threshold": 0.060000000000000005,
+        "fixed_f": 0.999131190269331,
+        "macro_aupr": 1.0,
+        "macro_auroc": 1.0,
+        "micro_mcc": 0.9960962765756091,
+        "micro_label_accuracy": 0.9982638888888888,
+        "exact_set_accuracy": 0.9947916666666666,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 4.822924529435113e-05,
+          "ece_15": 0.0004287755841129294,
+          "log_loss": 0.0004557669162750244,
+          "micro_aupr": 1.0,
+          "reliability": [
+            {
+              "count": 191,
+              "mean_score": 3.0744723296521224e-05,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.11862162500619888,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.8829769492149353,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 383,
+              "mean_score": 0.9999857498211275,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "molecular_function": {
+        "internal_weighted_fmax": 0.8571428571428571,
+        "unweighted_fmax": 0.8571428571428571,
+        "smin": 0.5752792196451698,
+        "best_threshold": 0.22,
+        "fixed_threshold": 0.2,
+        "fixed_f": 0.8560079443892751,
+        "macro_aupr": 0.7116632719921653,
+        "macro_auroc": 0.6611956521739131,
+        "micro_mcc": 0.42153737890576776,
+        "micro_label_accuracy": 0.7482638888888888,
+        "exact_set_accuracy": 0.24479166666666666,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.1511920690536499,
+          "ece_15": 0.1402615044757517,
+          "log_loss": 0.4250297546386719,
+          "micro_aupr": 0.9256141037670044,
+          "reliability": [
+            {
+              "count": 14,
+              "mean_score": 0.1233545568372522,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 33,
+              "mean_score": 0.15911866995421323,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.21708139777183533,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 58,
+              "mean_score": 0.38625529768138095,
+              "observed_rate": 0.6896551724137931
+            },
+            {
+              "count": 55,
+              "mean_score": 0.41652501171285455,
+              "observed_rate": 0.41818181818181815
+            },
+            {
+              "count": 27,
+              "mean_score": 0.4961997965971629,
+              "observed_rate": 0.7777777777777778
+            },
+            {
+              "count": 20,
+              "mean_score": 0.5649920850992203,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 128,
+              "mean_score": 0.6392914499156177,
+              "observed_rate": 0.390625
+            },
+            {
+              "count": 48,
+              "mean_score": 0.6901701763272285,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 192,
+              "mean_score": 0.9984178965290388,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      }
+    },
+    "remote_0_30": {
+      "n": 40,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.25,
+          "fixed_threshold": 0.13,
+          "fixed_f": 0.9915966386554621,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9627197246824659,
+          "micro_label_accuracy": 0.9833333333333333,
+          "exact_set_accuracy": 0.95,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.0019409996457397938,
+            "ece_15": 0.022929571972539028,
+            "log_loss": 0.02404431439936161,
+            "micro_aupr": 0.9999999999999999,
+            "reliability": [
+              {
+                "count": 37,
+                "mean_score": 0.02807082306291606,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.09029718488454819,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.13894157111644745,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.2493312954902649,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.7346708178520203,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8526913523674011,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.9054573774337769,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 77,
+                "mean_score": 0.9905561340319646,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.12,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.00023144822625909,
+            "ece_15": 0.0020104937682627146,
+            "log_loss": 0.0021368442103266716,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 7.445378336493984e-05,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.11862162500619888,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8829769492149353,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.9999656850778604,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.22,
+          "fixed_threshold": 0.2,
+          "fixed_f": 0.9958158995815901,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.03951968997716904,
+            "ece_15": 0.15350757259875536,
+            "log_loss": 0.17804433405399323,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 14,
+                "mean_score": 0.1233545568372522,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 25,
+                "mean_score": 0.16072400629520417,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.21708139777183533,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 40,
+                "mean_score": 0.6908399626612663,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 40,
+                "mean_score": 0.9976909533143044,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        }
+      }
+    },
+    "remote_30_50": {
+      "n": 56,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.09,
+          "fixed_threshold": 0.13,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.4940850226923772,
+          "macro_auroc": 0.32908163265306123,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.2018008679151535,
+            "ece_15": 0.23508625347832485,
+            "log_loss": 0.5225899815559387,
+            "micro_aupr": 0.8582427341059157,
+            "reliability": [
+              {
+                "count": 7,
+                "mean_score": 0.026767732575535774,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.088843934237957,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 3,
+                "mean_score": 0.258081113298734,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 9,
+                "mean_score": 0.30270127455393475,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 13,
+                "mean_score": 0.3720789299561427,
+                "observed_rate": 0.8461538461538461
+              },
+              {
+                "count": 16,
+                "mean_score": 0.42643652483820915,
+                "observed_rate": 0.75
+              },
+              {
+                "count": 16,
+                "mean_score": 0.4922234173864126,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 19,
+                "mean_score": 0.5659581203209726,
+                "observed_rate": 0.21052631578947367
+              },
+              {
+                "count": 10,
+                "mean_score": 0.6275715708732605,
+                "observed_rate": 0.1
+              },
+              {
+                "count": 9,
+                "mean_score": 0.691724008984036,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.7346600890159607,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.907182514667511,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 63,
+                "mean_score": 0.9972936690799774,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 3.725017450051382e-08,
+            "ece_15": 3.3843795707847825e-05,
+            "log_loss": 3.458305218373425e-05,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 56,
+                "mean_score": 5.250443805847128e-05,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 112,
+                "mean_score": 0.9999754865254674,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8406144497099871,
+          "best_threshold": 0.18000000000000002,
+          "fixed_threshold": 0.2,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.49788492436027076,
+          "macro_auroc": 0.34802043422733075,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.18220213055610657,
+            "ece_15": 0.2300560577284722,
+            "log_loss": 0.49126771092414856,
+            "micro_aupr": 0.8600598858141817,
+            "reliability": [
+              {
+                "count": 8,
+                "mean_score": 0.15410199388861656,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 3,
+                "mean_score": 0.3859282632668813,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 14,
+                "mean_score": 0.42766440553324564,
+                "observed_rate": 0.8571428571428571
+              },
+              {
+                "count": 27,
+                "mean_score": 0.4961997965971629,
+                "observed_rate": 0.7777777777777778
+              },
+              {
+                "count": 20,
+                "mean_score": 0.5649920850992203,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 32,
+                "mean_score": 0.6254450529813766,
+                "observed_rate": 0.0625
+              },
+              {
+                "count": 8,
+                "mean_score": 0.6868212446570396,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 56,
+                "mean_score": 0.9975076913833618,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        }
+      }
+    },
+    "intermediate_50_80": {
+      "n": 26,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.03,
+          "fixed_threshold": 0.13,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.00022369659563992172,
+            "ece_15": 0.012187257958337283,
+            "log_loss": 0.012300574220716953,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 0.0215681865094946,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 0.9925032063172414,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 3.5844516645209407e-14,
+            "ece_15": 1.148136349754098e-07,
+            "log_loss": 1.0088530189023004e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 3.2151604155107913e-07,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 0.9999999885375683,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.2,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.3263864587959472,
+          "macro_auroc": 0.0,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.26555177569389343,
+            "ece_15": 0.42150805508479094,
+            "log_loss": 0.6660835146903992,
+            "micro_aupr": 0.7988614498000172,
+            "reliability": [
+              {
+                "count": 22,
+                "mean_score": 0.3780870898203416,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 4,
+                "mean_score": 0.40685514360666275,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 26,
+                "mean_score": 0.6442858668474051,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 26,
+                "mean_score": 0.9972487573440258,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        }
+      }
+    },
+    "close_covered": {
+      "n": 70,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.03,
+          "fixed_threshold": 0.13,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.00020908053556922823,
+            "ece_15": 0.011636384904739403,
+            "log_loss": 0.011742252856492996,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 0.02087161543646029,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 0.9929812303611211,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.797138097586447e-14,
+            "ece_15": 9.891007178588378e-08,
+            "log_loss": 1.0088529052154627e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 2.8480928640257324e-07,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 0.9999999940395355,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8428571428571429,
+          "unweighted_fmax": 0.8428571428571429,
+          "smin": 0.4444671196029727,
+          "best_threshold": 0.44,
+          "fixed_threshold": 0.2,
+          "fixed_f": 0.7999999999999997,
+          "macro_aupr": 0.6999018248118718,
+          "macro_auroc": 0.6736111111111112,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.1477203220129013,
+            "ece_15": 0.06335102830614363,
+            "log_loss": 0.423639714717865,
+            "micro_aupr": 0.9254688037251535,
+            "reliability": [
+              {
+                "count": 33,
+                "mean_score": 0.39173049999005866,
+                "observed_rate": 0.45454545454545453
+              },
+              {
+                "count": 37,
+                "mean_score": 0.4133554970895922,
+                "observed_rate": 0.1891891891891892
+              },
+              {
+                "count": 70,
+                "mean_score": 0.6437661622251784,
+                "observed_rate": 0.6857142857142857
+              },
+              {
+                "count": 70,
+                "mean_score": 0.9999957084655762,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        }
+      }
+    }
+  },
+  "ontologue": {
+    "all": {
+      "biological_process": {
+        "internal_weighted_fmax": 0.9555757026291931,
+        "unweighted_fmax": 0.9555757026291931,
+        "smin": 0.2500542475866209,
+        "best_threshold": 0.25,
+        "fixed_threshold": 0.24000000000000002,
+        "fixed_f": 0.9546279491833031,
+        "macro_aupr": 0.9486160466377233,
+        "macro_auroc": 0.9428695557727816,
+        "micro_mcc": 0.8089362645995861,
+        "micro_label_accuracy": 0.9131944444444444,
+        "exact_set_accuracy": 0.7395833333333334,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.05303555727005005,
+          "ece_15": 0.06599076138890167,
+          "log_loss": 0.14478452503681183,
+          "micro_aupr": 0.9865197596287998,
+          "reliability": [
+            {
+              "count": 140,
+              "mean_score": 0.005172885319084993,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.19188802689313889,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.24900542199611664,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 13,
+              "mean_score": 0.3753900390404921,
+              "observed_rate": 0.9230769230769231
+            },
+            {
+              "count": 21,
+              "mean_score": 0.443073387656893,
+              "observed_rate": 0.9047619047619048
+            },
+            {
+              "count": 24,
+              "mean_score": 0.5003479085862637,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 25,
+              "mean_score": 0.5643010592460632,
+              "observed_rate": 0.2
+            },
+            {
+              "count": 13,
+              "mean_score": 0.6307550989664518,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.6692001521587372,
+              "observed_rate": 0.5
+            },
+            {
+              "count": 1,
+              "mean_score": 0.7639267444610596,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 2,
+              "mean_score": 0.8187938332557678,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 332,
+              "mean_score": 0.9952237159013748,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "cellular_component": {
+        "internal_weighted_fmax": 1.0,
+        "unweighted_fmax": 1.0,
+        "smin": 0.0,
+        "best_threshold": 0.12,
+        "fixed_threshold": 0.060000000000000005,
+        "fixed_f": 0.999131190269331,
+        "macro_aupr": 1.0,
+        "macro_auroc": 1.0,
+        "micro_mcc": 0.9960962765756091,
+        "micro_label_accuracy": 0.9982638888888888,
+        "exact_set_accuracy": 0.9947916666666666,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 4.8068573960335925e-05,
+          "ece_15": 0.000426858420335546,
+          "log_loss": 0.00045394094195216894,
+          "micro_aupr": 1.0,
+          "reliability": [
+            {
+              "count": 191,
+              "mean_score": 2.7763679566692515e-05,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.11760934442281723,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.8823467493057251,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 383,
+              "mean_score": 0.9999861488454336,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      },
+      "molecular_function": {
+        "internal_weighted_fmax": 0.9080568720379146,
+        "unweighted_fmax": 0.9080568720379146,
+        "smin": 0.5052083333333334,
+        "best_threshold": 0.22,
+        "fixed_threshold": 0.22,
+        "fixed_f": 0.9080568720379146,
+        "macro_aupr": 0.7981423587121184,
+        "macro_auroc": 0.7531521739130436,
+        "micro_mcc": 0.6284985242706581,
+        "micro_label_accuracy": 0.8315972222222222,
+        "exact_set_accuracy": 0.4947916666666667,
+        "evaluated_aupr_terms": 2,
+        "calibration_observed_labels": {
+          "brier": 0.15861360728740692,
+          "ece_15": 0.2631675395855887,
+          "log_loss": 0.47461286187171936,
+          "micro_aupr": 0.9448031133939412,
+          "reliability": [
+            {
+              "count": 95,
+              "mean_score": 0.21374689042568207,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 48,
+              "mean_score": 0.2993545488764842,
+              "observed_rate": 1.0
+            },
+            {
+              "count": 1,
+              "mean_score": 0.514466404914856,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 67,
+              "mean_score": 0.5726070137166265,
+              "observed_rate": 0.6865671641791045
+            },
+            {
+              "count": 30,
+              "mean_score": 0.6149410943190257,
+              "observed_rate": 0.1
+            },
+            {
+              "count": 48,
+              "mean_score": 0.8232381840546926,
+              "observed_rate": 0.0
+            },
+            {
+              "count": 287,
+              "mean_score": 0.879672110080719,
+              "observed_rate": 1.0
+            }
+          ]
+        },
+        "aspect_positive_rows": 192
+      }
+    },
+    "remote_0_30": {
+      "n": 40,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.35000000000000003,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 0.9915966386554621,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9627197246824659,
+          "micro_label_accuracy": 0.9833333333333333,
+          "exact_set_accuracy": 0.95,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.0035035046748816967,
+            "ece_15": 0.0174027437538219,
+            "log_loss": 0.019587041810154915,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 37,
+                "mean_score": 0.005044349003583193,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.19298116862773895,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.24900542199611664,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.34658923745155334,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6691787242889404,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.7639267444610596,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8177477121353149,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 77,
+                "mean_score": 0.9952731728553772,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.12,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.00023068179143592715,
+            "ece_15": 0.0020044340116657216,
+            "log_loss": 0.0021306404378265142,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 6.754476225602272e-05,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.11760934442281723,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8823467493057251,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.9999666425246226,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.52,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.9958158995815899,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 0.9813067629253163,
+          "micro_label_accuracy": 0.9916666666666667,
+          "exact_set_accuracy": 0.975,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.027591684833168983,
+            "ece_15": 0.15586573344965776,
+            "log_loss": 0.17213450372219086,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 39,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.514466404914856,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6526104211807251,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 79,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 40
+        }
+      }
+    },
+    "remote_30_50": {
+      "n": 56,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.2,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.4940850226923772,
+          "macro_auroc": 0.32908163265306123,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.17929086089134216,
+            "ece_15": 0.21339849539799616,
+            "log_loss": 0.4739024341106415,
+            "micro_aupr": 0.8582427341059156,
+            "reliability": [
+              {
+                "count": 7,
+                "mean_score": 0.005044349003583193,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.19079488515853882,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 12,
+                "mean_score": 0.37779010583957034,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 21,
+                "mean_score": 0.443073387656893,
+                "observed_rate": 0.9047619047619048
+              },
+              {
+                "count": 24,
+                "mean_score": 0.5003479085862637,
+                "observed_rate": 0.5
+              },
+              {
+                "count": 25,
+                "mean_score": 0.5643010592460632,
+                "observed_rate": 0.2
+              },
+              {
+                "count": 13,
+                "mean_score": 0.6307550989664518,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.6692215800285339,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 1,
+                "mean_score": 0.8198399543762207,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 63,
+                "mean_score": 0.9952731728553772,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 3.3838638557881495e-08,
+            "ece_15": 3.1776004196353506e-05,
+            "log_loss": 3.27538546116557e-05,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 56,
+                "mean_score": 4.765387608665835e-05,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 112,
+                "mean_score": 0.9999761629317488,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8333333333333333,
+          "unweighted_fmax": 0.8333333333333333,
+          "smin": 0.8571428571428571,
+          "best_threshold": 0.22,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.8333333333333333,
+          "macro_aupr": 0.49597995707196685,
+          "macro_auroc": 0.3371647509578545,
+          "micro_mcc": 0.31622776601683794,
+          "micro_label_accuracy": 0.7142857142857143,
+          "exact_set_accuracy": 0.14285714285714285,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.16469915211200714,
+            "ece_15": 0.19548757480723516,
+            "log_loss": 0.4854724407196045,
+            "micro_aupr": 0.8587112720844987,
+            "reliability": [
+              {
+                "count": 8,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 67,
+                "mean_score": 0.5726070137166265,
+                "observed_rate": 0.6865671641791045
+              },
+              {
+                "count": 29,
+                "mean_score": 0.6136421520134498,
+                "observed_rate": 0.06896551724137931
+              },
+              {
+                "count": 64,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 56
+        }
+      }
+    },
+    "intermediate_50_80": {
+      "n": 26,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.4594321075710468e-05,
+            "ece_15": 0.004934482354049881,
+            "log_loss": 0.00494682090356946,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 0.005198798160283611,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 0.995197675549067,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 6.915533348401896e-25,
+            "ece_15": 9.971226860253089e-14,
+            "log_loss": 1.0088530189023004e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 2.9913680580759267e-13,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 52,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.8,
+          "unweighted_fmax": 0.8,
+          "smin": 1.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.8,
+          "macro_aupr": 0.3263864587959472,
+          "macro_auroc": 0.0,
+          "micro_mcc": null,
+          "micro_label_accuracy": 0.6666666666666666,
+          "exact_set_accuracy": 0.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.3918552100658417,
+            "ece_15": 0.5463456782775048,
+            "log_loss": 1.0157145261764526,
+            "micro_aupr": 0.7988614498000169,
+            "reliability": [
+              {
+                "count": 26,
+                "mean_score": 0.30240152317744035,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 26,
+                "mean_score": 0.8211106680906736,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 26,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 26
+        }
+      }
+    },
+    "close_covered": {
+      "n": 70,
+      "aspects": {
+        "biological_process": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.02,
+          "fixed_threshold": 0.24000000000000002,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.5128418201347813e-05,
+            "ece_15": 0.004958730882831983,
+            "log_loss": 0.004971338901668787,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 0.00524405480495521,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 0.9951839310782297,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "cellular_component": {
+          "internal_weighted_fmax": 1.0,
+          "unweighted_fmax": 1.0,
+          "smin": 0.0,
+          "best_threshold": 0.01,
+          "fixed_threshold": 0.060000000000000005,
+          "fixed_f": 1.0,
+          "macro_aupr": 1.0,
+          "macro_auroc": 1.0,
+          "micro_mcc": 1.0,
+          "micro_label_accuracy": 1.0,
+          "exact_set_accuracy": 1.0,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 2.913007258558028e-29,
+            "ece_15": 2.9665542665765914e-15,
+            "log_loss": 1.0088529052154627e-06,
+            "micro_aupr": 1.0,
+            "reliability": [
+              {
+                "count": 70,
+                "mean_score": 8.899662799729775e-15,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 140,
+                "mean_score": 1.0,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        },
+        "molecular_function": {
+          "internal_weighted_fmax": 0.9447236180904522,
+          "unweighted_fmax": 0.9447236180904522,
+          "smin": 0.3142857142857143,
+          "best_threshold": 0.22,
+          "fixed_threshold": 0.22,
+          "fixed_f": 0.9447236180904522,
+          "macro_aupr": 0.915816346350269,
+          "macro_auroc": 0.9019607843137255,
+          "micro_mcc": 0.769800358919501,
+          "micro_label_accuracy": 0.8952380952380953,
+          "exact_set_accuracy": 0.6857142857142857,
+          "evaluated_aupr_terms": 2,
+          "calibration_observed_labels": {
+            "brier": 0.14198222756385803,
+            "ece_15": 0.276754849865323,
+            "log_loss": 0.4377894103527069,
+            "micro_aupr": 0.9771404316880647,
+            "reliability": [
+              {
+                "count": 48,
+                "mean_score": 0.21374689042568207,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 22,
+                "mean_score": 0.29575357924808154,
+                "observed_rate": 1.0
+              },
+              {
+                "count": 22,
+                "mean_score": 0.8257525211030786,
+                "observed_rate": 0.0
+              },
+              {
+                "count": 118,
+                "mean_score": 0.879672110080719,
+                "observed_rate": 1.0
+              }
+            ]
+          },
+          "aspect_positive_rows": 70
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+[environment] seed=17, CUDA=False
+[ontology] 12 terms, 9 safe same-aspect edges
+[stage 1] prepare development data; external test is not loaded
+[data] reading tests/fixtures/proteins.jsonl, sha256=a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891
+[data:dev] before cleaning rows=180
+[data:dev] after cleaning rows=180, issues={}, lengths=35..35
+[stage 2] grouped split, label vocabulary and enrichment
+[split] before: 180 proteins
+[split] after: train=98, val=82, clusters=90
+[split] train=98, clusters=49
+[split] early=26, clusters=13
+[split] policy=28, clusters=14
+[split] confirm=28, clusters=14
+[evidence] wrote 180 rows; absent fields are null, not negative labels
+[vocabulary] 9 train-supported terms, 6 edges
+[metrics] unit weights; no official IA claim
+[stage 3] fit independent learned predictor
+[model] 1,213 trainable parameters
+[train] before train=98, validation=26, labels=9, epochs=5
+[train] epoch=1 step=1 logits=(16, 9) positives=96 loss=0.70695 grad=0.3282
+[train] after epoch {'epoch': 1, 'train_loss': 0.5512534081935883, 'validation_loss': 0.24762790019695574}
+[train] epoch=2 step=1 logits=(16, 9) positives=96 loss=0.25679 grad=0.3373
+[train] after epoch {'epoch': 2, 'train_loss': 0.12688932959370466, 'validation_loss': 0.016612137023072977}
+[train] epoch=3 step=1 logits=(16, 9) positives=96 loss=0.01453 grad=0.0443
+[train] after epoch {'epoch': 3, 'train_loss': 0.006418973475941742, 'validation_loss': 0.000791472047030066}
+[train] epoch=4 step=1 logits=(16, 9) positives=96 loss=0.00072 grad=0.0034
+[train] after epoch {'epoch': 4, 'train_loss': 0.0003859753048104443, 'validation_loss': 9.362842683913186e-05}
+[train] epoch=5 step=1 logits=(16, 9) positives=96 loss=0.00010 grad=0.0005
+[train] after epoch {'epoch': 5, 'train_loss': 5.794821630175016e-05, 'validation_loss': 2.640392995090224e-05}
+[stage 4] build training-only homology reference; select on policy cohort
+[retrieval:policy] before queries=28, references=98
+[retrieval:policy] after shape=(28, 9), no_hit=28, max=0.0000, violations=0
+[predict] before rows=28
+[predict] batch=1, rows=16/28
+[predict] after shape=(28, 9), raw violations=79, final violations=0
+[policy] biological_process: candidates=[(0.0, 0.0), (0.25, 1.0), (0.5, 1.0), (1.0, 1.0)], locked weight=0.25
+[policy] cellular_component: candidates=[(0.0, 0.0), (0.25, 1.0), (0.5, 1.0), (1.0, 1.0)], locked weight=0.25
+[policy] molecular_function: candidates=[(0.0, 0.0), (0.25, 1.0), (0.5, 1.0), (1.0, 1.0)], locked weight=0.25
+[stage 5] independent confirmation; reject unsupported fusion per aspect
+[retrieval:confirm] before queries=28, references=98
+[retrieval:confirm] after shape=(28, 9), no_hit=25, max=1.0000, violations=0
+[predict] before rows=28
+[predict] batch=1, rows=16/28
+[predict] after shape=(28, 9), raw violations=79, final violations=0
+[confirm] biological_process gain=0.80645, retained=0.25
+[confirm] cellular_component gain=0.80645, retained=0.25
+[confirm] molecular_function gain=0.80645, retained=0.25
+[stage 6] report confirmation; lock policy and checkpoint
+[metrics:confirm] frequency: {np.str_('biological_process'): {'development_weighted_fmax': 0.8, 'unweighted_fmax': 0.8, 'smin': 0.9091372900969897, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 0.8, 'macro_aupr': 0.5, 'macro_auroc': 0.5, 'micro_mcc': None, 'micro_label_accuracy': 0.6666666666666666, 'exact_set_accuracy': 0.0, 'evaluated_aupr_terms': 2}, np.str_('cellular_component'): {'development_weighted_fmax': 0.8, 'unweighted_fmax': 0.8, 'smin': 0.9091372900969897, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 0.8, 'macro_aupr': 0.5, 'macro_auroc': 0.5, 'micro_mcc': None, 'micro_label_accuracy': 0.6666666666666666, 'exact_set_accuracy': 0.0, 'evaluated_aupr_terms': 2}, np.str_('molecular_function'): {'development_weighted_fmax': 0.8, 'unweighted_fmax': 0.8, 'smin': 0.9091372900969897, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 0.8, 'macro_aupr': 0.5, 'macro_auroc': 0.5, 'micro_mcc': None, 'micro_label_accuracy': 0.6666666666666666, 'exact_set_accuracy': 0.0, 'evaluated_aupr_terms': 2}}
+[metrics:confirm] retrieval: {np.str_('biological_process'): {'development_weighted_fmax': 0.19354838709677416, 'unweighted_fmax': 0.19354838709677416, 'smin': 1.7857142857142858, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 0.19354838709677416, 'macro_aupr': 0.5297619047619048, 'macro_auroc': 0.5416666666666667, 'micro_mcc': 0.19611613513818404, 'micro_label_accuracy': 0.40476190476190477, 'exact_set_accuracy': 0.10714285714285714, 'evaluated_aupr_terms': 2}, np.str_('cellular_component'): {'development_weighted_fmax': 0.19354838709677416, 'unweighted_fmax': 0.19354838709677416, 'smin': 1.7857142857142858, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 0.19354838709677416, 'macro_aupr': 0.5297619047619048, 'macro_auroc': 0.5416666666666667, 'micro_mcc': 0.19611613513818404, 'micro_label_accuracy': 0.40476190476190477, 'exact_set_accuracy': 0.10714285714285714, 'evaluated_aupr_terms': 2}, np.str_('molecular_function'): {'development_weighted_fmax': 0.19354838709677416, 'unweighted_fmax': 0.19354838709677416, 'smin': 1.7857142857142858, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 0.19354838709677416, 'macro_aupr': 0.5297619047619048, 'macro_auroc': 0.5416666666666667, 'micro_mcc': 0.19611613513818404, 'micro_label_accuracy': 0.40476190476190477, 'exact_set_accuracy': 0.10714285714285714, 'evaluated_aupr_terms': 2}}
+[metrics:confirm] learned: {np.str_('biological_process'): {'development_weighted_fmax': 1.0, 'unweighted_fmax': 1.0, 'smin': 0.0, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 1.0, 'macro_aupr': 1.0, 'macro_auroc': 1.0, 'micro_mcc': 1.0, 'micro_label_accuracy': 1.0, 'exact_set_accuracy': 1.0, 'evaluated_aupr_terms': 2}, np.str_('cellular_component'): {'development_weighted_fmax': 1.0, 'unweighted_fmax': 1.0, 'smin': 0.0, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 1.0, 'macro_aupr': 1.0, 'macro_auroc': 1.0, 'micro_mcc': 1.0, 'micro_label_accuracy': 1.0, 'exact_set_accuracy': 1.0, 'evaluated_aupr_terms': 2}, np.str_('molecular_function'): {'development_weighted_fmax': 1.0, 'unweighted_fmax': 1.0, 'smin': 0.0, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 1.0, 'macro_aupr': 1.0, 'macro_auroc': 1.0, 'micro_mcc': 1.0, 'micro_label_accuracy': 1.0, 'exact_set_accuracy': 1.0, 'evaluated_aupr_terms': 2}}
+[metrics:confirm] ontologue: {np.str_('biological_process'): {'development_weighted_fmax': 1.0, 'unweighted_fmax': 1.0, 'smin': 0.0, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 1.0, 'macro_aupr': 1.0, 'macro_auroc': 1.0, 'micro_mcc': 1.0, 'micro_label_accuracy': 1.0, 'exact_set_accuracy': 1.0, 'evaluated_aupr_terms': 2}, np.str_('cellular_component'): {'development_weighted_fmax': 1.0, 'unweighted_fmax': 1.0, 'smin': 0.0, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 1.0, 'macro_aupr': 1.0, 'macro_auroc': 1.0, 'micro_mcc': 1.0, 'micro_label_accuracy': 1.0, 'exact_set_accuracy': 1.0, 'evaluated_aupr_terms': 2}, np.str_('molecular_function'): {'development_weighted_fmax': 1.0, 'unweighted_fmax': 1.0, 'smin': 0.0, 'best_threshold': 0.05, 'fixed_threshold': 0.05, 'fixed_f': 1.0, 'macro_aupr': 1.0, 'macro_auroc': 1.0, 'micro_mcc': 1.0, 'micro_label_accuracy': 1.0, 'exact_set_accuracy': 1.0, 'evaluated_aupr_terms': 2}}
+[retrieval:policy_thresholds] before queries=28, references=98
+[retrieval:policy_thresholds] after shape=(28, 9), no_hit=28, max=0.0000, violations=0
+[predict] before rows=28
+[predict] batch=1, rows=16/28
+[predict] after shape=(28, 9), raw violations=79, final violations=0
+[lock] {'mode': 'fixture', 'policy': {np.str_('biological_process'): 0.25, np.str_('cellular_component'): 0.25, np.str_('molecular_function'): 0.25}, 'thresholds': {'frequency': {np.str_('biological_process'): 0.05, np.str_('cellular_component'): 0.05, np.str_('molecular_function'): 0.05}, 'retrieval': {np.str_('biological_process'): 0.05, np.str_('cellular_component'): 0.05, np.str_('molecular_function'): 0.05}, 'learned': {np.str_('biological_process'): 0.05, np.str_('cellular_component'): 0.05, np.str_('molecular_function'): 0.05}, 'ontologue': {np.str_('biological_process'): 0.05, np.str_('cellular_component'): 0.05, np.str_('molecular_function'): 0.05}}, 'checkpoint_sha256': '45e1c48bcc1b335aa12fdece066740209bd242215ab0b935086c0bbf23667b7d', 'config_sha256': 'cb88d65d67319d90191ff6373d056241f2ffdec66066c20dff135998d6803a3d', 'ontology_sha256': 'f4963ac91115f43b92c14a967ae4c540a77bb993286b4d1fa8e69509f8868b55', 'ia_sha256': None, 'split_sha256': 'ff9f124419dddad00e5785719007d701b2b2cf192b8d5fbf265242ce12195e34', 'vocab_sha256': 'ec8b6853c2f7e981ef95cc3f24e54f63e81c26ba2573a3066230917887f95fd2', 'development_sha256': 'a8937d48db2fa987a741bab0c77b3e4019a6bebc9e80923938ac880bd4a2d891'}; no SOTA claim
